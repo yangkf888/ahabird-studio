@@ -5,6 +5,16 @@
 <h1 align="center">AhaBird Studio</h1>
 
 <p align="center">
+  <a href="https://github.com/yangkf888/ahabird-studio/stargazers"><img src="https://img.shields.io/github/stars/yangkf888/ahabird-studio?style=flat-square&amp;logo=github&amp;label=stars&amp;color=007ec6" alt="GitHub Stars"></a>
+  <a href="https://github.com/yangkf888/ahabird-studio/releases/latest"><img src="https://img.shields.io/github/v/release/yangkf888/ahabird-studio?style=flat-square&amp;label=version&amp;color=0969da" alt="最新正式版本"></a>
+  <a href="https://github.com/yangkf888/ahabird-studio/releases"><img src="https://img.shields.io/github/downloads/yangkf888/ahabird-studio/total?style=flat-square&amp;color=0e9f6e" alt="所有 Release 附件的累计下载次数"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/yangkf888/ahabird-studio?style=flat-square&amp;label=license&amp;color=f97316" alt="AGPL-3.0 许可证"></a>
+  <a href="docs/docker.md"><img src="https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&amp;logo=docker&amp;logoColor=white" alt="Docker Compose 启动说明"></a>
+  <a href="https://nodejs.org/zh-cn/download"><img src="https://img.shields.io/badge/Node.js-24-339933?style=flat-square&amp;logo=nodedotjs&amp;logoColor=white" alt="下载 Node.js 24"></a>
+  <a href="#联系方式"><img src="https://img.shields.io/badge/QQ-%E4%BA%A4%E6%B5%81%E7%BE%A4-12B7F5?style=flat-square&amp;logo=qq&amp;logoColor=white" alt="加入 QQ 交流群"></a>
+</p>
+
+<p align="center">
   <strong>灵光鸟个人版 · 开源 AI 创作工作台</strong><br>
   从小说到漫剧，用无限画布排分镜。
 </p>
