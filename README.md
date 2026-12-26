@@ -10,6 +10,12 @@
 </p>
 
 <p align="center">
+  <strong><a href="https://github.com/yangkf888/ahabird-studio/releases/latest/download/AhaBird-Studio.zip">⬇ 下载个人版便携包（推荐）</a></strong> ·
+  <a href="https://github.com/yangkf888/ahabird-studio/releases/latest/download/AhaBird-Studio-source.zip">下载源码包</a> ·
+  <a href="https://github.com/yangkf888/ahabird-studio/releases/latest">版本说明与校验</a>
+</p>
+
+<p align="center">
   <a href="#快速开始">快速开始</a> ·
   <a href="#项目实测">项目实测</a> ·
   <a href="#试做第一集">离线试做</a> ·
@@ -31,25 +37,25 @@
 
 ## 快速开始
 
-### 用 Docker 启动
+**第一次使用，请选 [AhaBird-Studio.zip 便携包](https://github.com/yangkf888/ahabird-studio/releases/latest/download/AhaBird-Studio.zip)。** Windows、macOS 和 Linux 共用一个压缩包，工作台已编译好，无需手动安装项目依赖。
 
-完整解压源码包或便携包，找到包含 `compose.yaml` 的目录。安装并启动 Docker Desktop，或准备好带 Compose 插件的 Docker Engine。
+1. 完整解压，打开 `AhaBird-Studio` 文件夹。请勿在压缩包里直接双击。
+2. 从下表选一种启动方式，安装对应软件后，双击自己系统那一列的文件。Linux 用户可直接看表下方的命令。
+3. 等浏览器自动打开。若没有打开，等启动完成后访问 [本地工作台](http://127.0.0.1:17826/)。无需 API Key 就能[试做第一集](#试做第一集)。
 
-- **双击启动**　macOS 打开 `启动Docker.command`，Windows 打开 `start-docker.cmd`。工作台就绪后会自动打开浏览器。
-- **终端启动**　在这个目录打开终端，首次运行只需一条命令。
+| 启动方式（二选一） | Windows | macOS |
+| --- | --- | --- |
+| 安装并打开 [Docker Desktop](https://docs.docker.com/desktop/)（推荐） | `start-docker.cmd` | `启动Docker.command` |
+| 安装 [Node.js 24](https://nodejs.org/zh-cn/download) | `start-studio.cmd` | `启动灵光鸟.command` |
 
-```sh
-docker compose up -d --wait
-```
+用 Docker 首次启动需要联网，容器内已包含 FFmpeg。用 Node.js 时请保留终端窗口，视频抽帧和音轨分离需另装 FFmpeg。两种方式的作品分开保存，切换前请先[备份](docs/migration.md)。
 
-打开 **[本地工作台](http://127.0.0.1:17826/)**。容器已包含 Node.js、SQLite 和 FFmpeg。首次构建需要联网，便携包可跳过前端编译。个人版默认只对本机开放，请勿直接暴露到公网。
+**Linux 用户**可在解压目录运行 `node server/scripts/start.mjs --open`，或安装 Docker Engine 和 Compose 插件后运行 `docker compose up -d --build --wait`。详见 [Docker 启动说明](docs/docker.md)。个人版默认只对本机开放，请勿直接暴露到公网。
 
 <details>
-<summary><strong>不用 Docker，直接用 Node.js 运行</strong></summary>
+<summary><strong>开发者从源码运行</strong></summary>
 
-准备 Node.js 24。需要视频抽帧或分离音轨时，请同时安装 FFmpeg。
-
-**从源码运行**时，在项目根目录执行以下命令。
+安装 Node.js 24，下载并解压[源码包](https://github.com/yangkf888/ahabird-studio/releases/latest/download/AhaBird-Studio-source.zip)，在包含 `package.json` 的项目根目录执行以下命令。
 
 ```sh
 npm run setup
@@ -57,9 +63,7 @@ npm run build
 npm run open
 ```
 
-**使用便携包**时，完整解压 `AhaBird-Studio.zip`。macOS 双击 `启动灵光鸟.command`，Windows 双击 `start-studio.cmd`。Linux 或终端用户执行 `node server/scripts/start.mjs --open`。便携包已经带有运行依赖和编译后的网页。
-
-保留终端窗口。只启动服务可用 `npm start`（源码版），按 `Ctrl+C` 停止。想换端口或指定作品目录，可执行 `npm start -- --port 17827 --data-dir "/path/to/workspace"`（源码版）。
+只启动服务可用 `npm start`，按 `Ctrl+C` 停止。想换端口或指定作品目录，可执行 `npm start -- --port 17827 --data-dir "/path/to/workspace"`。
 
 </details>
 
