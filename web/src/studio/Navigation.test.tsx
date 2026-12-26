@@ -11,6 +11,16 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 describe("personal studio navigation", () => {
+  it("opens the personal GitHub repository from the home header in a separate tab", () => {
+    render(<HomeHeader go={vi.fn()} />)
+    const header = within(screen.getByRole("banner"))
+    const link = header.getByRole("link", { name: "GitHub 开源仓库" })
+    expect(link.getAttribute("href")).toBe("https://github.com/yangkf888/ahabird-studio")
+    expect(link.getAttribute("target")).toBe("_blank")
+    expect(link.getAttribute("rel")?.split(" ")).toEqual(expect.arrayContaining(["noopener", "noreferrer"]))
+    expect(link.querySelector('svg[aria-hidden="true"]')).not.toBeNull()
+  })
+
   it.each(["/", "/assets", "/canvas/local-example"])(
     "has no relay shortcut on %s and retains model and storage controls",
     (path) => {

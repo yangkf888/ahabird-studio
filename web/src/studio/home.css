@@ -486,6 +486,18 @@ html[data-theme="dark"] .creation-entry--welcome .ui-composer-surface .st-send:d
 .home-utilities button:first-of-type svg {
   color: #c07834;
 }
+.home-utilities .home-github {
+  width: 32px;
+  border-radius: 50%;
+  color: inherit;
+}
+.home-utilities .home-github:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.home-utilities .home-github:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
 .home-utilities .home-online {
   font-size: 13px;
   min-height: 30px;

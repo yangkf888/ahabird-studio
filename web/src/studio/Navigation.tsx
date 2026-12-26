@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Additional terms under AGPLv3 Section 7 are in the root NOTICE.
 import { useState } from "react"
+import GitHubIcon from "@lobehub/icons/es/Github/components/Mono"
 import {
   BookOpenText,
   CircleHelp,
@@ -141,6 +142,16 @@ export function HomeHeader({ go }: { go: Go }) {
   return (
     <header className="home-header">
       <div className="home-utilities">
+        <a
+          className="home-github"
+          href="https://github.com/yangkf888/ahabird-studio"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub 开源仓库"
+          title="在新标签页打开 GitHub 开源仓库"
+        >
+          <GitHubIcon size={18} aria-hidden />
+        </a>
         <a href="https://ahabird.com" target="_blank" rel="noopener noreferrer" className="home-online">
           <Cloud size={15} />
           在线版
