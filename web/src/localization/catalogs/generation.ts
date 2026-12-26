@@ -1,0 +1,284 @@
+export type GenerationCatalog = {
+  taskPreview: {
+    preserveServerMessages: boolean;
+    previewCard: {
+      kinds: Record<"image" | "video" | "audio", string>;
+      emptyPreview: string;
+      failedPreview: string;
+      cancelledPreview: string;
+      select: string;
+      deselect: string;
+      pin: string;
+      unpin: string;
+      download: string;
+      delete: string;
+      failedTitle: string;
+      failedMessage: string;
+      retry: string;
+    };
+    details: {
+      close: string;
+      emptyPreview: string;
+      creatorLabel: string;
+      taskSubtitle: string;
+      resultSubtitle: string;
+      cancelledSubtitle: string;
+      referencesTitle: string;
+      referencesEmpty: string;
+      promptTitle: string;
+      promptEmpty: string;
+      copyPrompt: string;
+      copiedPrompt: string;
+      share: string;
+      shared: string;
+      shareAction: string;
+      retry: string;
+      variant: string;
+      download: string;
+      copyId: string;
+      copiedId: string;
+      showInspirationShare: boolean;
+    };
+  };
+  assetSelector: {
+    uploadAccess: UploadAccessCopy;
+    title: string;
+    close: string;
+    tabs: { assets: string; subjects?: string; upload: string };
+    sources: { all: string; uploaded: string; generated: string };
+    mediaTypes: { all: string; image: string; video: string; audio: string };
+    allFileTypes: string;
+    filters: { type: string; source: string };
+    searchPlaceholder: string;
+    search: string;
+    loadingAssets: string;
+    emptyAssets: string;
+    loadingMore: string;
+    loadMore: string;
+    loadMoreGenerated: string;
+    previousPage: string;
+    nextPage: string;
+    uploading: string;
+    uploadToLibrary: string;
+    uploadToEditor: string;
+    chooseLocalFile: string;
+    clear: string;
+    cancel: string;
+    confirm: string;
+    uploadFailed: string;
+    loadFailed: string;
+    previewFailed?: string;
+    retryPreview?: string;
+    preserveServerMessages: boolean;
+    entryLabel: (type: string, title: string) => string;
+    sizeExceeded: (kind: "image" | "video" | "audio", limit: string) => string;
+    durationExceeded: (seconds: number) => string;
+    selectionLimitExceeded: (kind: "image" | "video" | "audio", limit: number) => string;
+    multiSelection: (count: number, limit: number | null) => string;
+    page: (current: number, total: number) => string;
+    uploadSupport: (type: string, limit: number | null) => string;
+    selectedCount: (count: number) => string;
+    selectedSummary: (title: string, count: number) => string;
+  };
+  generationDock: {
+    ariaLabel: string;
+    promptLabel: string;
+    modes: {
+      video: string;
+      image: string;
+      audio: string;
+      music: string;
+    };
+    controls: {
+      generationType: string;
+      model: string;
+      generationMode: string;
+      reference: string;
+    };
+    generationModes: {
+      speechClone: string;
+      simple: string;
+      custom: string;
+      textToImage: string;
+      imageToImage: string;
+      textToVideo: string;
+      imageToVideo: string;
+      imageToVideoFrames: string;
+      firstLastFrames: string;
+      referenceToVideo: string;
+      multimodalReference: string;
+      multiImageReference: string;
+      reference: string;
+      edit: string;
+    };
+    promptPlaceholders: {
+      audio: string;
+      musicSimple: string;
+      musicCustom: string;
+      image: string;
+      video: string;
+    };
+    parameters: {
+      settings: string;
+      video: string;
+      image: string;
+      audio: string;
+      music: string;
+      simple: string;
+      custom: string;
+      instrumental: string;
+      vocals: string;
+      empty: string;
+      fields: {
+        aspectRatio: string;
+        resolution: string;
+        duration: string;
+      };
+      advanced: {
+        groups: Record<"storyboard" | "videoExtend" | "batch", string>;
+        fields: Record<string, string>;
+        options: Record<string, string>;
+        placeholders: Record<string, string>;
+        shot: (index: number) => string;
+        deleteShot: (index: number) => string;
+        addShot: string;
+        totalDuration: (seconds: string) => string;
+        accessDenied: string;
+        elements: {
+          title: string;
+          shotTitle: (index: number) => string;
+          close: string;
+          intro: (maxElements: number, minImages: number, maxImages: number) => string;
+          add: string;
+          empty: string;
+          fallbackName: (index: number) => string;
+          remove: (name: string) => string;
+          name: string;
+          description: string;
+          descriptionPlaceholder: string;
+          referenceImages: string;
+          media: string;
+          addImages: string;
+          imageRequirements: (minImages: number, maxImages: number, size: string) => string;
+          noElements: string;
+          created: string;
+          maximum: (count: number) => string;
+          cancel: string;
+          save: string;
+          uploader: {
+            uploading: string;
+            uploaded: (count: number, limit: number | null) => string;
+            remove: string;
+            removeMedia: string;
+          };
+        };
+      };
+    };
+    references: {
+      ariaLabel: string;
+      audioAriaLabel: string;
+      image: string;
+      video: string;
+      audio: string;
+      firstFrame: string;
+      lastFrame: string;
+      storyboard: string;
+      speaker: string;
+      emotion: string;
+      addPrefix: string;
+      unsupportedPrefix: string;
+      replacePrefix: string;
+      removePrefix: string;
+      appendPrefix: string;
+      countSuffix: string;
+      limitSuffix: string;
+    };
+    imageShortcuts: {
+      ariaLabel: string;
+      shortcutPrefix: string;
+      currentStylePrefix: string;
+      activePrefix: string;
+      cancelTitle: string;
+      cancelSuffix: string;
+      shortcuts: {
+        multiViewSubject: { label: string; fullLabel: string; title: string };
+        storyboardSheet: { label: string; fullLabel: string; title: string };
+        productWhiteGrid: { label: string; fullLabel: string; title: string };
+        panorama720: { label: string; fullLabel: string; title: string };
+      };
+      styles: {
+        auto: string;
+        ugc: string;
+        commercial: string;
+        comic: string;
+        general: string;
+      };
+      stylePresetPicker?: {
+        locale?: "zh-CN";
+        triggerLabel: string;
+        triggerTitle: string;
+        dialogTitle: string;
+        dialogDescription: string;
+        closeLabel: string;
+        clearLabel: string;
+        activePrefix: string;
+        cancelSuffix: string;
+        categories: Record<
+          "photography" | "illustration" | "render" | "trending" | "oriental" | "narrative",
+          string
+        >;
+        presets: Record<string, { label: string; description: string }>;
+      };
+    };
+    sceneStatus: Record<"video" | "image" | "audio" | "music", {
+      loadingTitle: string;
+      loadingDescription: string;
+      missingTitle: string;
+      missingDescription: string;
+      emptyTitle: string;
+      emptyDescription: string;
+    }>;
+    submit: {
+      createTask: string;
+      createBatch: string;
+      audio: string;
+      music: string;
+    };
+    feedback: {
+      preserveServerMessages: boolean;
+      errorFallback: string;
+      noticeFallback: string;
+      workspaceUnavailable: string;
+      accessDenied: string;
+      featureUnavailable: string;
+      invalidConfiguration: string;
+      uploadFailed: string;
+      uploadMissingUrl: string;
+      uploadSizeExceeded: (kind: "image" | "video" | "audio", limit: string) => string;
+      noAudioModel: string;
+      noMusicModel: string;
+      submitFailed: string;
+      audioSubmitFailed: string;
+      musicSubmitFailed: string;
+      storyboardDurationMismatch: string;
+      batchConfirmTitle: string;
+      batchConfirmDescription: (count: number) => string;
+      batchConfirmAction: string;
+      cancel: string;
+    };
+    promptField: {
+      defaultLabel: string;
+      noMentionMatches: string;
+      collapseEditor: string;
+      collapse: string;
+      expandedEditorPrefix: string;
+      collapsePrompt: string;
+      expandPrompt: string;
+      enlargePrompt: string;
+      expand: string;
+      enlarge: string;
+      characterUnit: string;
+    };
+  };
+};
+import type { UploadAccessCopy } from "./uploadAccess";

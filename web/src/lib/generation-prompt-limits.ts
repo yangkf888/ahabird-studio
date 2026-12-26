@@ -1,0 +1,1 @@
+export const GENERATION_PROMPT_MAX_LENGTH = 5000;

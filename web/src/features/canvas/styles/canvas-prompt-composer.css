@@ -1,0 +1,144 @@
+.canvas-prompt-composer__advanced,
+.canvas-prompt-composer__shot-mode {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.canvas-prompt-composer__advanced-toggle {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--generation-composer-border);
+  border-radius: 10px;
+  background: var(--generation-composer-control);
+  color: var(--text-muted);
+  padding: 0 10px;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 620;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.canvas-prompt-composer__advanced-toggle:hover,
+.canvas-prompt-composer__advanced-toggle:focus-visible,
+.canvas-prompt-composer__advanced-toggle.is-active {
+  border-color: color-mix(in srgb, var(--primary) 48%, var(--generation-composer-border));
+  background: color-mix(in srgb, var(--primary) 10%, var(--generation-composer-control));
+  color: var(--primary);
+  outline: none;
+}
+
+.canvas-prompt-composer__shot-panel {
+  --generation-composer-border: var(--studio-line, var(--border));
+  --generation-composer-control: var(--studio-surface-raised, var(--panel-soft));
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  z-index: 36;
+  display: grid;
+  border: 1px solid var(--generation-composer-border);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--panel) 97%, transparent);
+  color: var(--text);
+  box-shadow: 0 22px 54px color-mix(in srgb, var(--text) 22%, transparent);
+  backdrop-filter: blur(18px);
+}
+
+.canvas-prompt-composer__shot-panel {
+  width: min(520px, calc(100vw - 40px));
+  gap: 12px;
+  padding: 14px;
+}
+
+html[data-theme] .generation-parameter-popover-panel.canvas-prompt-composer__shot-panel.generation-parameter-popover-panel--floating {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+}
+
+.canvas-prompt-composer__shot-panel-header,
+.canvas-prompt-composer__shot-item-header,
+.canvas-prompt-composer__shot-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.canvas-prompt-composer__shot-panel-header {
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.canvas-prompt-composer__shot-list {
+  display: grid;
+  max-height: 320px;
+  overflow: auto;
+  gap: 10px;
+}
+
+.canvas-prompt-composer__shot-item {
+  display: grid;
+  gap: 8px;
+  border: 1px solid var(--generation-composer-border);
+  border-radius: 10px;
+  background: var(--generation-composer-control);
+  padding: 10px;
+}
+
+.canvas-prompt-composer__shot-item-header {
+  justify-content: space-between;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.canvas-prompt-composer__shot-item textarea {
+  min-height: 76px;
+  border: 1px solid var(--generation-composer-border);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--panel-soft) 76%, transparent);
+  color: var(--text);
+  padding: 10px;
+}
+
+.canvas-prompt-composer__shot-item button,
+.canvas-prompt-composer__shot-footer button {
+  display: inline-flex;
+  min-height: 30px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--generation-composer-border);
+  border-radius: 8px;
+  background: var(--generation-composer-control);
+  color: var(--text-muted);
+  padding: 0 10px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.canvas-prompt-composer__shot-item-header button {
+  width: 30px;
+  padding: 0;
+}
+
+.canvas-prompt-composer__shot-footer span {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .canvas-prompt-composer__shot-panel {
+    position: fixed;
+    right: 8px;
+    bottom: 88px;
+    left: 8px;
+    width: auto;
+    max-height: min(70vh, 640px);
+  }
+}

@@ -1,0 +1,15 @@
+html[data-product-ui="studio"] .canvas-manual-text-dialog { padding: 24px; background: rgb(0 0 0 / 36%); -webkit-backdrop-filter: none; backdrop-filter: none; }
+html[data-product-ui="studio"] .canvas-manual-text-dialog__panel { width: min(1100px, 100%); height: min(820px, calc(100dvh - 48px)); min-height: 0; max-height: calc(100dvh - 48px); border-color: var(--studio-line); border-radius: 12px; background: var(--studio-surface); color: var(--studio-text); box-shadow: 0 16px 56px rgb(0 0 0 / 18%); }
+html[data-product-ui="studio"] .canvas-manual-text-dialog__header { gap: 14px; padding: 13px 18px; border-color: var(--studio-line); }
+html[data-product-ui="studio"] .canvas-manual-text-dialog__header strong { color: var(--studio-text); font-size: 14px; font-weight: 600; }
+html[data-product-ui="studio"][data-theme] .canvas-manual-text-dialog__header button { border: 0; border-radius: 7px; background: transparent; box-shadow: none; color: var(--studio-muted); cursor: pointer; }
+html[data-product-ui="studio"][data-theme] .canvas-manual-text-dialog__header button:is(:hover, :focus-visible) { background: transparent; color: var(--studio-text); }
+html[data-product-ui="studio"] .canvas-manual-text-dialog__editor { min-width: 0; padding: 20px; background: var(--studio-surface); color: var(--studio-text); font-size: 14px; line-height: 1.85; overflow-y: auto; overflow-wrap: anywhere; }
+html[data-product-ui="studio"] .canvas-manual-text-dialog__editor:read-only { cursor: text; }
+html[data-product-ui="studio"] .canvas-manual-text-dialog__panel footer { padding: 10px 18px; border-color: var(--studio-line); color: var(--studio-muted); font-size: 11px; }
+html[data-product-ui="studio"] .canvas-manual-text-dialog button:focus-visible { outline: 2px solid var(--studio-accent); outline-offset: 2px; }
+@media (max-width: 600px) {
+  html[data-product-ui="studio"] .canvas-manual-text-dialog { padding: 12px; }
+  html[data-product-ui="studio"] .canvas-manual-text-dialog__panel { height: calc(100dvh - 24px); max-height: calc(100dvh - 24px); }
+  html[data-product-ui="studio"] .canvas-manual-text-dialog__editor { padding: 16px; }
+}

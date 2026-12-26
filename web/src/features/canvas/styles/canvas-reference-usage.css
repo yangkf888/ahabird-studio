@@ -1,0 +1,72 @@
+.canvas-reference-usage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  max-width: 100%;
+  color: var(--composer-muted, var(--text-muted, #777));
+}
+
+.canvas-reference-usage__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 24px;
+  padding: 1px 2px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  line-height: 20px;
+  cursor: help;
+}
+
+.canvas-reference-usage__item svg { flex: 0 0 auto; }
+.canvas-reference-usage__numbers { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.canvas-reference-usage__item:is([data-state="used"], [data-state="full"]) .canvas-reference-usage__count {
+  color: var(--composer-text, var(--text, #333));
+}
+.canvas-reference-usage__item[data-state="over"], .canvas-reference-usage__error {
+  color: var(--danger, #c44949);
+}
+.canvas-reference-usage__item:hover { color: var(--composer-text, var(--text, #333)); }
+.canvas-reference-usage__item[data-state="over"]:hover { color: var(--danger, #c44949); }
+.canvas-reference-usage__item:focus-visible {
+  outline: 2px solid var(--composer-accent, var(--primary, #6d6d78));
+  outline-offset: 2px;
+}
+
+.canvas-reference-usage__tooltip {
+  position: absolute;
+  top: calc(100% + 5px);
+  inset-inline-end: 0;
+  z-index: 40;
+  display: grid;
+  gap: 4px;
+  width: max-content;
+  max-width: min(260px, var(--canvas-reference-usage-tooltip-max-width, calc(100vw - 64px)));
+  padding: 9px 12px;
+  border: 1px solid var(--composer-border, var(--border, #ddd));
+  border-radius: 8px;
+  background: var(--composer-surface, var(--panel, #fff));
+  color: var(--composer-text, var(--text, #333));
+  box-shadow: 0 5px 18px rgb(0 0 0 / 10%);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.canvas-reference-usage__tooltip::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: -6px;
+  height: 6px;
+}
+.canvas-reference-usage__notice { color: var(--composer-muted, var(--text-muted, #777)); }

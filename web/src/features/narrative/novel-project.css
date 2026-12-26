@@ -1,0 +1,188 @@
+.novel-project-panel{height:100%;overflow:auto;padding:32px 40px 64px;color:var(--canvas-studio-text,#202020);background:var(--canvas-studio-bg,#fafafa);font:inherit;box-sizing:border-box}
+.novel-project-panel>*{max-width:850px;margin-left:auto;margin-right:auto}.novel-project-panel header span,.novel-project-panel small{font-size:12px;color:var(--canvas-studio-muted,#707070)}.novel-project-panel h2{font-size:24px;font-weight:550}.novel-project-panel p{font-size:13px;line-height:1.8}.novel-project-panel fieldset{border:0;padding:0;min-width:0}.novel-project-panel legend{font-size:14px;margin:16px 0}.novel-project-panel label{display:flex;flex-direction:column;gap:8px;font-size:13px;margin:16px 0}.novel-project-panel input,.novel-project-panel textarea,.novel-project-panel select,.novel-project-panel button{font:inherit;color:inherit;border:1px solid var(--canvas-studio-line,#dedede);border-radius:8px;background:var(--canvas-studio-surface,#fff);padding:10px;box-sizing:border-box}.novel-project-panel textarea{width:100%;resize:vertical;line-height:1.7}.novel-project-panel button{cursor:pointer}.novel-project-panel :disabled{opacity:.6;cursor:default}.novel-project-panel :focus-visible{outline:2px solid var(--canvas-studio-accent,#202020);outline-offset:3px}.novel-project-starts{display:flex;flex-wrap:wrap;gap:24px}.novel-project-starts label{flex-direction:row;align-items:center}.novel-project-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.novel-project-panel details{padding:16px 0}.novel-project-panel summary{cursor:pointer;font-size:13px}.novel-project-panel ul{padding:0;list-style:none}.novel-project-panel li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;align-items:center;font-size:13px}.novel-project-panel section{margin-top:32px;border-top:1px solid var(--canvas-studio-line,#dedede);padding-top:12px}@media(max-width:640px){.novel-project-panel{padding:24px 18px 48px}.novel-project-grid{grid-template-columns:1fr}.novel-project-panel li{align-items:flex-start;flex-direction:column}}
+.novel-project-panel label.novel-source-review-ack{flex-direction:row;align-items:flex-start;line-height:1.6}.novel-project-panel .novel-source-review-ack input{flex:0 0 auto;margin:3px 0 0;padding:0}
+
+.novel-project-panel .novel-memory-section .novel-memory-confirmation {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.novel-project-panel .novel-memory-section .novel-memory-confirmation input[type="checkbox"] {
+  width: auto;
+  min-height: auto;
+  flex: 0 0 auto;
+}
+.narrative-focused-workspace--novel .novel-project-panel{padding:22px 30px 64px;background:var(--canvas-studio-surface,#fff)}
+.narrative-focused-workspace--novel .novel-project-panel>header h2{margin:6px 0 4px;font-size:20px}
+.narrative-focused-workspace--novel .novel-project-panel>header p{margin-top:0;color:var(--canvas-studio-muted,#707070)}
+.narrative-focused-workspace--novel .novel-project-panel :is(input,textarea,select,button){border-radius:6px;box-shadow:none}
+.narrative-focused-workspace--novel .novel-project-panel section{margin-top:26px}
+.novel-project-panel [data-novel-section]{scroll-margin-top:18px}
+.novel-project-panel .novel-workspace-section{max-width:850px;margin:26px auto 0;border-top:1px solid var(--canvas-studio-line,#dedede);padding-top:12px}
+.novel-project-panel .novel-workspace-section>section{margin-top:0;border-top:0;padding-top:0}
+.novel-project-panel .novel-workspace-section--chapters{max-width:1120px;margin-top:8px;border-top:0;padding-top:0}
+.novel-chapter-workspace>header{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:4px 0 16px;border-bottom:1px solid var(--canvas-studio-line,#dedede)}
+.novel-chapter-workspace>header span{font-size:10px;letter-spacing:.08em;color:var(--canvas-studio-muted,#707070)}
+.novel-chapter-workspace>header h3{margin:5px 0 0;font-size:18px;font-weight:650;line-height:1.4}
+.novel-chapter-workspace>header p{margin:0;color:var(--canvas-studio-muted,#707070);white-space:nowrap}
+.novel-chapter-workspace__layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;min-height:520px;margin-top:16px}
+.novel-chapter-workspace__layout>aside{min-width:0;padding-right:14px;border-right:1px solid var(--canvas-studio-line,#dedede)}
+.novel-chapter-workspace__filters{display:grid;gap:8px;margin-bottom:10px}
+.novel-project-panel .novel-chapter-workspace__filters label{gap:4px;margin:0;color:var(--canvas-studio-muted,#707070);font-size:10px}
+.novel-project-panel .novel-chapter-workspace__filters :is(input,select){width:100%;min-height:36px;padding:7px 9px;background:var(--canvas-studio-surface,#fff);font-size:12px}
+.novel-chapter-workspace__layout>aside nav{display:grid;gap:4px;max-height:calc(100vh - 290px);min-height:320px;overflow:auto;padding:2px;scrollbar-width:thin}
+.novel-project-panel .novel-chapter-workspace__layout>aside nav>button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:7px;width:100%;min-height:48px;padding:7px 8px;border-color:transparent;background:transparent;text-align:left}
+.novel-project-panel .novel-chapter-workspace__layout>aside nav>button:hover{background:var(--canvas-studio-raised,#f5f5f5)}
+.novel-project-panel .novel-chapter-workspace__layout>aside nav>button[aria-current="page"]{border-color:color-mix(in srgb,var(--canvas-studio-accent,#202020) 28%,var(--canvas-studio-line,#dedede));background:color-mix(in srgb,var(--canvas-studio-accent,#202020) 6%,var(--canvas-studio-surface,#fff))}
+.novel-chapter-workspace__layout>aside nav>button span{color:var(--canvas-studio-muted,#707070);font-size:9px;font-variant-numeric:tabular-nums}
+.novel-chapter-workspace__layout>aside nav>button strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:600}
+.novel-chapter-workspace__layout>aside nav>button small{margin:0;white-space:nowrap;font-size:9px}
+.novel-chapter-workspace__layout>article{min-width:0}
+.novel-chapter-workspace__tabs{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border:1px solid var(--canvas-studio-line,#dedede);border-radius:9px;background:var(--canvas-studio-raised,#f5f5f5)}
+.novel-project-panel .novel-chapter-workspace__tabs button{min-height:38px;padding:7px 12px;border-color:transparent;background:transparent;color:var(--canvas-studio-muted,#707070);font-weight:550;white-space:nowrap}
+.novel-project-panel .novel-chapter-workspace__tabs button[aria-pressed="true"]{border-color:var(--canvas-studio-line,#dedede);background:var(--canvas-studio-surface,#fff);color:var(--canvas-studio-text,#202020);box-shadow:0 1px 3px color-mix(in srgb,var(--canvas-studio-text,#202020) 10%,transparent)}
+.novel-project-panel .novel-chapter-workspace__layout>article>section{margin-top:14px;border-top:0;padding-top:0}
+.novel-project-panel .novel-chapter-workspace__layout>article h4{margin:0 0 10px;font-size:15px}
+.novel-project-panel .novel-chapter-workspace__stage>header,.novel-project-panel .novel-chapter-production-inline>header,.novel-project-panel .novel-chapter-prose-inline>header,.novel-project-panel .novel-chapter-review>header{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:14px;padding:0 0 12px;border-bottom:1px solid var(--canvas-studio-line,#dedede)}
+.novel-project-panel .novel-chapter-workspace__stage>header span,.novel-project-panel .novel-chapter-production-inline>header span,.novel-project-panel .novel-chapter-prose-inline>header span,.novel-project-panel .novel-chapter-review>header span{display:block;margin-bottom:4px;color:var(--canvas-studio-muted,#707070);font-size:10px;letter-spacing:.08em}
+.novel-project-panel .novel-chapter-workspace__stage>header :is(h3,h4),.novel-project-panel .novel-chapter-production-inline>header :is(h3,h4),.novel-project-panel .novel-chapter-prose-inline>header :is(h3,h4),.novel-project-panel .novel-chapter-review>header :is(h3,h4){margin:0;font-size:16px}
+.novel-project-panel .novel-chapter-workspace__stage>header p,.novel-project-panel .novel-chapter-production-inline>header p,.novel-project-panel .novel-chapter-prose-inline>header p,.novel-project-panel .novel-chapter-review>header p{max-width:420px;margin:0;color:var(--canvas-studio-muted,#707070);text-align:right}
+.novel-project-panel .novel-chapter-workspace__inline-reader{margin:10px 0 18px;padding:0;border:0;background:transparent}
+.novel-project-panel .novel-chapter-workspace__inline-reader .agent-artifacts-embedded{padding:0}
+.novel-project-panel .novel-chapter-workspace__inline-reader .agent-artifact-reader__text{min-height:180px;padding:16px;border:1px solid var(--canvas-studio-line,#dedede);border-radius:8px;background:var(--canvas-studio-surface,#fff)}
+.novel-project-panel .novel-chapter-workspace__preparation{margin-top:26px;padding-top:22px;border-top:1px solid var(--canvas-studio-line,#dedede)}
+.novel-project-panel .novel-chapter-production-inline,.novel-project-panel .novel-chapter-prose-inline{margin-top:0;border-top:0;padding-top:0}
+.novel-project-panel .novel-chapter-workspace__details{margin-top:14px;padding:12px 14px;border:1px solid var(--canvas-studio-line,#dedede);border-radius:8px;background:var(--canvas-studio-raised,#f5f5f5)}
+.novel-project-panel .novel-chapter-workspace__details summary{font-weight:550}
+.novel-project-panel .novel-chapter-workspace__review-guide,.novel-project-panel .novel-chapter-workspace__memory{margin-top:18px;padding:18px;border:1px solid var(--canvas-studio-line,#dedede);border-radius:9px;background:var(--canvas-studio-surface,#fff)}
+.novel-project-panel .novel-chapter-workspace__review-guide h5,.novel-project-panel .novel-chapter-workspace__memory>h5{margin:0 0 8px;font-size:14px}
+.novel-project-panel .novel-chapter-workspace__memory .novel-memory-section{margin-top:0;border-top:0;padding-top:0}
+.novel-project-panel .novel-chapter-review{margin-top:14px;border-top:0;padding-top:0}
+.novel-chapter-review__verdict{display:grid;grid-template-columns:minmax(140px,.7fr) minmax(220px,1.3fr);gap:10px 24px;margin-top:16px;padding:20px;border:1px solid var(--canvas-studio-line,#dedede);border-radius:10px;background:var(--canvas-studio-surface,#fff)}
+.novel-chapter-review__verdict.is-passed{border-color:color-mix(in srgb,#2f7d58 34%,var(--canvas-studio-line,#dedede));background:color-mix(in srgb,#2f7d58 5%,var(--canvas-studio-surface,#fff))}
+.novel-chapter-review__verdict.needs-work{border-color:color-mix(in srgb,#b46b2a 35%,var(--canvas-studio-line,#dedede));background:color-mix(in srgb,#b46b2a 5%,var(--canvas-studio-surface,#fff))}
+.novel-chapter-review__verdict.has-advice{border-color:var(--canvas-studio-line,#dedede);background:var(--canvas-studio-surface,#fff)}
+.novel-chapter-review__verdict span{color:var(--canvas-studio-muted,#707070);font-size:11px}.novel-project-panel .novel-chapter-review__verdict h4{margin:4px 0 0;font-size:22px}.novel-chapter-review__verdict>p{margin:0}
+.novel-chapter-review__verdict dl{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 0}.novel-chapter-review__verdict dl div{padding:10px 12px;border-radius:8px;background:color-mix(in srgb,var(--canvas-studio-text,#202020) 4%,transparent)}.novel-chapter-review__verdict dt{color:var(--canvas-studio-muted,#707070);font-size:11px}.novel-chapter-review__verdict dd{margin:3px 0 0;font-size:18px;font-weight:650}
+.novel-chapter-review__next,.novel-chapter-review__empty{margin-top:14px;padding:16px 18px;border:1px solid var(--canvas-studio-line,#dedede);border-radius:9px;background:var(--canvas-studio-raised,#f5f5f5)}.novel-chapter-review__next strong,.novel-chapter-review__empty strong{font-size:14px}.novel-chapter-review__next p,.novel-chapter-review__empty p{margin-bottom:0}
+@media(max-width:800px){.novel-chapter-workspace>header{align-items:flex-start;flex-direction:column}.novel-chapter-workspace>header p{white-space:normal}.novel-chapter-workspace__layout{grid-template-columns:1fr}.novel-chapter-workspace__layout>aside{padding:0 0 12px;border-right:0;border-bottom:1px solid var(--canvas-studio-line,#dedede)}.novel-chapter-workspace__filters{grid-template-columns:1fr 1fr}.novel-chapter-workspace__layout>aside nav{grid-template-columns:repeat(2,minmax(0,1fr));max-height:220px;min-height:0}.novel-project-panel .novel-chapter-workspace__stage>header,.novel-project-panel .novel-chapter-production-inline>header,.novel-project-panel .novel-chapter-prose-inline>header,.novel-project-panel .novel-chapter-review>header{align-items:flex-start;flex-direction:column;gap:6px}.novel-project-panel .novel-chapter-workspace__stage>header p,.novel-project-panel .novel-chapter-production-inline>header p,.novel-project-panel .novel-chapter-prose-inline>header p,.novel-project-panel .novel-chapter-review>header p{text-align:left}.novel-chapter-review__verdict{grid-template-columns:1fr}.novel-chapter-review__verdict dl{grid-column:1}}
+
+/* In the focused novel studio, the chapter directory is the left column and
+   the manuscript is a separate reading surface with its own scroll position. */
+.narrative-focused-workspace--novel .project-content-layer:has(> .novel-project-panel) { overflow:hidden; }
+.narrative-focused-workspace--novel .novel-project-panel:has(> .novel-workspace-section--chapters:not([hidden])) { overflow:hidden;padding:0; }
+.narrative-focused-workspace--novel .novel-project-panel>.novel-workspace-section--chapters:not([hidden]) { width:100%;height:100%;max-width:none;margin:0;padding:0;border:0; }
+.narrative-focused-workspace--novel .novel-workspace-section--chapters>.novel-chapter-workspace { display:grid;grid-template-columns:250px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);width:100%;height:100%;min-height:0; }
+.narrative-focused-workspace--novel .novel-chapter-workspace>.novel-chapter-workspace__layout { display:contents; }
+.narrative-focused-workspace--novel .novel-chapter-workspace>header { grid-column:2;grid-row:1;align-items:center;min-width:0;min-height:64px;margin:0;padding:16px clamp(24px,3vw,48px);border-bottom:1px solid var(--canvas-studio-line,#dedede); }
+.narrative-focused-workspace--novel .novel-chapter-workspace>header h3 { margin:0;font-size:20px;font-weight:650;line-height:1.45; }
+.narrative-focused-workspace--novel .novel-chapter-workspace>header p { font-size:12px;white-space:normal;text-align:right; }
+.narrative-focused-workspace--novel .novel-chapter-workspace>p[role] { grid-column:2;grid-row:2;padding:24px clamp(24px,3vw,48px); }
+.narrative-focused-workspace--novel .novel-chapter-workspace>.workspace-loading { grid-column:1 / -1;grid-row:2;min-height:0; }
+.narrative-focused-workspace--novel .novel-chapter-workspace__layout>aside { grid-column:1;grid-row:1 / span 2;display:flex;flex-direction:column;min-width:0;min-height:0;height:100%;overflow:hidden;padding:22px 12px 18px 16px;border-right:1px solid var(--canvas-studio-line,#dedede);background:color-mix(in srgb,var(--canvas-studio-raised,#f5f5f5) 30%,var(--canvas-studio-surface,#fff));box-sizing:border-box; }
+
+.narrative-focused-workspace--novel .novel-chapter-workspace__filters { flex:0 0 auto;gap:10px;margin-bottom:16px; }
+.narrative-focused-workspace--novel .novel-chapter-workspace__filters label { font-size:11px; }
+.narrative-focused-workspace--novel .novel-chapter-workspace__filters :is(input,select) { min-height:38px;font-size:12px; }
+.narrative-focused-workspace--novel .novel-chapter-workspace__layout>aside nav { display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:4px;flex:1;min-height:0;max-height:none;overflow-y:auto;overflow-x:hidden;padding:0 3px 8px 0;scrollbar-width:thin;scrollbar-color:var(--canvas-studio-line,#dedede) transparent; }
+.narrative-focused-workspace--novel .novel-chapter-workspace__layout>aside>p { margin:0 4px;color:var(--canvas-studio-muted,#707070);font-size:13px;line-height:1.6; }
+.narrative-focused-workspace--novel .novel-project-panel .novel-chapter-workspace__layout>aside nav>button { min-height:52px;grid-template-columns:minmax(0,1fr);gap:3px;padding:8px 9px;border:1px solid transparent;border-radius:7px; }
+.narrative-focused-workspace--novel .novel-chapter-workspace__layout>aside nav>button span { grid-row:1 / span 2;align-self:start;padding-top:2px;font-size:10px; }
+.narrative-focused-workspace--novel .novel-chapter-workspace__layout>aside nav>button strong { font-size:13px;line-height:1.45; }
+.narrative-focused-workspace--novel .novel-chapter-workspace__layout>aside nav>button small { grid-column:1;font-size:11px;line-height:1.35; }
+.narrative-focused-workspace--novel .novel-project-panel .novel-chapter-workspace__layout>aside nav>button[aria-current="page"] { border-color:color-mix(in srgb,var(--canvas-studio-accent,#202020) 18%,var(--canvas-studio-line,#dedede));background:color-mix(in srgb,var(--canvas-studio-accent,#202020) 7%,var(--canvas-studio-surface,#fff)); }
+.narrative-focused-workspace--novel .novel-chapter-workspace__layout>article { --novel-reading-paper:color-mix(in srgb,var(--canvas-studio-surface,#fff) 93%,#ecd7b5);grid-column:2;grid-row:2;min-width:0;min-height:0;width:100%;max-width:none;margin:0;overflow-y:auto;overflow-x:hidden;padding:0 clamp(24px,3vw,48px) 80px;background:var(--novel-reading-paper);box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--canvas-studio-line,#dedede) transparent; }
+html[data-theme="dark"] .narrative-focused-workspace--novel .novel-chapter-workspace__layout>article { --novel-reading-paper:color-mix(in srgb,var(--canvas-studio-surface,#212121) 96%,#8d7554); }
+.narrative-focused-workspace--novel .novel-chapter-workspace__layout>article>* { width:min(100%,850px);margin-right:auto;margin-left:auto; }
+.narrative-focused-workspace--novel .novel-chapter-workspace__tabs { position:sticky;top:0;z-index:3;display:flex;justify-content:flex-start;flex-wrap:nowrap;gap:clamp(14px,1.5vw,26px);height:52px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;padding:0;border:0;border-bottom:1px solid var(--canvas-studio-line,#dedede);border-radius:0;background:var(--novel-reading-paper);box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--canvas-studio-line,#dedede) transparent; }
+.narrative-focused-workspace--novel .novel-project-panel .novel-chapter-workspace__tabs button { flex:0 0 auto;min-width:max-content;min-height:52px;padding:0 2px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--canvas-studio-muted,#707070);font-size:14px;font-weight:560;box-shadow:none; }
+.narrative-focused-workspace--novel .novel-project-panel .novel-chapter-workspace__tabs button:hover { color:var(--canvas-studio-text,#202020); }
+.narrative-focused-workspace--novel .novel-project-panel .novel-chapter-workspace__tabs button[aria-pressed="true"] { border:0;border-bottom:2px solid var(--canvas-studio-accent,#202020);border-radius:0;background:transparent;color:var(--canvas-studio-text,#202020);font-weight:650;box-shadow:none; }
+.narrative-focused-workspace--novel .novel-project-panel .novel-chapter-workspace__layout>article>section { margin-top:28px; }
+.narrative-focused-workspace--novel .novel-chapter-workspace__empty { padding:46px 0; }
+.narrative-focused-workspace--novel .novel-chapter-workspace__empty h4 { margin:0 0 10px;font-size:22px; }
+.narrative-focused-workspace--novel .novel-chapter-workspace__empty p { max-width:38em;color:var(--canvas-studio-muted,#707070);font-size:15px;line-height:1.8; }
+.narrative-focused-workspace--novel .novel-project-panel .novel-chapter-workspace__inline-reader { margin:16px 0 26px; }
+.narrative-focused-workspace--novel .novel-project-panel .novel-chapter-workspace__inline-reader .agent-artifacts-embedded { margin:0;border:0;padding:0; }
+.narrative-focused-workspace--novel .novel-chapter-workspace__inline-reader .agent-artifact-reader { width:100%;padding:0; }
+.narrative-focused-workspace--novel .novel-project-panel .novel-chapter-workspace__inline-reader .agent-artifact-reader__text { min-height:180px;padding:0;border:0;border-radius:0;background:transparent;font-size:17px;line-height:1.9; }
+.narrative-focused-workspace--novel .novel-project-panel .novel-chapter-workspace__inline-reader .agent-narrative-document { max-width:100%; }
+.narrative-focused-workspace--novel .novel-project-inline-reader { margin:24px 0 28px; }
+.narrative-focused-workspace--novel .novel-project-inline-reader .agent-artifacts-embedded { margin:0;border:0;padding:0; }
+.narrative-focused-workspace--novel .novel-project-inline-reader .agent-artifact-reader { width:100%;padding:0; }
+.narrative-focused-workspace--novel .novel-project-inline-reader .agent-artifact-reader__text { font-size:17px;line-height:1.9; }
+.narrative-focused-workspace--novel .novel-chapter-workspace__layout>article :is(p,li) { font-size:15px;line-height:1.8; }
+.narrative-focused-workspace--novel .novel-chapter-workspace__layout>article .agent-narrative-document :is(p,li) { font-size:17px;line-height:1.9; }
+.narrative-focused-workspace--novel .novel-chapter-review__history { display:flex;align-items:end;justify-content:space-between;gap:16px;margin-top:22px;padding:0 0 18px;border-bottom:1px solid var(--canvas-studio-line,#dedede); }
+.narrative-focused-workspace--novel .novel-chapter-review__history label { display:grid;gap:6px;min-width:260px;margin:0;font-size:12px;color:var(--canvas-studio-muted,#707070); }
+.narrative-focused-workspace--novel .novel-chapter-review__history select { width:100%;min-height:38px;font-size:14px;color:var(--canvas-studio-text,#202020); }
+.narrative-focused-workspace--novel .novel-chapter-review__history p { max-width:440px;margin:0;color:var(--canvas-studio-muted,#707070);font-size:13px;line-height:1.6; }
+
+/* Read-only novel assets use dividers and whitespace instead of nested cards. */
+.narrative-focused-workspace--novel .novel-chapter-workspace__layout>article :is(.novel-chapter-workspace__memory,.novel-chapter-workspace__review-guide,.novel-chapter-workspace__details,.novel-chapter-review__verdict,.novel-chapter-review__next,.novel-chapter-review__empty) { border:0;border-top:1px solid var(--canvas-studio-line,#dedede);border-radius:0;background:transparent;box-shadow:none; }
+.narrative-focused-workspace--novel .novel-chapter-workspace__layout>article :is(.novel-chapter-workspace__memory,.novel-chapter-workspace__review-guide,.novel-chapter-review__verdict,.novel-chapter-review__next,.novel-chapter-review__empty) { padding:20px 0; }
+.narrative-focused-workspace--novel .novel-chapter-workspace__layout>article .novel-chapter-workspace__details { padding:14px 0; }
+.narrative-focused-workspace--novel .novel-chapter-workspace__memory .novel-memory-section { margin:0;border:0;padding:0;background:transparent; }
+.narrative-focused-workspace--novel .novel-chapter-review__verdict.is-passed { border-top-color:#4f8a69; }
+.narrative-focused-workspace--novel .novel-chapter-review__verdict.needs-work { border-top-color:#b5824a; }
+.narrative-focused-workspace--novel .novel-chapter-review__verdict dl { gap:0; }
+.narrative-focused-workspace--novel .novel-chapter-review__verdict dl div { padding:8px 16px;border-right:1px solid var(--canvas-studio-line,#dedede);border-radius:0;background:transparent; }
+.narrative-focused-workspace--novel .novel-chapter-review__verdict dl div:first-child { padding-left:0; }
+.narrative-focused-workspace--novel .novel-chapter-review__verdict dl div:last-child { border-right:0; }
+.narrative-focused-workspace--novel .novel-project-inline-reader .agent-artifact-reader__text,
+.narrative-focused-workspace--novel .novel-chapter-workspace__inline-reader .agent-artifact-reader__text { border:0;border-radius:0;background:transparent;box-shadow:none; }
+
+@media(max-width:800px) {
+  .narrative-focused-workspace--novel .novel-chapter-review__history { align-items:stretch;flex-direction:column; }
+  .narrative-focused-workspace--novel .novel-chapter-review__history label { min-width:0; }
+  .narrative-focused-workspace--novel .novel-project-panel:has(> .novel-workspace-section--chapters:not([hidden])) { overflow:auto; }
+  .narrative-focused-workspace--novel .novel-workspace-section--chapters>.novel-chapter-workspace { display:block;height:auto;min-height:100%; }
+  .narrative-focused-workspace--novel .novel-chapter-workspace>header { min-height:0;padding:20px 18px; }
+  .narrative-focused-workspace--novel .novel-chapter-workspace__layout { display:grid;grid-template-columns:minmax(0,1fr);gap:0;min-height:0;margin:0; }
+  .narrative-focused-workspace--novel .novel-chapter-workspace__layout>aside { grid-column:1;grid-row:1;height:auto;max-height:260px;padding:18px;border-right:0;border-bottom:1px solid var(--canvas-studio-line,#dedede); }
+  .narrative-focused-workspace--novel .novel-chapter-workspace__layout>aside nav { max-height:140px; }
+  .narrative-focused-workspace--novel .novel-chapter-workspace__layout>article { grid-column:1;grid-row:2;overflow:visible;padding:0 18px 48px; }
+  .narrative-focused-workspace--novel .novel-chapter-workspace__tabs { gap:14px; }
+  .narrative-focused-workspace--novel .novel-chapter-workspace>p[role] { padding:18px; }
+}
+
+
+/* Keep directory chrome separate from the manuscript's semantic lists. */
+.novel-chapter-directory-heading { display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;gap:12px;margin:0 4px 16px; }
+.novel-project-panel .novel-chapter-directory-heading h2 { margin:0;font-size:14px;font-weight:600;line-height:1.5; }
+.novel-chapter-directory-heading>span { color:var(--canvas-studio-muted,#707070);font-size:12px;font-variant-numeric:tabular-nums; }
+.novel-project-panel .agent-narrative-document :is(ul,ol) { display:block;margin:0 0 1.1em;padding-left:1.5em; }
+.novel-project-panel .agent-narrative-document ul { list-style:disc; }
+.novel-project-panel .agent-narrative-document ol { list-style:decimal; }
+.novel-project-panel .agent-narrative-document li { display:list-item;margin:0 0 .45em;padding:0 0 0 .15em;font-size:inherit;line-height:inherit; }
+.novel-project-panel .agent-narrative-document li::marker { color:var(--canvas-studio-muted,#707070); }
+.novel-project-panel .novel-output-tools { display:flex;justify-content:flex-end;margin-top:16px; }
+.novel-project-panel .novel-output-refresh { display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;padding:5px 8px;border:0;border-radius:6px;background:transparent;color:var(--canvas-studio-muted,#707070);font-size:12px; }
+.novel-project-panel .novel-output-refresh:hover:not(:disabled) { color:var(--canvas-studio-text,#202020);background:var(--canvas-studio-raised,#f5f5f5); }
+.novel-project-panel .novel-output-notice { color:var(--canvas-studio-muted,#707070);font-size:13px;line-height:1.7; }
+.narrative-focused-workspace--novel .novel-project-inline-reader { margin-top:0; }
+.narrative-focused-workspace--novel .novel-chapter-workspace__inline-reader { margin-top:0; }
+.narrative-focused-workspace--novel .novel-chapter-workspace__tabs { scroll-padding-inline:8px; }
+
+/* Versions are a compact reading tool, not another full-width form field. */
+.narrative-focused-workspace--novel .novel-project-panel .agent-artifact-versionbar {
+  display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;min-height:32px;margin:0 0 16px;
+}
+.narrative-focused-workspace--novel .novel-project-panel .agent-artifact-versionbar label {
+  display:flex;flex:0 1 auto;flex-direction:row;align-items:center;gap:8px;min-width:0;max-width:100%;margin:0;color:var(--canvas-studio-muted,#707070);font-size:12px;white-space:nowrap;
+}
+.narrative-focused-workspace--novel .novel-project-panel .agent-artifact-versionbar select {
+  flex:0 1 auto;width:clamp(180px,22vw,300px);min-width:0;max-width:300px;height:32px;min-height:32px;padding:4px 8px;border:1px solid var(--canvas-studio-line,#dedede);border-radius:6px;background:var(--canvas-studio-surface,#fff);font-size:12px;line-height:1.5;
+}
+.narrative-focused-workspace--novel .novel-project-panel .agent-artifact-versionbar button {
+  min-height:32px;padding:5px 8px;border-color:transparent;background:transparent;color:var(--canvas-studio-muted,#707070);font-size:12px;
+}
+.narrative-focused-workspace--novel .novel-project-panel .agent-artifact-versionbar button:is(:hover,:focus-visible):not(:disabled) { background:var(--canvas-studio-raised,#f5f5f5);color:var(--canvas-studio-text,#202020); }
+.narrative-focused-workspace--novel .novel-project-panel :is(.novel-project-inline-reader,.novel-chapter-workspace__inline-reader),
+.narrative-focused-workspace--novel .novel-project-panel :is(.novel-project-inline-reader,.novel-chapter-workspace__inline-reader) .agent-artifacts-layout--focused { margin-top:0; }
+.narrative-focused-workspace--novel .novel-project-panel .agent-artifact-reader .agent-narrative-document > :first-child { margin-top:0;padding-top:0; }
+@media(max-width:600px) {
+  .narrative-focused-workspace--novel .novel-project-panel .agent-artifact-versionbar label { width:100%; }
+  .narrative-focused-workspace--novel .novel-project-panel .agent-artifact-versionbar select { flex:1;width:100%;max-width:100%; }
+}

@@ -1,0 +1,161 @@
+.creation-popular-skills { width: min(860px, 100%); margin: 22px auto 0; }
+.creation-popular-skills__heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+.creation-popular-skills__heading h2 { margin: 0; color: var(--studio-muted, var(--subtext)); font-size: 12px; font-weight: 400; }
+.creation-popular-skills .creation-popular-skills__heading > button { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0; border: 0; background: transparent; color: var(--studio-muted, var(--subtext)); font: inherit; font-size: 12px; cursor: pointer; }
+.creation-popular-skills__items { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
+.creation-popular-skills .creation-popular-skill { display: inline-flex; align-items: center; gap: 8px; min-height: 37px; min-width: 143px; max-width: 100%; padding: 4px 13px 4px 5px; border: 1px solid var(--studio-line, var(--border)); border-radius: 10px; background: color-mix(in srgb, var(--studio-brand-soft, #f3eee6) 20%, var(--studio-surface, #fff)); color: var(--studio-muted, var(--subtext)); font: inherit; font-size: 11px; font-weight: 400; line-height: 1.5; cursor: pointer; transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease, transform 180ms ease; animation: popular-skill-enter 340ms ease-out both; }
+.creation-popular-skill > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.creation-popular-skill__cover { display: grid; place-items: center; flex: 0 0 38px; width: 38px; height: 29px; overflow: hidden; border-radius: 6px; background: var(--studio-brand-soft, #f3eee6); color: var(--studio-brand, #967344); }
+.creation-popular-skill__cover img { width: 100%; height: 100%; object-fit: cover; }
+.creation-popular-skill:hover, .creation-popular-skill[aria-pressed="true"] { border-color: var(--studio-brand-line, #b99d77); background: var(--studio-brand-soft, #f3eee6); color: var(--studio-text, var(--text)); }
+.creation-popular-skill:enabled:hover { transform: translateY(-2px); }
+.creation-popular-skill:nth-child(2n) { animation-delay: 35ms; }
+.creation-popular-skill:nth-child(3n) { animation-delay: 70ms; }
+.creation-popular-skill:nth-child(4n) { animation-delay: 105ms; }
+@keyframes popular-skill-enter { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+.creation-popular-skill[aria-pressed="true"] { color: var(--studio-brand, #967344); }
+.creation-popular-skills button:disabled { cursor: default; opacity: .5; }
+@media (max-width: 760px) {
+  .creation-popular-skills__items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .creation-popular-skills .creation-popular-skill { min-width: 0; min-height: 44px; padding-right: 8px; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { .creation-popular-skills .creation-popular-skill { transition: none; animation: none; } .creation-popular-skill:enabled:hover { transform: none; } }
+
+/* Only the welcome shelf uses large cards. The standalone Agent stays compact. */
+.creation-popular-skills--gallery {
+  container-type: inline-size;
+  width: 100%;
+  margin: clamp(28px, 4dvh, 56px) auto 0;
+}
+.creation-popular-skills--gallery .creation-popular-skills__heading { margin-bottom: 10px; }
+.creation-popular-skills--gallery .creation-popular-skills__heading h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: auto;
+  color: var(--creation-ink);
+  font-size: 18px;
+  font-weight: 600;
+}
+.creation-popular-skills--gallery h2 svg { color: #ff773d; fill: #ffab47; }
+.creation-popular-skills--gallery .creation-popular-skills__heading > button { color: var(--creation-muted); font-size: 13px; }
+.creation-popular-skills--gallery .creation-popular-skills__heading > button:hover { color: var(--creation-accent); }
+.creation-skill-paging { display: flex; gap: 8px; }
+.creation-skill-paging button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--studio-line);
+  border-radius: 50%;
+  color: var(--creation-ink);
+  background: var(--studio-surface);
+  cursor: pointer;
+}
+.creation-skill-paging button:hover:enabled { color: var(--creation-accent); border-color: currentColor; }
+.creation-popular-skills--gallery .creation-popular-skills__items {
+  --columns: 6;
+  --gap: 16px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: none;
+  grid-auto-columns: calc((100% + var(--gap)) / var(--columns) - var(--gap));
+  justify-content: start;
+  gap: var(--gap);
+  margin: 0 -5px;
+  padding: 6px 5px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-padding-inline: 5px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.creation-popular-skills--gallery .creation-popular-skill {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+  min-height: 104px;
+  aspect-ratio: 1.55;
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #7998c4, #335788);
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.4;
+  text-align: left;
+  color: white;
+  scroll-snap-align: start;
+  animation: none;
+  transition: transform 260ms cubic-bezier(.2,.7,.2,1);
+}
+.creation-popular-skills--gallery .creation-popular-skill__cover,
+.creation-popular-skills--gallery .creation-popular-skill__cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: auto;
+  height: auto;
+  background: transparent;
+  color: white;
+  border-radius: inherit;
+}
+.creation-popular-skills--gallery .creation-popular-skill__cover img {
+  position: absolute;
+  inset: 0;
+  object-position: 50% 32%;
+  transition: transform .55s cubic-bezier(.2,.7,.2,1);
+}
+.creation-popular-skills--gallery .creation-popular-skill__cover::after {
+  z-index: 0;
+  background: linear-gradient(0deg, rgb(6 15 32 / 82%), rgb(8 16 32 / 48%) 23%, transparent 66%);
+}
+.creation-popular-skills--gallery .creation-popular-skill > span:last-child { text-shadow: 0 1px 4px #060b165c; }
+.creation-popular-skill__mark {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  color: #1b3153;
+  opacity: 0;
+  transform: translate(-3px, 3px);
+  transition: opacity .2s, transform .2s;
+}
+.creation-popular-skills--gallery .creation-popular-skill:is(:enabled:hover, :focus-visible, [aria-pressed="true"]) .creation-popular-skill__mark { opacity: 1; transform: none; }
+.creation-popular-skills--gallery .creation-popular-skill[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--studio-surface), 0 0 0 4px var(--creation-accent); }
+html[data-theme="light"] .creation-popular-skills--gallery .creation-popular-skill[aria-pressed="true"] .creation-popular-skill__mark { color: #fff; background: #2563eb; }
+html[data-theme="dark"] .creation-popular-skills--gallery .creation-popular-skill[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--studio-bg), 0 0 0 3px var(--studio-muted);
+}
+html[data-theme="dark"] .creation-popular-skill__mark { color: var(--studio-accent-foreground); background: var(--studio-accent); }
+@container (max-width: 1030px) { .creation-popular-skills--gallery .creation-popular-skills__items { --columns: 5; --gap: 12px; } }
+@container (max-width: 830px) { .creation-popular-skills--gallery .creation-popular-skills__items { --columns: 4; } }
+@container (max-width: 665px) { .creation-popular-skills--gallery .creation-popular-skills__items { --columns: 3; } }
+@container (max-width: 510px) {
+  .creation-popular-skills--gallery .creation-popular-skills__items { --columns: 2.2; --gap: 10px; }
+  .creation-popular-skills--gallery .creation-popular-skills__heading { gap: 12px; margin-bottom: 6px; }
+  .creation-popular-skills--gallery .creation-popular-skills__heading h2 { font-size: 16px; }
+  .creation-popular-skills--gallery .creation-popular-skill { padding: 10px; font-size: 13px; border-radius: 13px; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .creation-popular-skills--gallery .creation-popular-skill:enabled:hover { transform: translateY(-3px); }
+  .creation-popular-skills--gallery .creation-popular-skill:enabled:hover img { transform: scale(1.07); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .creation-popular-skills--gallery .creation-popular-skills__items { scroll-behavior: auto; }
+  .creation-popular-skills--gallery :is(.creation-popular-skill, .creation-popular-skill__mark, .creation-popular-skill__cover img) { transition: none; }
+}
+@media (forced-colors: active) {
+  .creation-popular-skills--gallery .creation-popular-skill { border: 1px solid ButtonText; }
+  .creation-popular-skills--gallery .creation-popular-skill__cover { display: none; }
+}

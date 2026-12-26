@@ -1,0 +1,152 @@
+.generation-model-picker__menu {
+  box-sizing: border-box;
+  width: min(420px, calc(100vw - 24px));
+  min-width: min(420px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  padding: 6px;
+}
+
+.generation-model-picker__menu > [role="listbox"] {
+  /* Reserve the scrollbar width before filtering or keyboard scrolling so tags
+     keep the same wrapping width throughout an open menu. */
+  scrollbar-gutter: stable;
+}
+
+.generation-model-picker__menu .ui-select-search {
+  margin: 0 4px 5px;
+  padding: 0 6px 5px;
+  border-color: var(--studio-line, var(--border));
+  color: var(--studio-muted, var(--subtext));
+}
+
+.generation-model-picker__menu .ui-select-search:focus-within {
+  border-color: var(--studio-brand-line, var(--border));
+}
+
+.generation-model-picker__menu .ui-select-search input {
+  height: 36px;
+  font-size: 13px;
+  color: var(--studio-text, var(--text));
+}
+
+html[data-theme] .ui-select-content.generation-model-picker__menu .generation-model-picker__option {
+  align-items: flex-start;
+  min-height: 42px;
+  margin: 2px 0;
+  padding: 10px 10px 10px 31px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  box-shadow: none;
+}
+
+html[data-theme] .ui-select-content.generation-model-picker__menu .generation-model-picker__option:hover,
+html[data-theme] .ui-select-content.generation-model-picker__menu .generation-model-picker__option[data-highlighted] {
+  background: var(--studio-hover, var(--panel-soft));
+  box-shadow: none;
+}
+
+html[data-theme] .ui-select-content.generation-model-picker__menu .generation-model-picker__option[data-selected="true"] {
+  background: var(--studio-brand-soft, var(--panel-soft));
+  border-color: var(--studio-brand-line, var(--border));
+  box-shadow: none;
+}
+
+.generation-model-picker__option > span:first-child {
+  top: 14px;
+  left: 8px;
+  color: var(--studio-brand, var(--primary));
+}
+
+.generation-model-picker__option-content,
+.generation-model-picker__option .model-choice-option {
+  width: 100%;
+  min-width: 0;
+}
+
+.generation-model-picker__menu .model-choice-option__title-row {
+  min-height: 20px;
+}
+
+.generation-model-picker__menu .model-choice-option__label > .model-choice-label__name {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+html[data-theme] .ui-select-content.generation-model-picker__menu .model-choice-option__badge {
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--studio-muted, var(--subtext));
+  box-shadow: none;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.generation-model-picker__menu .model-choice-option__tags {
+  gap: 4px;
+  margin-top: 6px;
+}
+
+html[data-theme] .ui-select-content.generation-model-picker__menu .model-choice-option__tag {
+  min-height: 20px;
+  padding: 1px 5px;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: none;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+html[data-theme] .ui-select-content.generation-model-picker__menu .model-choice-option__description {
+  display: -webkit-box;
+  margin-top: 5px;
+  overflow: hidden;
+  background: none;
+  color: var(--studio-muted, var(--subtext));
+  -webkit-text-fill-color: currentColor;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+/* Keep capabilities and descriptions in the row at all times. Hiding them with
+   display:none made pointer/focus changes resize rows and shift nearby models. */
+
+.generation-model-picker__group-label {
+  padding: 12px 10px 5px;
+  color: var(--studio-muted, var(--subtext));
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.generation-model-picker__empty {
+  padding: 26px 12px;
+  text-align: center;
+  color: var(--studio-muted, var(--subtext));
+  font-size: 13px;
+}
+
+.generation-model-picker__disabled-reason {
+  display: block;
+  margin-top: 5px;
+  color: var(--studio-muted, var(--subtext));
+  font-size: 12px;
+  line-height: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .generation-model-picker__menu,
+  .generation-model-picker__option {
+    animation: none;
+    transition: none;
+  }
+}

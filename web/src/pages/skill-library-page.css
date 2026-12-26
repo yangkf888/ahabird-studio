@@ -1,0 +1,65 @@
+.skill-library-page {
+  --ag-text: var(--text);
+  --ag-muted: var(--subtext);
+  --ag-line: var(--border);
+  --ag-surface: var(--panel);
+  --ag-soft: var(--panel-soft);
+  --ag-accent: var(--primary);
+  --ag-accent-soft: var(--primary-soft, var(--panel-soft));
+  min-height: 100%;
+  width: min(1450px, 100%);
+  margin: 0 auto;
+  padding: 30px clamp(18px, 3vw, 48px) 64px;
+}
+.skill-library-page .agent-library { margin-top: 0; }
+.skill-library-page__return { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 18px; padding: 4px 0; border: 0; background: transparent; color: var(--subtext); font: inherit; font-size: 13px; cursor: pointer; }
+.skill-library-page__return:hover { color: var(--text); }
+.skill-library-page .agent-library-title { padding-bottom: 4px; }
+.skill-library-page .agent-library-title h1 { margin: 0; font-size: clamp(28px, 2.4vw, 32px); line-height: 1.4; letter-spacing: -.035em; color: var(--text); font-weight: 650; }
+.skill-library-page .agent-library-count strong { font-size: 22px; font-weight: 550; }
+.skill-library-page .agent-skill-card { box-shadow: none; }
+.skill-library-page .agent-skill-card:hover { transform: none; box-shadow: none; }
+.skill-library-page .agent-skill-card > p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.skill-library-page__status { display: flex; align-items: center; gap: 14px; color: var(--subtext); font-size: 13px; min-height: 160px; }
+.skill-library-page__status button { border: 1px solid var(--border); border-radius: 7px; background: var(--panel); color: var(--text); padding: 7px 12px; }
+
+html[data-product-ui="studio"] .skill-library-page {
+  --skill-polish-accent: var(--studio-brand, #967344);
+  --skill-polish-tint: color-mix(in srgb, var(--skill-polish-accent) 8%, var(--studio-surface));
+}
+html[data-product-ui="studio"] .skill-library-page .studio-skill-library .agent-library-controls { margin-top: 20px; padding-bottom: 12px; }
+html[data-product-ui="studio"] .skill-library-page .studio-skill-library .agent-library-tabs button { transition: color 160ms ease, border-color 160ms ease; }
+html[data-product-ui="studio"] .skill-library-page .studio-skill-library .agent-library-tabs button[aria-selected="true"] { border-color: var(--skill-polish-accent); }
+html[data-product-ui="studio"] .skill-library-page .studio-skill-library .agent-library-search { min-height: 38px; border-radius: 9px; background: var(--studio-surface); }
+html[data-product-ui="studio"] .skill-library-page .studio-skill-library .agent-library-search:focus-within { border-color: var(--skill-polish-accent); box-shadow: 0 0 0 3px var(--skill-polish-tint); }
+html[data-product-ui="studio"] .skill-library-page .studio-skill-library .agent-library-search input:focus-visible { outline: none; }
+html[data-product-ui="studio"] .skill-library-page .agent-library-delivery { min-height: 38px; border-color: var(--studio-line); border-radius: 9px; background: var(--studio-surface); color: var(--studio-text); }
+html[data-product-ui="studio"] .skill-library-page .studio-skill-library .agent-library-filters { gap: 6px; margin-top: 18px; }
+html[data-product-ui="studio"] .skill-library-page .studio-skill-library .agent-library-filters button { min-height: 32px; border-radius: 7px; transition: background 160ms ease, color 160ms ease, border-color 160ms ease; }
+html[data-product-ui="studio"] .skill-library-page .studio-skill-library .agent-library-filters button[aria-pressed="true"] { border-color: color-mix(in srgb, var(--skill-polish-accent) 23%, var(--studio-line)); background: var(--skill-polish-tint); color: var(--studio-text); }
+html[data-product-ui="studio"] .skill-library-page .studio-skill-library .agent-library-grid { gap: 16px; margin-top: 22px; }
+html[data-product-ui="studio"] .skill-library-page .studio-skill-library .agent-skill-card { gap: 14px; padding: 20px 18px 15px; border-radius: 13px; transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease; }
+html[data-product-ui="studio"] .skill-library-page .studio-skill-library .agent-skill-card:hover { border-color: color-mix(in srgb, var(--skill-polish-accent) 36%, var(--studio-line)); box-shadow: 0 6px 20px rgb(48 35 18 / 4%); transform: translateY(-2px); }
+html[data-product-ui="studio"] .skill-library-page .studio-skill-library .agent-skill-card-top { gap: 11px; }
+html[data-product-ui="studio"] .skill-library-page .studio-skill-library .agent-skill-card-top h3 { font-size: 14px; line-height: 1.5; letter-spacing: -.01em; }
+html[data-product-ui="studio"] .skill-library-page .studio-skill-library .agent-skill-symbol { width: 36px; height: 36px; border-radius: 10px; background: var(--skill-polish-tint); color: var(--skill-polish-accent); }
+html[data-product-ui="studio"] .skill-library-page .studio-skill-library .agent-skill-card > p { min-height: 42px; color: color-mix(in srgb, var(--studio-muted) 85%, var(--studio-text)); line-height: 1.75; }
+html[data-product-ui="studio"] .skill-library-page .studio-skill-library .agent-skill-tags { gap: 5px; margin-bottom: 2px; }
+html[data-product-ui="studio"] .skill-library-page .studio-skill-library .agent-skill-tags span { padding: 3px 6px; border: 0; border-radius: 5px; background: var(--studio-surface-raised); line-height: 1.4; }
+html[data-product-ui="studio"] .skill-library-page .studio-skill-library .agent-skill-card footer { padding-top: 12px; }
+html[data-product-ui="studio"] .skill-library-page .studio-skill-library .agent-skill-card footer button { min-height: 32px; font-size: 12px; }
+html[data-product-ui="studio"] .skill-library-page .studio-skill-library .agent-skill-favorite[aria-pressed="true"],
+html[data-product-ui="studio"] .skill-library-page .studio-skill-library .agent-skill-card footer button:hover { color: var(--skill-polish-accent); }
+html[data-product-ui="studio"] .skill-library-page :focus-visible { outline: 2px solid var(--skill-polish-accent); outline-offset: 3px; }
+@media (max-width: 760px) {
+  .skill-library-page { padding: 24px 16px 54px; }
+  .skill-library-page .agent-library-title { align-items: flex-start; }
+  html[data-product-ui="studio"] .skill-library-page .studio-skill-library .agent-library-grid { gap: 12px; margin-top: 18px; }
+  html[data-product-ui="studio"] .skill-library-page .studio-skill-library .agent-skill-card { gap: 12px; padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-product-ui="studio"] .skill-library-page .studio-skill-library .agent-skill-card,
+  html[data-product-ui="studio"] .skill-library-page .studio-skill-library .agent-library-tabs button,
+  html[data-product-ui="studio"] .skill-library-page .studio-skill-library .agent-library-filters button { transition: none; }
+  html[data-product-ui="studio"] .skill-library-page .studio-skill-library .agent-skill-card:hover { transform: none; }
+}

@@ -1,0 +1,183 @@
+/* Speech owns these density rules; image/video parameter popovers remain unchanged. */
+html[data-theme] .speech-parameter-panel {
+  display: grid;
+  min-width: 0;
+  gap: 16px;
+  color: var(--studio-text, var(--text));
+  font-family: var(--font-sans, inherit);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+html[data-theme] .speech-parameter-panel__voice,
+html[data-theme] .speech-clone-section__name {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+html[data-theme] .speech-parameter-panel__label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 500;
+}
+
+html[data-theme] .speech-parameter-panel__kind {
+  color: var(--studio-muted, var(--text-muted));
+  font-size: 11px;
+  font-weight: 400;
+}
+
+html[data-theme] .speech-parameter-panel .speech-parameter-panel__select.ui-select-trigger,
+html[data-theme] .speech-parameter-panel .speech-clone-section__input {
+  width: 100%;
+  height: 34px;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--studio-line, var(--border));
+  border-radius: 7px;
+  background: var(--studio-surface, var(--panel));
+  color: var(--studio-text, var(--text));
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  box-shadow: none;
+  outline: none;
+}
+
+html[data-theme] .speech-parameter-panel .speech-parameter-panel__select > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html[data-theme] .speech-parameter-panel .generation-parameter-group__fields {
+  gap: 14px;
+}
+
+html[data-theme] .speech-parameter-panel .generation-parameter-field {
+  gap: 7px;
+}
+
+html[data-theme] .speech-parameter-panel .generation-parameter-field__input--textarea {
+  height: 56px;
+  min-height: 56px;
+  max-height: 120px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 18px;
+  resize: vertical;
+}
+
+html[data-theme] .speech-parameter-panel .generation-parameter-field__label,
+html[data-theme] .speech-parameter-panel .generation-parameter-field__label strong {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+html[data-theme] .speech-parameter-panel .generation-parameter-field__discrete-slider {
+  min-height: 20px;
+}
+
+html[data-theme] .speech-clone-section {
+  min-width: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--studio-line, var(--border));
+}
+
+html[data-theme] .speech-clone-section__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+html[data-theme] .speech-clone-section__toggle,
+html[data-theme] .speech-clone-section__refresh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 30px;
+  min-height: 30px;
+  margin: 0;
+  padding: 0;
+  gap: 7px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--studio-text, var(--text));
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  cursor: pointer;
+}
+
+html[data-theme] .speech-clone-section__toggle { flex: 1; justify-content: flex-start; }
+html[data-theme] .speech-clone-section__toggle[aria-expanded="true"] > svg { transform: rotate(180deg); }
+html[data-theme] .speech-clone-section__refresh { flex: 0 0 28px; justify-content: center; color: var(--studio-muted, var(--text-muted)); }
+html[data-theme] .speech-clone-section__refresh:hover:not(:disabled) { background: var(--studio-hover, var(--panel-soft)); }
+html[data-theme] .speech-clone-section__form { display: grid; min-width: 0; gap: 10px; padding-top: 9px; }
+html[data-theme] .speech-clone-section__input::placeholder { color: var(--studio-muted, var(--text-muted)); }
+
+html[data-theme] .speech-clone-section__sample {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 7px;
+  color: var(--studio-muted, var(--text-muted));
+  font-size: 11px;
+  line-height: 18px;
+}
+html[data-theme] .speech-clone-section__sample > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html[data-theme] .speech-clone-section__help { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 24px; height: 24px; min-height: 24px; margin: -3px 0; padding: 0; border: 0; border-radius: 3px; background: transparent; color: inherit; cursor: pointer; }
+html[data-theme] .speech-clone-section__requirements { margin: 0; color: var(--studio-muted, var(--text-muted)); font-size: 11px; line-height: 18px; }
+
+html[data-theme] .speech-clone-section__create {
+  display: block;
+  width: 100%;
+  height: 33px;
+  min-height: 33px;
+  padding: 0 12px;
+  border: 1px solid var(--studio-text, var(--text));
+  border-radius: 7px;
+  background: var(--studio-text, var(--text));
+  color: var(--studio-surface, var(--panel));
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  cursor: pointer;
+}
+html[data-theme] .speech-clone-section__create:disabled { opacity: .4; cursor: not-allowed; }
+html[data-theme] .speech-clone-section__refresh:disabled { opacity: .4; cursor: not-allowed; }
+html[data-theme] .speech-clone-section__error { margin: 8px 0 0; color: var(--danger, #b33838); font-size: 12px; line-height: 18px; overflow-wrap: anywhere; }
+html[data-theme] .speech-clone-section__statuses { display: grid; gap: 6px; margin-top: 8px; max-height: 80px; overflow-y: auto; }
+html[data-theme] .speech-clone-section__status { display: flex; min-width: 0; justify-content: space-between; gap: 10px; font-size: 11px; line-height: 18px; }
+html[data-theme] .speech-clone-section__status > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html[data-theme] .speech-clone-section__status > span:last-child { color: var(--studio-muted, var(--text-muted)); white-space: nowrap; }
+
+/* Override the product-wide 2px/3px black Select ring only in the speech panel. */
+html[data-product-ui="studio"][data-theme] .speech-parameter-panel :is(button, input, textarea, [tabindex="0"]):focus-visible {
+  outline: 1px solid color-mix(in srgb, var(--studio-brand, var(--primary)) 55%, transparent);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+@media (max-width: 480px) {
+  html[data-theme] .speech-parameter-panel .speech-parameter-panel__select.ui-select-trigger,
+  html[data-theme] .speech-parameter-panel .speech-clone-section__input { height: 36px; min-height: 36px; }
+  html[data-theme] .speech-clone-section__toggle,
+  html[data-theme] .speech-clone-section__refresh,
+  html[data-theme] .speech-clone-section__create { height: 36px; min-height: 36px; }
+}

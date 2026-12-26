@@ -1,0 +1,47 @@
+.native-canvas-page.canvas-studio {
+  --canvas-node-composer-width: var(--workspace-editor-width, 920px);
+  --canvas-node-prompt-height: var(--workspace-editor-input-height, 180px);
+}
+
+/* Keep the dock measurable while it yields to an overlapping parameter
+   editor. Removing the editor or panning away immediately restores it. */
+.canvas-workspace:has(.canvas-node-prompt-anchor[data-over-dock]) :is(.canvas-bottom-dock, .canvas-tool-rail),
+.canvas-stage:has(.canvas-node-prompt-anchor[data-over-controls]) :is(.canvas-viewport-controls, .canvas-minimap) {
+  visibility: hidden;
+  opacity: 0;
+}
+.canvas-workspace:has(.canvas-node-prompt-anchor[data-over-dock]) .canvas-bottom-dock * {
+  visibility: hidden !important;
+}
+
+/* Canvas only: a readable default input and the existing single inline editor. */
+html[data-theme] .native-canvas-page.canvas-studio .canvas-node-prompt-anchor .generation-composer :is(.ui-textarea, .prompt-field-token-editor).generation-composer__textarea {
+  height: var(--canvas-node-prompt-height, 180px);
+  min-height: var(--canvas-node-prompt-height, 180px);
+  max-height: 320px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+html[data-theme] .native-canvas-page.canvas-studio .canvas-node-prompt-anchor--docked {
+  width: min(var(--canvas-node-composer-width, 920px), calc(100% - 40px));
+  max-width: calc(100% - 40px);
+  left: 50%;
+}
+
+/* Expansion keeps the same top anchor beneath the node at every canvas zoom. */
+html[data-theme] .native-canvas-page.canvas-studio .canvas-node-prompt-anchor:has(.prompt-field--inline-expanded) {
+  width: var(--workspace-editor-expanded-width, 1140px);
+}
+
+html[data-theme] .native-canvas-page.canvas-studio .canvas-node-prompt-anchor:has(.prompt-field--inline-expanded) .generation-composer :is(.ui-textarea, .prompt-field-token-editor).generation-composer__textarea {
+  height: var(--canvas-composer-expanded-prompt-height, 300px);
+  min-height: var(--canvas-composer-expanded-prompt-height, 300px);
+  max-height: var(--canvas-composer-expanded-prompt-height, 300px);
+  resize: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] .native-canvas-page.canvas-studio .canvas-node-prompt-anchor,
+  html[data-theme] .native-canvas-page.canvas-studio .canvas-node-prompt-anchor .generation-composer__textarea { transition: none; }
+}

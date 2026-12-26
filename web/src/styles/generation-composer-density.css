@@ -1,0 +1,16 @@
+.direct-generation-page--composer-dock {
+  gap: 0;
+}
+
+.direct-generation-dock {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.direct-generation-dock .generation-empty-panel {
+  min-height: 220px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}

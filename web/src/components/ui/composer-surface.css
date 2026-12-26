@@ -1,0 +1,159 @@
+.ui-composer-surface {
+  --composer-surface: var(--studio-surface, var(--panel, #fff));
+  --composer-border: var(--studio-line, var(--border, #dedede));
+  --composer-text: var(--studio-text, var(--text, #202020));
+  --composer-muted: var(--studio-muted, var(--subtext, #767676));
+  --composer-accent: var(--studio-accent, var(--primary, #181818));
+  --composer-accent-foreground: var(--studio-accent-foreground, var(--primary-foreground, #fff));
+  --composer-hover: var(--studio-surface-raised, var(--panel-soft, #f5f5f5));
+  --composer-min-height: 218px;
+  --composer-radius: 32px;
+  --composer-padding: 17px 18px 13px;
+  box-sizing: border-box;
+  display: flex;
+  min-width: 0;
+  min-height: var(--composer-min-height);
+  flex-direction: column;
+  padding: var(--composer-padding);
+  border: 1px solid var(--composer-border);
+  border-radius: var(--composer-radius);
+  background: var(--composer-surface);
+  color: var(--composer-text);
+  box-shadow: 0 10px 28px -18px rgb(50 42 32 / 12%);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.ui-composer-surface:focus-within {
+  border-color: color-mix(in srgb, var(--composer-text) 42%, var(--composer-border));
+}
+
+.ui-composer-surface[data-density="compact"] {
+  --composer-min-height: 0px;
+  --composer-padding: 12px 13px 10px;
+}
+
+.ui-composer-toolbar {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.ui-composer-surface .ui-composer-tool,
+.ui-composer-tool,
+.ui-composer-tool.ui-select-trigger,
+.ui-composer-surface .creative-composer-controls > button:not(.ui-composer-send),
+.ui-composer-surface :is(.creation-mode-trigger, .creative-model-trigger, .composer-skill-picker-trigger) {
+  display: inline-flex;
+  width: auto;
+  min-width: 0;
+  min-height: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--composer-text, var(--studio-text, var(--text, #202020)));
+  box-shadow: none;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.ui-composer-surface .ui-composer-tool:hover:not(:disabled),
+.ui-composer-tool:hover:not(:disabled),
+.ui-composer-tool.ui-select-trigger:hover:not(:disabled),
+.ui-composer-surface .creative-composer-controls > button:not(.ui-composer-send):hover:not(:disabled),
+.ui-composer-surface :is(.creation-mode-trigger, .creative-model-trigger, .composer-skill-picker-trigger):hover:not(:disabled),
+.ui-composer-tool[aria-expanded="true"],
+.ui-composer-tool[data-open="true"],
+.ui-composer-surface :is(.creation-mode-trigger, .creative-model-trigger, .composer-skill-picker-trigger)[aria-expanded="true"] {
+  border-color: transparent;
+  background: var(--composer-hover, var(--studio-surface-raised, var(--panel-soft, #f5f5f5)));
+  color: var(--composer-text, var(--studio-text, var(--text, #202020)));
+}
+
+.ui-composer-surface .creation-mode-trigger {
+  background: var(--composer-hover);
+}
+
+.ui-composer-surface .generation-composer__mention-trigger.ui-composer-tool {
+  width: 34px;
+  min-width: 34px;
+  flex: 0 0 34px;
+  padding: 0;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.ui-composer-tool:disabled,
+.ui-composer-send:disabled {
+  cursor: not-allowed;
+  opacity: .45;
+}
+
+.ui-composer-tool:focus-visible,
+.ui-composer-send:focus-visible {
+  outline: 2px solid var(--composer-accent, var(--studio-accent, var(--primary, #181818)));
+  outline-offset: 2px;
+}
+
+.ui-composer-send {
+  display: inline-grid;
+  width: 38px;
+  min-width: 38px;
+  height: 38px;
+  min-height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--composer-accent, var(--studio-accent, var(--primary, #181818)));
+  color: var(--composer-accent-foreground, #fff);
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color 160ms ease, box-shadow 160ms ease, transform 140ms ease;
+}
+
+.ui-composer-send:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--composer-accent, var(--studio-accent, #181818)) 85%, var(--composer-surface, #fff));
+  box-shadow: 0 3px 8px rgb(0 0 0 / 10%);
+}
+.ui-composer-send:active:not(:disabled) { transform: scale(.94); }
+
+.ui-composer-menu {
+  border: 1px solid var(--composer-border, var(--studio-line, var(--border, #dedede)));
+  border-radius: 10px;
+  background: var(--composer-surface, var(--studio-surface, var(--panel, #fff)));
+  color: var(--composer-text, var(--studio-text, var(--text, #202020)));
+  box-shadow: 0 8px 24px rgb(0 0 0 / 9%);
+}
+
+@media (max-width: 640px) {
+  .ui-composer-surface {
+    --composer-padding: 15px 12px 12px;
+  }
+  .ui-composer-surface[data-density="compact"] {
+    --composer-padding: 11px 11px 9px;
+  }
+  .ui-composer-toolbar { gap: 4px; }
+  .ui-composer-send { width: 35px; min-width: 35px; height: 35px; min-height: 35px; flex-basis: 35px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-composer-surface,
+  .ui-composer-tool,
+  .ui-composer-send { transition: none; }
+  .ui-composer-send:active:not(:disabled) { transform: none; }
+}

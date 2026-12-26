@@ -1,0 +1,17 @@
+/* Shared viewport sizing for creation and editing surfaces. CSS pixels already
+   include OS display scaling and browser zoom; never scale the canvas world or
+   body to resize controls. Large desktops keep the established upper bounds. */
+:root {
+  --workspace-composer-wide-width: clamp(760px, 50vw, 1120px);
+  --workspace-composer-comfortable-height: clamp(200px, 25dvh, 320px);
+  --workspace-composer-input-height: clamp(64px, 10dvh, 120px);
+  --workspace-composer-compact-height: clamp(168px, 18dvh, 240px);
+  --workspace-composer-compact-input-height: clamp(80px, 8dvh, 120px);
+  --workspace-editor-width: clamp(560px, 34vw, 920px);
+  --workspace-editor-expanded-width: clamp(680px, 42vw, 1140px);
+  --workspace-editor-input-height: clamp(112px, 12dvh, 180px);
+  --workspace-agent-panel-width: clamp(360px, 21vw, 560px);
+  --workspace-panel-header-height: clamp(44px, 3.1dvh, 52px);
+  --workspace-panel-padding: clamp(12px, 1.2dvh, 18px);
+  --workspace-panel-font-size: clamp(14px, .55vw, 15px);
+}

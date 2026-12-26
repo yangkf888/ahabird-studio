@@ -1,0 +1,16 @@
+.model-choice-label__channel {
+  display: inline-block;
+  flex-shrink: 0;
+  max-width: min(10rem, 40vw);
+  overflow: hidden;
+  padding: 1px 5px;
+  border: 1px solid var(--studio-line, var(--border));
+  border-radius: 4px;
+  background: var(--studio-hover, var(--panel-soft));
+  color: var(--studio-muted, var(--subtext));
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

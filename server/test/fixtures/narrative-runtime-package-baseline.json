@@ -1,0 +1,22 @@
+{
+  "packages": [
+    {
+      "stage": "script",
+      "revision": "builtin-narrative-script-v1.7.0",
+      "packageName": "narrative-script-runtime-1-7-0",
+      "packageDigest": "633a777ae5afe0c97cb2c3f2eb59c51a41f30fa8563a951ae7a407a1042f8513"
+    },
+    {
+      "stage": "subject",
+      "revision": "builtin-narrative-subject-v1.9.0",
+      "packageName": "narrative-subject-runtime-1-9-0",
+      "packageDigest": "4549d1d3753a35d6e52eddce80c49d96befb145a9c8480127326664389adcf7c"
+    },
+    {
+      "stage": "shot",
+      "revision": "builtin-narrative-shot-v1.9.0",
+      "packageName": "narrative-shot-runtime-1-9-0",
+      "packageDigest": "58403e4896511899a65bcd4e405c791b392b96422fcab1ba8b0f7dc15553d838"
+    }
+  ]
+}

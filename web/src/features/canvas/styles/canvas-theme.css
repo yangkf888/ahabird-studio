@@ -1,0 +1,526 @@
+/* Light-theme layer for the custom canvas UI. React Flow itself receives the
+ * matching colorMode in CanvasStage; these rules theme AhaBird's own chrome. */
+
+html[data-theme="light"] {
+  --canvas-theme-bg: #e9dfca;
+  --canvas-theme-bg-deep: #ded2bb;
+  --canvas-theme-paper: #f7f1e4;
+  --canvas-theme-paper-raised: rgba(250, 246, 237, 0.97);
+  --canvas-theme-paper-soft: #eee5d2;
+  --canvas-theme-paper-muted: #e3d8c1;
+  --canvas-theme-border: rgba(51, 100, 91, 0.2);
+  --canvas-theme-border-strong: rgba(51, 100, 91, 0.34);
+  --canvas-theme-ink: #26231f;
+  --canvas-theme-body: #4f4a42;
+  --canvas-theme-muted: #71695d;
+  --canvas-theme-soft: #8b8273;
+  --canvas-theme-teal: #33645b;
+  --canvas-theme-gold: #a77d31;
+  --canvas-theme-danger: #a94438;
+  --canvas-theme-shadow: 0 18px 42px rgba(58, 47, 31, 0.14);
+  --canvas-theme-shadow-deep: 0 26px 64px rgba(58, 47, 31, 0.2);
+}
+
+html[data-theme="light"] .canvas-workspace {
+  --xy-background-color: transparent;
+  --xy-background-pattern-dots-color-default: #9aaba3;
+  --xy-node-color: var(--canvas-theme-ink);
+  --xy-node-background-color-default: var(--canvas-theme-paper);
+  --xy-handle-background-color-default: var(--canvas-theme-gold);
+  --xy-handle-border-color-default: var(--canvas-theme-paper);
+  --xy-selection-background-color-default: rgba(51, 100, 91, 0.08);
+  --xy-selection-border-color-default: rgba(51, 100, 91, 0.38);
+  --xy-minimap-background-color-default: var(--canvas-theme-paper);
+  --xy-minimap-mask-background-color-default: rgba(233, 223, 202, 0.68);
+  --xy-minimap-node-background-color-default: #9eb0a8;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(176, 138, 62, 0.08), transparent 25%),
+    radial-gradient(circle at 82% 4%, rgba(51, 100, 91, 0.075), transparent 28%),
+    linear-gradient(180deg, #eee6d5 0%, var(--canvas-theme-bg) 58%, var(--canvas-theme-bg-deep) 100%);
+  color: var(--canvas-theme-ink);
+  color-scheme: light;
+}
+
+html[data-theme="light"] .canvas-stage-loading {
+  background: var(--canvas-theme-bg);
+}
+
+/* Header chrome and transient notices */
+html[data-theme="light"] .canvas-topbar__brand,
+html[data-theme="light"] .canvas-topbar__title-button {
+  color: var(--canvas-theme-ink);
+}
+
+html[data-theme="light"] .canvas-topbar__mark {
+  border-color: rgba(176, 138, 62, 0.34);
+  background: rgba(176, 138, 62, 0.12);
+  color: #805b1c;
+  box-shadow: inset 0 1px 0 rgba(255, 252, 244, 0.8);
+}
+
+html[data-theme="light"] .canvas-topbar__divider {
+  background: rgba(51, 100, 91, 0.18);
+}
+
+html[data-theme="light"] .canvas-topbar__title-button svg {
+  color: var(--canvas-theme-muted);
+}
+
+html[data-theme="light"] .canvas-topbar__title-button:hover,
+html[data-theme="light"] .canvas-topbar__title-button:focus-visible {
+  background: rgba(51, 100, 91, 0.08);
+}
+
+html[data-theme="light"] .canvas-topbar__title-input,
+html[data-theme="light"] .canvas-icon-button {
+  border-color: var(--canvas-theme-border);
+  background: var(--canvas-theme-paper-raised);
+  color: var(--canvas-theme-ink);
+  box-shadow: 0 10px 26px rgba(58, 47, 31, 0.12);
+}
+
+html[data-theme="light"] .canvas-icon-button:hover,
+html[data-theme="light"] .canvas-icon-button:focus-visible {
+  border-color: var(--canvas-theme-border-strong);
+  background: color-mix(in srgb, var(--canvas-theme-teal) 9%, var(--canvas-theme-paper));
+  color: var(--canvas-theme-teal);
+}
+
+html[data-theme="light"] .canvas-workspace [data-canvas-tooltip]::after {
+  border-color: var(--canvas-theme-border);
+  background: rgba(249, 245, 235, 0.98);
+  color: var(--canvas-theme-ink);
+  box-shadow: var(--canvas-theme-shadow);
+}
+
+html[data-theme="light"] .canvas-action-notice {
+  border-color: rgba(176, 138, 62, 0.28);
+  background: rgba(249, 245, 235, 0.96);
+  color: #6e521f;
+  box-shadow: var(--canvas-theme-shadow);
+}
+
+/* React Flow stage, connections, grouping and viewport controls */
+html[data-theme="light"] .canvas-stage .react-flow__edge.canvas-edge--reference .canvas-edge__base,
+html[data-theme="light"] .canvas-stage .react-flow__connection-path,
+html[data-theme="light"] .canvas-stage .canvas-connection-line,
+html[data-theme="light"] .canvas-connection-preview-line path {
+  stroke: rgba(73, 99, 92, 0.66);
+}
+
+html[data-theme="light"] .canvas-stage .react-flow__edge.canvas-edge--reference.selected .canvas-edge__base,
+html[data-theme="light"] .canvas-stage .react-flow__edge.canvas-edge--reference.canvas-edge--node-active .canvas-edge__base {
+  stroke: #9a7027;
+  filter: drop-shadow(0 0 3px rgba(176, 138, 62, 0.28));
+}
+
+html[data-theme="light"] .canvas-stage .react-flow__edge.canvas-edge--reference .canvas-edge__flow {
+  stroke: #b08a3e;
+  filter: drop-shadow(0 0 5px rgba(176, 138, 62, 0.42));
+}
+
+html[data-theme="light"] .canvas-edge-cut,
+html[data-theme="light"] .canvas-floating-toolbar,
+html[data-theme="light"] .canvas-group-name-dialog {
+  border-color: var(--canvas-theme-border);
+  background: var(--canvas-theme-paper-raised);
+  color: var(--canvas-theme-ink);
+  box-shadow: var(--canvas-theme-shadow);
+}
+
+html[data-theme="light"] .canvas-edge-cut:hover,
+html[data-theme="light"] .canvas-edge-cut:focus-visible,
+html[data-theme="light"] .canvas-floating-toolbar__button:hover,
+html[data-theme="light"] .canvas-floating-toolbar__button:focus-visible {
+  border-color: rgba(176, 138, 62, 0.38);
+  background: rgba(176, 138, 62, 0.12);
+  color: var(--canvas-theme-ink);
+}
+
+html[data-theme="light"] .canvas-group-frame {
+  border-color: rgba(176, 138, 62, 0.46);
+  background: var(--text-card-surface, rgba(176, 138, 62, 0.055));
+  box-shadow: inset 0 0 0 1px rgba(255, 252, 244, 0.54), 0 0 24px rgba(176, 138, 62, 0.07);
+}
+
+html[data-theme="light"] .canvas-group-frame__title {
+  color: var(--text-card-ink, var(--canvas-theme-body));
+}
+
+html[data-theme="light"] .canvas-floating-toolbar__button {
+  color: var(--canvas-theme-body);
+}
+
+html[data-theme="light"] .canvas-group-name-dialog__field span {
+  color: var(--canvas-theme-muted);
+}
+
+html[data-theme="light"] .canvas-group-name-dialog__field input,
+html[data-theme="light"] .canvas-group-name-dialog__button {
+  border-color: var(--canvas-theme-border);
+  background: rgba(255, 252, 244, 0.72);
+  color: var(--canvas-theme-ink);
+}
+
+html[data-theme="light"] .canvas-group-name-dialog__button--primary {
+  border-color: rgba(51, 100, 91, 0.34);
+  background: rgba(51, 100, 91, 0.12);
+  color: #254e46;
+}
+
+html[data-theme="light"] .canvas-tool-rail {
+  border-color: var(--canvas-theme-border);
+  background: rgba(247, 241, 228, 0.94);
+  color: var(--canvas-theme-body);
+  box-shadow: var(--canvas-theme-shadow);
+}
+
+html[data-theme="light"] .canvas-tool-rail__button,
+html[data-theme="light"] .canvas-viewport-controls__button,
+html[data-theme="light"] .canvas-viewport-controls__zoom {
+  color: var(--canvas-theme-body);
+}
+
+html[data-theme="light"] .canvas-tool-rail__button:hover,
+html[data-theme="light"] .canvas-tool-rail__button--active,
+html[data-theme="light"] .canvas-viewport-controls__button:hover,
+html[data-theme="light"] .canvas-viewport-controls__button--active {
+  background: rgba(51, 100, 91, 0.1);
+  color: var(--canvas-theme-teal);
+}
+
+html[data-theme="light"] .canvas-tool-rail__button--primary {
+  background: var(--canvas-theme-teal);
+  color: #f8f0e2;
+}
+
+html[data-theme="light"] .canvas-tool-rail__divider,
+html[data-theme="light"] .canvas-viewport-controls__divider {
+  background: rgba(51, 100, 91, 0.14);
+}
+
+html[data-theme="light"] .canvas-viewport-controls__button:disabled,
+html[data-theme="light"] .canvas-viewport-controls__button:disabled:hover,
+html[data-theme="light"] .canvas-connection-node-menu__item:disabled {
+  background: transparent;
+  color: rgba(113, 105, 93, 0.42);
+}
+
+html[data-theme="light"] .canvas-minimap .react-flow__minimap-svg {
+  border-color: var(--canvas-theme-border);
+  background: var(--canvas-theme-paper);
+  box-shadow: var(--canvas-theme-shadow);
+}
+
+/* Project browser and contextual menus */
+html[data-theme="light"] :is(
+  .canvas-project-list,
+  .canvas-project-delete-dialog,
+  .canvas-context-menu,
+  .canvas-connection-node-menu,
+  .canvas-shortcut-reference
+) {
+  border-color: var(--canvas-theme-border);
+  background: var(--canvas-theme-paper-raised);
+  color: var(--canvas-theme-ink);
+  box-shadow: var(--canvas-theme-shadow-deep);
+}
+
+html[data-theme="light"] :is(
+  .canvas-project-list__header,
+  .canvas-shortcut-reference__header
+) {
+  border-color: rgba(51, 100, 91, 0.12);
+}
+
+html[data-theme="light"] :is(
+  .canvas-project-list__header strong,
+  .canvas-context-menu__item,
+  .canvas-connection-node-menu__item
+) {
+  color: var(--canvas-theme-ink);
+}
+
+html[data-theme="light"] :is(
+  .canvas-project-list__header span,
+  .canvas-project-list__item-main small,
+  .canvas-project-list__empty,
+  .canvas-context-menu__title,
+  .canvas-connection-node-menu__title,
+  .canvas-project-delete-dialog p
+) {
+  color: var(--canvas-theme-muted);
+}
+
+html[data-theme="light"] .canvas-shortcut-reference__label {
+  color: var(--canvas-theme-muted);
+}
+
+html[data-theme="light"] .canvas-shortcut-reference__key {
+  border-color: var(--canvas-theme-border);
+  background: rgba(51, 100, 91, 0.1);
+  color: var(--canvas-theme-ink);
+}
+
+html[data-theme="light"] :is(
+  .canvas-project-list__refresh,
+  .canvas-project-list__item-action,
+  .canvas-shortcut-reference__close
+) {
+  border-color: var(--canvas-theme-border);
+  background: rgba(255, 252, 244, 0.72);
+  color: var(--canvas-theme-body);
+}
+
+html[data-theme="light"] :is(
+  .canvas-project-list__item:hover,
+  .canvas-project-list__item:focus-visible,
+  .canvas-project-list__item--active,
+  .canvas-context-menu__item:hover,
+  .canvas-context-menu__item:focus-visible,
+  .canvas-connection-node-menu__item:hover,
+  .canvas-connection-node-menu__item:focus-visible
+) {
+  border-color: rgba(51, 100, 91, 0.2);
+  background: rgba(51, 100, 91, 0.075);
+}
+
+html[data-theme="light"] :is(
+  .canvas-context-menu__icon,
+  .canvas-connection-node-menu__icon
+) {
+  background: rgba(51, 100, 91, 0.09);
+  color: var(--canvas-theme-teal);
+}
+
+/* Nodes: paper for text/control content, dark wells only for visual media. */
+html[data-theme="light"] .canvas-node {
+  color: var(--canvas-theme-ink);
+}
+
+html[data-theme="light"] .canvas-node--text {
+  border-color: var(--canvas-theme-border);
+  background:
+    linear-gradient(180deg, rgba(255, 252, 244, 0.88), rgba(247, 241, 228, 0.96)),
+    var(--canvas-theme-paper);
+  box-shadow: 0 18px 38px rgba(58, 47, 31, 0.14);
+}
+
+html[data-theme="light"] .canvas-node--text.canvas-node--selected {
+  border-color: rgba(176, 138, 62, 0.56);
+  box-shadow: 0 0 0 2px rgba(176, 138, 62, 0.12), 0 20px 42px rgba(58, 47, 31, 0.16);
+}
+
+html[data-theme="light"] .canvas-node__handle-control::after {
+  border-color: rgba(247, 241, 228, 0.96);
+  background: #b08a3e;
+  box-shadow: 0 0 0 1px rgba(77, 61, 34, 0.28), 0 6px 14px rgba(58, 47, 31, 0.2);
+}
+
+html[data-theme="light"] :is(
+  .canvas-node__topline,
+  .canvas-node__topline--media,
+  .canvas-node__media-title,
+  .canvas-node__media-title svg,
+  .canvas-node p,
+  .canvas-node--text-document h3,
+  .canvas-node .canvas-node__prompt,
+  .canvas-node__model
+) {
+  color: var(--canvas-theme-muted);
+}
+
+html[data-theme="light"] .canvas-node .canvas-node__prompt--output {
+  color: var(--canvas-theme-body);
+}
+
+html[data-theme="light"] .canvas-node__type,
+html[data-theme="light"] .canvas-node__download {
+  border-color: var(--canvas-theme-border);
+  background: rgba(51, 100, 91, 0.08);
+  color: var(--canvas-theme-teal);
+}
+
+html[data-theme="light"] .canvas-node__text-mark {
+  color: rgba(51, 100, 91, 0.36);
+}
+
+html[data-theme="light"] .canvas-node__document {
+  border-color: var(--canvas-theme-border);
+  background: rgba(255, 252, 244, 0.66);
+  color: var(--canvas-theme-body);
+}
+
+html[data-theme="light"] .canvas-node__manual-text-editor {
+  border-color: var(--canvas-theme-border);
+  background: rgba(255, 252, 244, 0.76);
+  color: var(--canvas-theme-body);
+}
+
+html[data-theme="light"] .canvas-node__manual-text-editor::placeholder {
+  color: var(--canvas-theme-muted);
+}
+
+html[data-theme="light"] .canvas-manual-text-dialog {
+  background: rgba(239, 232, 217, 0.72);
+}
+
+html[data-theme="light"] .canvas-manual-text-dialog__panel {
+  border-color: var(--canvas-theme-border);
+  background: var(--canvas-theme-paper-raised);
+  box-shadow: var(--canvas-theme-shadow);
+}
+
+html[data-theme="light"] .canvas-manual-text-dialog__header,
+html[data-theme="light"] .canvas-manual-text-dialog__panel footer {
+  border-color: var(--canvas-theme-border);
+}
+
+html[data-theme="light"] .canvas-manual-text-dialog__header strong,
+html[data-theme="light"] .canvas-manual-text-dialog__editor {
+  color: var(--canvas-theme-body);
+}
+
+html[data-theme="light"] .canvas-manual-text-dialog__header button,
+html[data-theme="light"] .canvas-manual-text-dialog__panel footer,
+html[data-theme="light"] .canvas-manual-text-dialog__editor::placeholder {
+  color: var(--canvas-theme-muted);
+}
+
+html[data-theme="light"] .canvas-manual-text-dialog__header button:hover,
+html[data-theme="light"] .canvas-manual-text-dialog__header button:focus-visible {
+  background: rgba(51, 100, 91, 0.09);
+  color: var(--canvas-theme-teal);
+}
+
+html[data-theme="light"] :is(
+  .canvas-node__image-shortcuts,
+  .canvas-node__image-shortcut-menu
+) {
+  border-color: var(--canvas-theme-border);
+  background: var(--canvas-theme-paper-raised);
+  box-shadow: var(--canvas-theme-shadow);
+}
+
+html[data-theme="light"] :is(
+  .canvas-node__image-shortcut,
+  .canvas-node__image-shortcut-menu-item
+) {
+  color: var(--canvas-theme-body);
+}
+
+html[data-theme="light"] :is(
+  .canvas-node__image-shortcut:hover,
+  .canvas-node__image-shortcut:focus-visible,
+  .canvas-node__image-shortcut-menu-item:hover,
+  .canvas-node__image-shortcut-menu-item:focus-visible
+) {
+  background: rgba(51, 100, 91, 0.09);
+  color: var(--canvas-theme-teal);
+}
+
+html[data-theme="light"] .canvas-node__editor-loading {
+  background: rgba(247, 241, 228, 0.9);
+}
+
+html[data-theme="light"] .canvas-node--media-busy .canvas-node__media {
+  border-color: var(--canvas-theme-border);
+  background:
+    linear-gradient(135deg, rgba(255, 252, 244, 0.76), rgba(238, 229, 210, 0.84)),
+    var(--canvas-theme-paper-soft);
+  color: var(--canvas-theme-body);
+}
+
+html[data-theme="light"] .canvas-node__media {
+  border: 1px solid var(--canvas-theme-border);
+  background:
+    radial-gradient(circle at 50% 42%, rgba(51, 100, 91, 0.08), transparent 38%),
+    linear-gradient(145deg, rgba(255, 252, 244, 0.9), rgba(232, 222, 201, 0.9));
+  color: var(--canvas-theme-muted);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+html[data-theme="light"] .canvas-project-list__item {
+  color: var(--canvas-theme-ink);
+}
+
+html[data-theme="light"] .canvas-node__media-progress {
+  border-color: rgba(255, 252, 244, 0.22);
+  background: rgba(23, 25, 24, 0.78);
+  color: #f8f0e2;
+}
+
+html[data-theme="light"] .canvas-node__audio-result {
+  border-color: var(--canvas-theme-border);
+  background: linear-gradient(180deg, #f5edde, #e8ddc7);
+  color: var(--canvas-theme-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 252, 244, 0.86), 0 14px 30px rgba(58, 47, 31, 0.13);
+}
+
+html[data-theme="light"] .canvas-node__audio-result:hover,
+html[data-theme="light"] .canvas-node__audio-result:focus-visible {
+  border-color: rgba(176, 138, 62, 0.42);
+  background: linear-gradient(180deg, #f8f1e5, #ece0ca);
+}
+
+html[data-theme="light"] .canvas-node__audio-waveform-bar {
+  background: rgba(51, 100, 91, 0.82);
+  box-shadow: none;
+}
+
+html[data-theme="light"] :is(
+  .canvas-node__audio-result-label,
+  .canvas-node__audio-time
+) {
+  color: var(--canvas-theme-body);
+}
+
+html[data-theme="light"] .canvas-node__audio-play {
+  border-color: var(--canvas-theme-border);
+  background: rgba(51, 100, 91, 0.1);
+  color: var(--canvas-theme-teal);
+}
+
+html[data-theme="light"] .canvas-media-preview {
+  background: rgba(48, 43, 35, 0.46);
+  backdrop-filter: blur(8px) saturate(0.82);
+}
+
+html[data-theme="light"] .canvas-media-preview__panel {
+  border-color: var(--canvas-theme-border-strong);
+  background: var(--canvas-theme-paper);
+  box-shadow: 0 28px 80px rgba(58, 47, 31, 0.28);
+}
+
+html[data-theme="light"] .canvas-media-preview__toolbar {
+  border-bottom-color: var(--canvas-theme-border);
+  background: rgba(255, 252, 244, 0.78);
+}
+
+html[data-theme="light"] .canvas-media-preview__title {
+  color: var(--canvas-theme-ink);
+}
+
+html[data-theme="light"] .canvas-media-preview__button {
+  border-color: var(--canvas-theme-border);
+  background: rgba(255, 252, 244, 0.78);
+  color: var(--canvas-theme-body);
+}
+
+html[data-theme="light"] :is(
+  .canvas-media-preview__button:hover,
+  .canvas-media-preview__button:focus-visible
+) {
+  border-color: rgba(176, 138, 62, 0.48);
+  background: rgba(176, 138, 62, 0.12);
+  color: #5f4519;
+}
+
+html[data-theme="light"] :is(
+  .canvas-media-preview__body,
+  .canvas-media-preview__crop
+) {
+  background: color-mix(in srgb, var(--canvas-theme-paper-muted) 84%, #ffffff);
+}
+
+/* Image markup and crop editors remain dark so drawing handles retain contrast. */

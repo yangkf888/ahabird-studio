@@ -1,0 +1,295 @@
+[
+  {
+    "stage": "script",
+    "revision": "builtin-narrative-script-v1.7.0",
+    "packageName": "narrative-script-runtime-1-7-0",
+    "packageDigest": "633a777ae5afe0c97cb2c3f2eb59c51a41f30fa8563a951ae7a407a1042f8513",
+    "slots": [
+      "script_selection",
+      "genre",
+      "extraction_mode"
+    ],
+    "resources": [
+      {
+        "path": "references/variants.json",
+        "sha256": "d983f86199cf63392f943a61523b0444ff9f81b343708d05d0f85256a506fa1d"
+      }
+    ],
+    "maxInstructionBytes": 96000
+  },
+  {
+    "stage": "subject",
+    "revision": "builtin-narrative-subject-v1.9.0",
+    "packageName": "narrative-subject-runtime-1-9-0",
+    "packageDigest": "4549d1d3753a35d6e52eddce80c49d96befb145a9c8480127326664389adcf7c",
+    "slots": [
+      "subject_template",
+      "style",
+      "density",
+      "rerun_mode"
+    ],
+    "resources": [
+      {
+        "path": "references/user-template.md",
+        "sha256": "271077acffa8a2da67b1a2ac68434a8862253aed662a9723dc17ed2674d6f149"
+      },
+      {
+        "path": "references/variants.json",
+        "sha256": "be969d2f57ff4a5b4a51993777f845654a70ce98c40dbfb2f00ce184ef2f746d"
+      }
+    ],
+    "maxInstructionBytes": 96000
+  },
+  {
+    "stage": "shot",
+    "revision": "builtin-narrative-shot-v1.9.1",
+    "packageName": "narrative-shot-runtime-1-9-1",
+    "packageDigest": "c6677e1ea775b8bba19c64aaab227b26b77374adbf2d37bdfc4f07dfcf20ba03",
+    "slots": [
+      "shot_system",
+      "shot_selection",
+      "shot_duration",
+      "shot_template",
+      "style",
+      "combat_specialists"
+    ],
+    "resources": [
+      {
+        "path": "references/combat.json",
+        "sha256": "d9ef1e4e983aea1374cb4e8fdb16833db5901394de5c19af6c46da4cb907f118"
+      },
+      {
+        "path": "references/user-template.md",
+        "sha256": "b93087a8e919ebaefe9e14de1afb7f6abde79b353c77465df7661dadac8f3ff3"
+      },
+      {
+        "path": "references/variants.json",
+        "sha256": "17e95c432ed8324affe5dc4138e45e6b65c3a0988a699b41d62778e00ddc4e9c"
+      }
+    ],
+    "maxInstructionBytes": 96000
+  },
+  {
+    "stage": "shot",
+    "revision": "builtin-narrative-shot-v1.10.1",
+    "packageName": "narrative-shot-runtime-1-10-1",
+    "packageDigest": "82a094d2e04fbc83ba968023c42cd51a256a4fc4d3c92ee6b5107610b47c628c",
+    "slots": [
+      "shot_system",
+      "shot_selection",
+      "shot_duration",
+      "shot_template",
+      "style",
+      "combat_specialists"
+    ],
+    "resources": [
+      {
+        "path": "references/combat.json",
+        "sha256": "d9ef1e4e983aea1374cb4e8fdb16833db5901394de5c19af6c46da4cb907f118"
+      },
+      {
+        "path": "references/user-template.md",
+        "sha256": "b93087a8e919ebaefe9e14de1afb7f6abde79b353c77465df7661dadac8f3ff3"
+      },
+      {
+        "path": "references/variants.json",
+        "sha256": "82ea8cd219aa427cfa70e91f758bc7c97f4bb5abbfa7364589744cf5a0ea087d"
+      }
+    ],
+    "maxInstructionBytes": 96000
+  },
+  {
+    "stage": "shot",
+    "revision": "builtin-narrative-shot-v1.11.1",
+    "packageName": "narrative-shot-runtime-1-11-1",
+    "packageDigest": "f4ce4c6cd452ffd446bbf0c18f61a2d4ec3c88aa696d908aaf27427da6d3c3f4",
+    "slots": [
+      "shot_system",
+      "shot_selection",
+      "shot_duration",
+      "shot_template",
+      "style",
+      "combat_specialists"
+    ],
+    "resources": [
+      {
+        "path": "references/combat.json",
+        "sha256": "d9ef1e4e983aea1374cb4e8fdb16833db5901394de5c19af6c46da4cb907f118"
+      },
+      {
+        "path": "references/user-template.md",
+        "sha256": "b93087a8e919ebaefe9e14de1afb7f6abde79b353c77465df7661dadac8f3ff3"
+      },
+      {
+        "path": "references/variants.json",
+        "sha256": "580828eb165573c33da2dc8ac8607cd381d341ac303729473a6df941b5ee7636"
+      }
+    ],
+    "maxInstructionBytes": 96000
+  },
+  {
+    "stage": "subject",
+    "revision": "builtin-narrative-subject-v1.9.1",
+    "packageName": "narrative-subject-runtime-1-9-1",
+    "packageDigest": "1cfdb798f602e1684b99d4327748ce4817c55b2deb548559e23941ef479ba984",
+    "slots": [
+      "subject_template",
+      "style",
+      "density",
+      "rerun_mode"
+    ],
+    "resources": [
+      {
+        "path": "references/user-template.md",
+        "sha256": "a636974307fda504aceed406ce10f16b8faee86b953bcce8fce311029d58ba14"
+      },
+      {
+        "path": "references/variants.json",
+        "sha256": "be969d2f57ff4a5b4a51993777f845654a70ce98c40dbfb2f00ce184ef2f746d"
+      }
+    ],
+    "maxInstructionBytes": 96000
+  },
+  {
+    "stage": "script",
+    "revision": "builtin-narrative-script-v1.8.0",
+    "packageName": "narrative-script-runtime-1-8-0",
+    "packageDigest": "b79d1999fd4ddf75db3c8eefaf3ecd5a689ddbf42a1d42d2d84a8a4d2b39c7b6",
+    "slots": [
+      "script_selection",
+      "genre",
+      "extraction_mode"
+    ],
+    "resources": [
+      {
+        "path": "references/variants.json",
+        "sha256": "d983f86199cf63392f943a61523b0444ff9f81b343708d05d0f85256a506fa1d"
+      }
+    ],
+    "maxInstructionBytes": 96000
+  },
+  {
+    "stage": "script",
+    "revision": "builtin-narrative-script-v1.7.1",
+    "packageName": "narrative-script-runtime-1-7-1",
+    "packageDigest": "ccf24a2a11b6b4174fafb7e99346bf7ae0a1270d962805c2d4a9f0d21ff98d50",
+    "slots": [
+      "script_selection",
+      "genre",
+      "extraction_mode"
+    ],
+    "resources": [
+      {
+        "path": "references/variants.json",
+        "sha256": "d983f86199cf63392f943a61523b0444ff9f81b343708d05d0f85256a506fa1d"
+      }
+    ],
+    "maxInstructionBytes": 96000
+  },
+  {
+    "stage": "script",
+    "revision": "builtin-narrative-script-v1.8.1",
+    "packageName": "narrative-script-runtime-1-8-1",
+    "packageDigest": "8dee0b1f56f76dc0d0fe76ef836b1f840584dc18e6cf092b106c3862a9d4874b",
+    "slots": [
+      "script_selection",
+      "genre",
+      "extraction_mode"
+    ],
+    "resources": [
+      {
+        "path": "references/variants.json",
+        "sha256": "d983f86199cf63392f943a61523b0444ff9f81b343708d05d0f85256a506fa1d"
+      }
+    ],
+    "maxInstructionBytes": 96000
+  },
+  {
+    "stage": "script",
+    "revision": "builtin-narrative-script-v1.7.2",
+    "packageName": "narrative-script-runtime-1-7-2",
+    "packageDigest": "3af151f05c548e4700cf8543a9a2d40cd0dc4fdb08b97964ca345613f0da7337",
+    "slots": [
+      "script_selection",
+      "genre",
+      "extraction_mode"
+    ],
+    "resources": [
+      {
+        "path": "references/variants.json",
+        "sha256": "d45dea12c32761d81e3ef252c3468d35f9aaae39ee717546cc7017dd1170318f"
+      }
+    ],
+    "maxInstructionBytes": 96000
+  },
+  {
+    "stage": "script",
+    "revision": "builtin-narrative-script-v1.8.2",
+    "packageName": "narrative-script-runtime-1-8-2",
+    "packageDigest": "d30ab5998ec53f6b131b69df4c40cc144a919d19f4ab305f87882d3ae44fd335",
+    "slots": [
+      "script_selection",
+      "genre",
+      "extraction_mode"
+    ],
+    "resources": [
+      {
+        "path": "references/variants.json",
+        "sha256": "d45dea12c32761d81e3ef252c3468d35f9aaae39ee717546cc7017dd1170318f"
+      }
+    ],
+    "maxInstructionBytes": 96000
+  },
+  {
+    "stage": "subject",
+    "revision": "builtin-narrative-subject-v1.10.0",
+    "packageName": "narrative-subject-runtime-1-10-0",
+    "packageDigest": "2be897f2a6d8c76e5f2901330a8fb6cd5bf921d4d8c2f16cd4e837c64368ed6e",
+    "slots": [
+      "subject_template",
+      "style",
+      "density",
+      "rerun_mode"
+    ],
+    "resources": [
+      {
+        "path": "references/user-template.md",
+        "sha256": "1d0217923f3ebf8e1a448fa767ae9034e41c0b76115780843b20ea0daaac066c"
+      },
+      {
+        "path": "references/variants.json",
+        "sha256": "027f81a478e265afd406768f67a40357c7dc6c3a7c641db2d433ae9dc809cdc0"
+      }
+    ],
+    "maxInstructionBytes": 96000
+  },
+  {
+    "stage": "shot",
+    "revision": "builtin-narrative-shot-v1.12.1",
+    "packageName": "narrative-shot-runtime-1-12-1",
+    "packageDigest": "40956f94ef05954fa0ee02a323f82cbffee4051f34278b6c8a737835bb8e7f0b",
+    "slots": [
+      "shot_system",
+      "shot_selection",
+      "shot_duration",
+      "shot_template",
+      "style",
+      "combat_specialists"
+    ],
+    "resources": [
+      {
+        "path": "references/combat.json",
+        "sha256": "d9ef1e4e983aea1374cb4e8fdb16833db5901394de5c19af6c46da4cb907f118"
+      },
+      {
+        "path": "references/user-template.md",
+        "sha256": "1cec72a8b6e94d2091fda146492124882d74fad49043c4b25fa62718cd358da7"
+      },
+      {
+        "path": "references/variants.json",
+        "sha256": "1826c93590f67c588c4663cea0dec57716b463bcbb2ffe9d28541cba41d5193b"
+      }
+    ],
+    "maxInstructionBytes": 96000
+  }
+]

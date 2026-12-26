@@ -1,0 +1,62 @@
+.prompt-field-token.prompt-field-token--mention {
+  --prompt-mention-tint: #3b82f6;
+  --prompt-mention-tint-strength: 11%;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 1px 5px 1px 2px;
+  border: 1px solid color-mix(in srgb, var(--prompt-mention-tint) 26%, var(--border, #ddd));
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--prompt-mention-tint) var(--prompt-mention-tint-strength), var(--panel, #fff));
+  color: var(--text, #252525);
+  vertical-align: middle;
+  cursor: default;
+  user-select: all;
+  white-space: nowrap;
+}
+.prompt-field-token.prompt-field-token--mention[data-media-type="video"] {
+  --prompt-mention-tint: #8b5cf6;
+}
+.prompt-field-token.prompt-field-token--mention[data-media-type="audio"] {
+  --prompt-mention-tint: #f59e0b;
+}
+html[data-theme="dark"] .prompt-field-token.prompt-field-token--mention {
+  --prompt-mention-tint-strength: 18%;
+}
+.prompt-field-token--mention:focus-visible {
+  outline: 2px solid var(--primary, #666);
+  outline-offset: 2px;
+}
+.prompt-field-token__thumbnail {
+  display: inline-flex;
+  width: 21px;
+  height: 21px;
+  flex: 0 0 21px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 3px;
+  color: var(--text-muted, #777);
+}
+.prompt-field-token__thumbnail img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.prompt-field-token__thumbnail svg { display: block; width: 15px; height: 15px; }
+.prompt-field-token__label { overflow: hidden; text-overflow: ellipsis; }
+.prompt-mention-preview {
+  position: fixed;
+  z-index: 10000;
+  display: grid;
+  gap: 7px;
+  width: min(280px, calc(100vw - 20px));
+  padding: 9px;
+  border: 1px solid var(--border, #ddd);
+  border-radius: 9px;
+  background: var(--panel, #fff);
+  color: var(--text, #252525);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 15%);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.prompt-mention-preview__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prompt-mention-preview img, .prompt-mention-preview video { display: block; width: 100%; max-height: 230px; object-fit: contain; border-radius: 5px; }
+.prompt-mention-preview audio { width: 100%; height: 36px; }

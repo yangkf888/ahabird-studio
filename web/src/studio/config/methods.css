@@ -1,0 +1,846 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+.st-prepare small {
+  overflow-wrap: anywhere;
+}
+.cfg-call-target {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.st-dialog[open]:has(> .method-picker) {
+  --method-pad: clamp(18px, 2vw, 26px);
+  --method-rail: clamp(260px, 31vw, 298px);
+  display: flex;
+  flex-direction: column;
+  width: min(930px, calc(100vw - 64px));
+  height: min(641px, calc(100dvh - 76px));
+  font-size: 14px;
+  line-height: 1.52;
+}
+.st-dialog:has(> .method-picker)::backdrop {
+  background: rgb(15 23 39 /45%);
+}
+.st-dialog[open]:has(> .method-picker > :is(.method-editor, .method-import-intro)) {
+  width: min(1040px, calc(100vw - 52px));
+  height: min(880px, calc(100dvh - 55px));
+}
+.st-dialog:has(> .method-picker) > .st-dialog-top {
+  flex: none;
+  gap: 12px;
+  min-height: 71px;
+  margin: 0;
+  padding: 12px calc(var(--method-pad) - 4px) 12px var(--method-pad);
+  justify-content: flex-start;
+  border-bottom: 1px solid var(--cfg-border);
+}
+.st-dialog:has(> .method-picker) > .st-dialog-top h2 {
+  font-size: 18px;
+  font-weight: 625;
+  letter-spacing: 0;
+  flex: none;
+}
+.st-dialog:has(> .method-picker) > .st-dialog-top .st-icon {
+  color: var(--cfg-soft);
+  flex: none;
+  margin-left: 4px;
+}
+.st-dialog:has(> .method-picker) > .st-dialog-top:not(:has(.method-scope)) > .st-icon {
+  margin-left: auto;
+}
+.method-mark {
+  display: inline-grid;
+  place-items: center;
+  order: -1;
+  border-radius: 10px;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  background: var(--cfg-select);
+  color: var(--cfg-accent);
+}
+.method-model {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--cfg-soft);
+  font-size: 13px;
+  padding-left: 14px;
+  border-left: 1px solid var(--cfg-edge);
+  max-width: 52%;
+}
+.method-scope,
+.method-list-header,
+.method-caption,
+.method-summary,
+.method-detail-actions,
+.method-rail-footer,
+.method-files,
+.method-apply,
+.method-bar,
+.method-footer,
+.method-examples {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.method-scope {
+  margin-left: auto;
+  color: var(--cfg-soft);
+  font-size: 12px;
+  flex: none;
+}
+.method-scope .choice-select {
+  width: 170px;
+  font-size: 13px;
+}
+.method-picker {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+.method-picker small {
+  font-size: 12px;
+  line-height: 1.6;
+  font-weight: 400;
+  color: var(--cfg-soft);
+}
+.method-browser,
+.method-browser-footer {
+  display: grid;
+  grid-template-columns: var(--method-rail) minmax(0, 1fr);
+  min-width: 0;
+}
+.method-browser {
+  min-height: 0;
+  flex: 1;
+  grid-template-rows: minmax(0, 1fr);
+}
+.method-rail,
+.method-detail,
+.method-scroll,
+.method-list {
+  min-width: 0;
+  min-height: 0;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.method-rail {
+  display: flex;
+  flex-direction: column;
+  background: var(--cfg-inset);
+  border-right: 1px solid var(--cfg-border);
+  padding: 20px 12px 12px;
+}
+.method-find {
+  padding: 0 6px;
+}
+.method-list-header {
+  justify-content: space-between;
+  margin: 14px 6px 7px 10px;
+  color: var(--cfg-soft);
+  font-size: 12px;
+}
+.method-list-header b {
+  font-weight: 500;
+  margin-left: 3px;
+}
+html[data-product-ui="studio"] .method-list-header .choice-select .choice-trigger {
+  width: auto;
+  height: 26px;
+  padding: 2px 5px;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  font-size: 12px;
+  gap: 4px;
+  color: var(--cfg-soft) !important;
+}
+.method-list-header .choice-select .choice-trigger svg {
+  width: 13px;
+  height: 13px;
+}
+.method-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  overflow-y: auto;
+  scroll-padding: 5px;
+}
+.method-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+  flex: none;
+  padding: 11px 13px;
+  min-height: 45px;
+  border-radius: 9px;
+  overflow: hidden;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--cfg-text);
+}
+.method-item:focus-visible,
+.method-rail-footer button:focus-visible {
+  outline-offset: -2px;
+}
+.method-item > :not(.method-item-name) {
+  flex: none;
+}
+.method-item-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.method-item small {
+  font-size: 11px;
+}
+.method-tick {
+  color: var(--cfg-accent);
+}
+.method-item:hover {
+  background: var(--cfg-input);
+}
+.method-item[aria-pressed="true"] {
+  font-weight: 570;
+  background: var(--cfg-select);
+  color: var(--cfg-accent);
+}
+.method-item .cfg-family-icon {
+  width: 21px;
+}
+.method-rail-footer {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--cfg-border);
+  margin: 10px 6px 0;
+  gap: 4px;
+  padding-top: 11px;
+}
+.method-rail-footer .cfg-link {
+  font-size: 12px;
+  padding-inline: 5px;
+}
+.method-rail-footer .cfg-link:first-child {
+  font-size: 13px;
+  color: var(--cfg-accent);
+}
+.method-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow: auto;
+  padding: clamp(20px, 2.4vw, 32px) clamp(22px, 2.9vw, 36px) 18px;
+}
+.method-summary {
+  gap: 15px;
+  overflow-wrap: anywhere;
+}
+.method-summary h3,
+.method-no-results h3 {
+  font-size: 19px;
+  font-weight: 610;
+  letter-spacing: -0.2px;
+  line-height: 1.4;
+}
+.method-symbol {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border: 1px solid var(--cfg-border);
+  border-radius: 14px;
+  background: var(--cfg-bg);
+}
+.method-symbol .cfg-family-icon > span {
+  background: transparent;
+}
+.method-caption {
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--cfg-soft);
+}
+.method-caption > span:first-child {
+  background: var(--cfg-raised);
+  padding: 1px 7px;
+  border-radius: 5px;
+}
+.method-current {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--cfg-accent);
+  font-weight: 540;
+}
+.method-description {
+  color: var(--cfg-soft);
+  font-size: 13.5px;
+  line-height: 1.75;
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.method-api h4 {
+  font-size: 13px;
+  font-weight: 550;
+  margin: 2px 0 9px;
+}
+.method-endpoints {
+  background: var(--cfg-inset);
+  border: 1px solid var(--cfg-border);
+  border-radius: 10px;
+  min-width: 0;
+}
+.method-endpoints > div {
+  display: grid;
+  grid-template-columns: auto 47px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  padding: 11px 14px;
+}
+.method-endpoints > div + div {
+  border-top: 1px solid var(--cfg-border);
+}
+.method-picker code,
+.method-verb {
+  font:
+    12.5px/1.65 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.method-verb {
+  font-size: 11px;
+  font-weight: 620;
+  letter-spacing: 0.04em;
+  line-height: 1.8;
+  border-radius: 5px;
+  text-align: center;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  color: light-dark(#08795e, #68dbac);
+}
+.method-verb[data-read="true"] {
+  color: var(--cfg-accent);
+}
+.method-info {
+  display: grid;
+  gap: 13px;
+  font-size: 13px;
+  margin: 0;
+}
+.method-info > div {
+  display: grid;
+  grid-template-columns: 126px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px;
+}
+.method-info dt {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--cfg-soft);
+}
+.method-info dd {
+  font-weight: 455;
+  overflow-wrap: anywhere;
+}
+.method-detail-actions {
+  flex-wrap: wrap;
+  gap: 4px;
+  padding-top: 15px;
+  border-top: 1px solid var(--cfg-border);
+  margin-top: auto;
+  color: var(--cfg-soft);
+}
+.method-detail-actions button:first-child {
+  margin-left: -6px;
+}
+.method-detail-actions .method-demo {
+  margin-left: auto;
+  color: var(--cfg-accent);
+}
+.method-read {
+  font-size: 13px;
+}
+.method-read summary {
+  cursor: pointer;
+}
+.method-no-match {
+  font-size: 13px;
+  color: var(--cfg-soft);
+  padding: 25px 0;
+  text-align: center;
+}
+.method-no-results {
+  margin: auto;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  color: var(--cfg-soft);
+  padding: 25px 0;
+}
+.method-no-results h3 {
+  color: var(--cfg-text);
+  font-size: 16px;
+}
+.method-no-results .cfg-link {
+  color: var(--cfg-accent);
+}
+.method-browser-footer {
+  min-height: 66px;
+  border-top: 1px solid var(--cfg-border);
+}
+.method-files {
+  padding: 12px 12px 12px 16px;
+  gap: 2px;
+}
+.method-files .cfg-link {
+  font-size: 12px;
+}
+.method-apply {
+  padding: 12px var(--method-pad);
+  min-width: 0;
+}
+.method-bind {
+  font-size: 12px;
+  color: var(--cfg-soft);
+  min-width: 0;
+  flex: 1;
+}
+.method-bind > span {
+  display: block;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.method-bind .cfg-link {
+  font-size: 12px;
+  color: var(--cfg-accent);
+}
+.method-apply .cfg-action {
+  gap: 10px;
+  background: #215fde;
+  color: #fff;
+}
+.method-picker:has(> .method-scroll) {
+  padding: 18px var(--method-pad);
+  gap: 12px;
+}
+.method-scroll {
+  flex: 1;
+  overflow: auto;
+  padding: 3px 10px 3px 3px;
+  margin: 0 -10px 0 -3px;
+}
+.method-footer,
+.method-bar {
+  justify-content: space-between;
+  font-size: 13px;
+}
+.method-footer > span,
+.method-bar > span {
+  color: var(--cfg-soft);
+  font-size: 12px;
+}
+.method-footer button {
+  flex: none;
+}
+.method-import,
+.method-note {
+  padding: 12px 16px;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--cfg-border);
+  border-radius: 12px;
+}
+.method-note {
+  background: var(--cfg-raised);
+  border-color: transparent;
+  font-size: 13px;
+}
+.method-import {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  margin-bottom: 9px;
+}
+.method-import > input {
+  cursor: pointer;
+  accent-color: var(--st-blue);
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+}
+.method-import summary {
+  cursor: pointer;
+  font-weight: 540;
+}
+.method-import p {
+  margin: 10px 0;
+}
+.method-picker .st-error {
+  font-size: 13px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.method-editor {
+  display: grid;
+  grid-template-columns: minmax(258px, 36%) minmax(0, 1fr);
+  gap: 24px;
+}
+.method-form,
+.method-form > div,
+.method-form > label,
+.method-trial > * {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 520;
+}
+.method-form {
+  gap: 15px;
+}
+.method-form .st-field,
+.method-form .choice-select {
+  width: 100%;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 400;
+}
+.method-form .st-field {
+  color: var(--cfg-text);
+  background: var(--cfg-input);
+  border-color: var(--cfg-edge);
+  border-radius: 8px;
+  resize: vertical;
+}
+.method-form .st-field:focus,
+.method-source:focus {
+  border-color: var(--st-blue);
+}
+.method-path {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 400;
+}
+.method-path > span {
+  flex: 0 0 61px;
+  color: var(--cfg-soft);
+}
+.method-path .st-field {
+  font-size: 12px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  padding-inline: 8px;
+}
+.method-code {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.method-code strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+.method-source,
+.st-dialog .method-picker pre {
+  font:
+    12px/1.7 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  border: 1px solid var(--cfg-border);
+  border-radius: 10px;
+  outline: 0;
+  padding: 12px 14px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  tab-size: 2;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--cfg-raised);
+  width: 100%;
+  margin: 0;
+  min-width: 0;
+  resize: vertical;
+}
+.method-code > .method-source {
+  min-height: 220px;
+  flex: auto;
+  color: #e6e5e5;
+  background: #211f20;
+  font-size: 13px;
+}
+html[data-theme="dark"] .method-code > .method-source {
+  background: #121010;
+}
+.method-help,
+.method-examples {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--cfg-soft);
+}
+.method-sandbox {
+  margin-top: 5px;
+}
+.method-examples {
+  gap: 6px;
+}
+.method-examples .cfg-link {
+  font-size: 12px;
+  color: var(--st-blue);
+}
+.method-trial {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.method-trial .method-source,
+.st-dialog .method-trial pre {
+  font-size: 11.5px;
+  line-height: 1.6;
+  height: 185px;
+  padding: 9px 10px;
+  margin: 0;
+  resize: vertical;
+}
+.method-trial .method-source {
+  background: var(--cfg-input);
+}
+.method-trial + .method-help {
+  margin-top: 6px;
+}
+.cfg-incoming-method {
+  overflow-wrap: anywhere;
+}
+.cfg-incoming-method summary {
+  cursor: pointer;
+  font-weight: 560;
+  font-size: 13px;
+}
+.method-sandbox .method-bar {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.method-sandbox .method-bar .cfg-link {
+  font-size: 12px;
+  min-height: 0;
+  color: var(--st-blue);
+  padding: 2px;
+}
+.method-sandbox .method-bar > span {
+  margin-left: auto;
+}
+@media (max-width: 940px) {
+  .st-dialog[open]:has(> .method-picker) {
+    width: calc(100vw - 30px);
+    height: min(670px, calc(100dvh - 28px));
+    --method-rail: 250px;
+  }
+  .method-rail {
+    padding: 16px 9px 10px;
+  }
+  .method-detail {
+    padding: 22px 20px 16px;
+  }
+  .method-detail-actions .cfg-link {
+    font-size: 12px;
+  }
+  .method-files {
+    padding-inline: 9px;
+  }
+  .method-editor {
+    gap: 15px;
+  }
+  .method-trial {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .method-apply {
+    gap: 6px;
+    padding-inline: 13px;
+  }
+  .method-apply .cfg-action,
+  .method-apply .cfg-outline {
+    padding: 0 10px;
+  }
+}
+@media (max-width: 690px) {
+  .st-dialog[open]:has(> .method-picker),
+  .st-dialog[open]:has(> .method-picker > :is(.method-editor, .method-import-intro)) {
+    width: calc(100vw - 12px);
+    height: calc(100dvh - 16px);
+    --method-pad: 15px;
+    border-radius: 16px;
+  }
+  .st-dialog:has(> .method-picker) > .st-dialog-top {
+    padding: 10px 12px;
+    gap: 6px 10px;
+    flex-wrap: wrap;
+    min-height: 54px;
+  }
+  .st-dialog:has(> .method-picker) > .st-dialog-top h2 {
+    font-size: 16px;
+  }
+  .st-dialog:has(> .method-picker) > .st-dialog-top .st-icon {
+    margin-left: auto;
+  }
+  .method-model {
+    max-width: calc(100% - 208px);
+    padding-left: 8px;
+  }
+  .method-scope {
+    order: 2;
+    width: 100%;
+    padding-inline: 4px;
+    justify-content: space-between;
+  }
+  .method-scope .choice-select {
+    width: min(204px, 72%);
+  }
+  .method-scope .choice-select .choice-trigger {
+    height: 32px;
+  }
+  .method-browser {
+    display: block;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  .method-rail {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 12px 9px 9px;
+    border-right: 0;
+    border-bottom: 1px solid var(--cfg-border);
+  }
+  .method-list-header {
+    margin: 0;
+  }
+  .method-list-header > span {
+    display: none;
+  }
+  .method-list {
+    grid-column: 1/-1;
+    margin-top: 8px;
+    max-height: min(154px, 22dvh);
+    gap: 2px;
+    overscroll-behavior: auto;
+  }
+  .method-item {
+    min-height: 36px;
+    padding-block: 7px;
+  }
+  .method-rail-footer {
+    grid-column: 1/-1;
+    padding-top: 5px;
+    margin-top: 6px;
+  }
+  .method-detail {
+    gap: 14px;
+    padding: 18px 16px;
+    overflow: visible;
+  }
+  .method-symbol {
+    width: 43px;
+    height: 43px;
+    border-radius: 11px;
+  }
+  .method-summary {
+    gap: 12px;
+  }
+  .method-summary h3 {
+    font-size: 16px;
+  }
+  .method-caption {
+    margin-top: 2px;
+  }
+  .method-description {
+    font-size: 13px;
+  }
+  .method-info {
+    gap: 11px;
+  }
+  .method-info > div {
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 8px;
+  }
+  .method-endpoints > div {
+    gap: 8px;
+    padding: 10px;
+  }
+  .method-detail-actions {
+    gap: 2px;
+    padding-top: 9px;
+  }
+  .method-browser-footer {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding: 6px 14px 10px;
+  }
+  .method-files,
+  .method-apply {
+    padding: 0;
+    justify-content: space-between;
+    min-width: 0;
+  }
+  .method-files .cfg-link,
+  .method-bind .cfg-link {
+    padding: 3px 0;
+  }
+  .method-bind .cfg-link {
+    white-space: normal;
+    text-align: left;
+  }
+  .method-editor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .method-code > .method-source {
+    min-height: 240px;
+  }
+  .method-footer {
+    gap: 5px;
+  }
+  .method-footer .st-row {
+    gap: 5px;
+  }
+  .method-footer button {
+    padding-inline: 9px;
+    font-size: 13px;
+  }
+  .method-scroll {
+    margin-right: -5px;
+    padding-right: 5px;
+  }
+}
+@media (max-height: 580px) {
+  .method-picker {
+    overflow: auto;
+  }
+  .method-browser {
+    flex: none;
+    overflow: visible;
+  }
+  .method-list {
+    max-height: 310px;
+  }
+  .method-rail {
+    min-height: 0;
+  }
+  .method-scroll {
+    min-height: 270px;
+  }
+  .st-dialog:has(> .method-picker) > .st-dialog-top {
+    padding-block: 6px;
+    min-height: 50px;
+  }
+}

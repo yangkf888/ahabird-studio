@@ -1,0 +1,93 @@
+.project-agent-conversations {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 6px;
+}
+
+.project-agent-conversations .project-agent-conversations__new,
+.project-agent-conversations .project-agent-conversations__trigger {
+  width: auto;
+  height: 30px;
+  min-height: 30px;
+  padding: 4px 8px;
+  gap: 5px;
+  font-size: 11px;
+  line-height: 20px;
+}
+
+.project-agent-conversations__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.project-agent-conversations .project-agent-conversations__trigger > svg:last-child {
+  width: 12px;
+  height: 12px;
+  margin-left: 0;
+}
+
+.project-agent-conversations__menu {
+  min-width: min(280px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+}
+
+.project-agent-conversations__menu .project-agent-conversations__item {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  font-size: 12px;
+}
+
+.project-agent-conversations__summary {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: 3px;
+}
+
+.project-agent-conversations__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-agent-conversations__summary time {
+  color: var(--studio-muted, var(--text-control-soft));
+  font-size: 10px;
+}
+
+.project-agent-conversations__status {
+  margin: 0;
+  padding: 9px 10px;
+  color: var(--studio-muted, var(--text-control-soft));
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.project-agent-conversations__menu .project-agent-conversations__action {
+  display: block;
+  width: 100%;
+  margin: 2px 0;
+  padding: 8px 10px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.project-agent-conversations__action[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+@container project-agent-header (max-width: 290px) {
+  .project-agent-conversations { gap: 4px; }
+  .project-agent-conversations__new > svg,
+  .project-agent-conversations__label > svg { display: none; }
+}

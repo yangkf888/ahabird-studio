@@ -1,0 +1,20 @@
+{
+  "format": "ahabird-studio-call-scripts",
+  "version": 1,
+  "scripts": [
+    {
+      "type": "video",
+      "base": "openai-video",
+      "name": "异步视频示例",
+      "description": "虚构接口，仅供开发。根据自己的中转站文档修改路径、鉴权和字段后再使用。",
+      "paths": {
+        "create": "/v1/demo/tasks",
+        "poll": "/v1/demo/tasks/{id}",
+        "content": null
+      },
+      "auth": "x-api-key",
+      "references": "inline",
+      "script": "function build(ctx) {\n  const { seconds, ratio, resolution, mode, generateAudio, watermark } = ctx.options\n  return {\n    model: ctx.model,\n    input: { text: ctx.prompt, images: ctx.images, videos: ctx.videos, audios: ctx.audios },\n    duration: seconds, ratio, resolution, mode, generateAudio, watermark\n  }\n}\n\nfunction parse(ctx) {\n  const job = ctx.response.job\n  if (ctx.phase === 'create') return { id: job.number }\n  if (job.state === 'ready') return { status: 'completed', url: job.file }\n  if (['waiting', 'rendering'].includes(job.state)) return { status: 'pending' }\n  return { status: 'failed' }\n}"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "ahabird-studio",
+  "version": "0.1.0-dev",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "setup": "npm ci --prefix server --ignore-scripts --no-audit --no-fund && npm ci --prefix web --ignore-scripts --no-audit --no-fund",
+    "test": "npm --prefix server test",
+    "verify": "npm run verify:release && npm run verify:server && npm --prefix web run check && npm --prefix web run check:director && npm --prefix web test && npm --prefix web run test:director",
+    "skills": "node server/scripts/skills.mjs",
+    "build": "npm --prefix web run build && npm run package:source",
+    "start": "node server/scripts/start.mjs",
+    "verify:server": "npm test && node server/scripts/verify-studio.mjs",
+    "backup": "node server/scripts/backup.mjs",
+    "open": "node server/scripts/start.mjs --open",
+    "prepare:inspiration": "node server/scripts/prepare-inspiration.mjs",
+    "package:local": "npm run verify:release && npm run build && node server/scripts/package-local.mjs",
+    "verify:methods": "node server/scripts/verify-studio-methods.mjs",
+    "studio": "node server/scripts/studio.mjs",
+    "mcp": "node server/scripts/studio.mjs mcp",
+    "verify:release": "node server/scripts/verify-release.mjs",
+    "package:source": "node server/scripts/package-source.mjs"
+  },
+  "bin": {
+    "ahabird-studio": "server/scripts/studio.mjs"
+  }
+}

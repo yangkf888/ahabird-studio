@@ -1,0 +1,46 @@
+import type { ModelChannelGroup } from "@ahabird/frontend-core/model-channel-groups";
+import type { V2PublicModelCapabilityContract } from "./model-capability";
+export type V2ModelSceneCapability = "prompt" | "image" | "video" | "audio";
+export type V2ModelSceneOption = Readonly<{
+  bindingId: string;
+  routeKey: string;
+  model: string;
+  label: string;
+  channelLabel?: string;
+  badgeText: string | null;
+  priceText?: string;
+  referenceVideoBySecond?: true;
+  agentCapabilities?: readonly ("text" | "image" | "video")[];
+  capabilityTags: readonly string[];
+  description: string | null;
+  providerId: "";
+  providerLabel: "";
+  credentialLabel: "";
+  isDefault: boolean;
+  generationTool?: string;
+  generationLabel?: string;
+  modelProfile?: string;
+  modelCapability?: V2PublicModelCapabilityContract;
+  imageFamily?: string;
+  imageMode?: "t2i" | "i2i";
+  videoFamily?: string;
+  videoMode?: "t2v" | "frames" | "multimodal";
+}>;
+export type V2ModelScene = Readonly<{
+  sceneKey: string;
+  sceneName: string;
+  sceneGroup: string;
+  sceneType: "fixed" | "selectable";
+  capability: V2ModelSceneCapability;
+  visibleToUser: boolean;
+  allowUserSelection: boolean;
+  defaultBindingId: string;
+  defaultRouteKey: string;
+  defaultOption: V2ModelSceneOption;
+  channelGroups?: readonly ModelChannelGroup[];
+  options: readonly V2ModelSceneOption[];
+}>;
+export type V2ModelSceneCatalog = Readonly<{
+  catalogVersion: string;
+  scenes: Readonly<Record<string, V2ModelScene>>;
+}>;

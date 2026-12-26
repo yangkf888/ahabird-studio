@@ -1,0 +1,2958 @@
+{
+  "topics": [
+    {
+      "title": "漫剧创作",
+      "description": "从故事或现成剧本出发，按本集进度选择改编、角色、对白、分镜或连载检查。",
+      "sections": [
+        {
+          "title": "综合编导",
+          "members": [
+            "short_drama_full_pipeline",
+            "script_to_film_pipeline"
+          ]
+        },
+        {
+          "title": "故事与剧本",
+          "members": [
+            "story_development",
+            "skill_59cf1a90d068",
+            "screenplay_writing",
+            "skill_7d14e65b632e",
+            "drama_outline",
+            "drama_logline",
+            "drama_reversal",
+            "drama_beats"
+          ]
+        },
+        {
+          "title": "小说改编",
+          "members": [
+            "drama_novel_to_short_script",
+            "drama_novel_to_shooting_script",
+            "drama_novel_first_person_voiceover"
+          ]
+        },
+        {
+          "title": "角色与主体",
+          "members": [
+            "drama_subject_reference_board",
+            "drama_script_subject_extraction",
+            "drama_character",
+            "character_concept_design",
+            "drama_character_form_variants",
+            "drama_relationship_evidence",
+            "drama_scene_canon_card",
+            "drama_prop_canon_card",
+            "drama_character_canon_card",
+            "skill_544c1962d5b3"
+          ]
+        },
+        {
+          "title": "对白与表演",
+          "members": [
+            "drama_dialogue",
+            "skill_2093ceaa76c8",
+            "drama_dialogue_performance",
+            "skill_634174ab66a5",
+            "skill_b6d5fe5007b9",
+            "drama_scene_direction",
+            "drama_dialogue_localization"
+          ]
+        },
+        {
+          "title": "分镜与出图",
+          "members": [
+            "drama_script_to_shot_prompts",
+            "image_storyboard_comic",
+            "drama_video_prompt_compiler",
+            "drama_comic_panel_interpolation",
+            "skill_cb0db5e2cfb0"
+          ]
+        },
+        {
+          "title": "打斗导演",
+          "members": [
+            "creative_combat_choreography",
+            "skill_b631f66e5f92",
+            "skill_3248afb2170d"
+          ]
+        },
+        {
+          "title": "题材与画风",
+          "members": [
+            "drama_genre_ancient_2d",
+            "drama_genre_wuxia_3d",
+            "drama_genre_xianxia_3d",
+            "drama_genre_ancient_romance",
+            "drama_genre_female_manhwa",
+            "drama_genre_campus",
+            "drama_genre_urban_superpower",
+            "drama_genre_supernatural_suspense",
+            "skill_450618387e7a",
+            "skill_e2d8e7393a5b",
+            "skill_7b5274379faa"
+          ]
+        },
+        {
+          "title": "连载与返修",
+          "members": [
+            "drama_serial_character_state_ledger",
+            "drama_handoff",
+            "drama_continuity",
+            "drama_shot_readiness_review",
+            "drama_take_repair",
+            "drama_cliffhanger_quality_gate"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "电商带货",
+      "description": "选择达人实拍、开箱、服装穿搭、剧情带货或产品演示，也可以单做选品和卖点。",
+      "sections": [
+        {
+          "title": "UGC 与开箱",
+          "members": [
+            "ads_ugc",
+            "ads_unboxing",
+            "fashion_tryon_video",
+            "ads_creator",
+            "ads_testimonial",
+            "image_ugc_camera_reference",
+            "image_storyboard_ugc",
+            "skill_aff2fb68cdd2"
+          ]
+        },
+        {
+          "title": "剧情带货",
+          "members": [
+            "short_drama_commerce",
+            "alien_duo_director",
+            "skill_ed46413040cf",
+            "skill_ad3c4b1113f1",
+            "skill_48adbd6fc70d"
+          ]
+        },
+        {
+          "title": "产品演示",
+          "members": [
+            "commerce_demo",
+            "commerce_beauty_application",
+            "commerce_before_after_video",
+            "commerce_problem_solution"
+          ]
+        },
+        {
+          "title": "策划与选品",
+          "members": [
+            "creative_strategy",
+            "commerce_selection",
+            "commerce_audience"
+          ]
+        },
+        {
+          "title": "卖点与文案",
+          "members": [
+            "commerce_benefits",
+            "commerce_proof",
+            "commerce_comparison",
+            "commerce_detail_copy",
+            "ads_localization"
+          ]
+        },
+        {
+          "title": "开场与镜头",
+          "members": [
+            "commerce_visual_hook",
+            "ads_hooks",
+            "commerce_ad_shotlist"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "商品图与详情页",
+      "description": "制作商品主图、详情页、白底图和场景图，按品类选择布光与拍摄方式。",
+      "sections": [
+        {
+          "title": "主图与详情",
+          "members": [
+            "image_hero",
+            "ecommerce_main_images",
+            "ecommerce_detail_images",
+            "image_white_grid",
+            "image_lifestyle",
+            "skill_f5fdc3afba09",
+            "skill_8adc800c532d",
+            "skill_3a7e2f25b347",
+            "skill_64a255f65b42"
+          ]
+        },
+        {
+          "title": "材质与结构",
+          "members": [
+            "image_macro",
+            "skill_6e3a5cb22661",
+            "skill_667d68bf7a02",
+            "image_product_exploded_view",
+            "image_concept_product_board"
+          ]
+        },
+        {
+          "title": "美食与饮品",
+          "members": [
+            "skill_4dee2ee105e1_image",
+            "skill_47374e527544",
+            "skill_9c79de81b958",
+            "image_food",
+            "skill_7f9f0f2c6fec",
+            "skill_40bc2322c451",
+            "skill_9ad76ff2b633",
+            "skill_1427f1899744"
+          ]
+        },
+        {
+          "title": "服饰与美妆",
+          "members": [
+            "skill_a41d9c134e12",
+            "skill_6d78e3f1270f",
+            "skill_7ba82a73ccf0",
+            "image_fashion_contact_sheet",
+            "image_lip_shade_matrix"
+          ]
+        },
+        {
+          "title": "珠宝与饰品",
+          "members": [
+            "skill_d49a98453d70",
+            "skill_ce60d0a3b81c",
+            "skill_f810dec2e01c",
+            "skill_184aeb8598a2_image",
+            "skill_d9e0bb614a04"
+          ]
+        },
+        {
+          "title": "创意陈列",
+          "members": [
+            "skill_6113e332cedf",
+            "skill_fb83cfb9e981",
+            "skill_29da043e6234",
+            "skill_46c89753a0ae"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "视频复刻",
+      "description": "根据参考片选择带货、广告、剧情或创意视频复刻，也可只拆解结构和运镜。",
+      "sections": [
+        {
+          "title": "通用与拆解",
+          "members": [
+            "skill_9a846e9ae725",
+            "remake_performance_evidence",
+            "remake_reference_evidence_audit",
+            "remake_reference_analysis"
+          ]
+        },
+        {
+          "title": "带货与演示",
+          "members": [
+            "viral_remake_ugc",
+            "remake_product_prompt",
+            "remake_ugc_pov_use",
+            "remake_ugc_unboxing",
+            "remake_ugc_spoken_review",
+            "ugc_beat_sync_remake",
+            "remake_product_demo_video",
+            "remake_before_after_proof"
+          ]
+        },
+        {
+          "title": "广告与品牌",
+          "members": [
+            "viral_remake_ad",
+            "remake_ad_clean_plate_prompt",
+            "remake_fashion_lookbook",
+            "remake_product_orbit"
+          ]
+        },
+        {
+          "title": "漫剧与剧情",
+          "members": [
+            "viral_remake_comic",
+            "remake_dialogue_reaction",
+            "remake_comedy_punchline",
+            "remake_drama_mechanism_transfer",
+            "remake_horror_escalation",
+            "remake_identity_reveal"
+          ]
+        },
+        {
+          "title": "创意片型",
+          "members": [
+            "remake_vlog_pov_video",
+            "remake_street_interview",
+            "remake_podcast_exchange",
+            "remake_dance_performance_video",
+            "remake_time_freeze_event"
+          ]
+        },
+        {
+          "title": "局部迁移",
+          "members": [
+            "remake_structure_transfer",
+            "remake_action_contact_chain",
+            "remake_camera_path_only",
+            "remake_graphic_state_system",
+            "remake_music_semantic_cuts",
+            "skill_2143df692a9c"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "广告短片",
+      "description": "围绕品牌或产品拍广告，选择快剪、TVC、发布会、大屏或行业专用拍法。",
+      "sections": [
+        {
+          "title": "品牌与宣传片",
+          "members": [
+            "skill_632c9d522e62",
+            "skill_4c665dc569dd",
+            "skill_cfe7a1600d11",
+            "skill_af86746c863d",
+            "skill_1df1e5bc65d7",
+            "image_to_film_director",
+            "ads_brand_story",
+            "skill_40a2b8f2075c",
+            "image_storyboard_ad"
+          ]
+        },
+        {
+          "title": "快剪与信息流",
+          "members": [
+            "commerce_four_beat_ad",
+            "skill_ad33d6f2c5e7",
+            "ads_native",
+            "skill_978ef9e3a750",
+            "skill_bc0250c4aaca"
+          ]
+        },
+        {
+          "title": "科技与发布会",
+          "members": [
+            "skill_7ba4bf1209ee",
+            "skill_c5105661ded7",
+            "skill_6911286928ce",
+            "skill_f501999e9516",
+            "skill_f3c13d2034cd",
+            "skill_7a39de0957d4"
+          ]
+        },
+        {
+          "title": "美食与饮品",
+          "members": [
+            "skill_4dee2ee105e1_video",
+            "skill_c448e63bfb78",
+            "skill_dc42f823f748",
+            "skill_1187384e2d74"
+          ]
+        },
+        {
+          "title": "时尚与香氛",
+          "members": [
+            "creative_fashion_lookbook",
+            "commerce_fragrance_mood",
+            "skill_8cc46ca7a465",
+            "skill_184aeb8598a2_video"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "口播与生活短片",
+      "description": "制作讲解、采访、播客、旅行记录、生活 Vlog 或宠物剧情。",
+      "sections": [
+        {
+          "title": "口播与讲解",
+          "members": [
+            "format_talking_head",
+            "format_narration_led_demo",
+            "format_ranking_listicle",
+            "format_presenter_explainer"
+          ]
+        },
+        {
+          "title": "采访与对谈",
+          "members": [
+            "format_street_interview",
+            "format_video_call",
+            "skill_7d035a8a1d8e",
+            "format_two_person_podcast"
+          ]
+        },
+        {
+          "title": "旅行与日常",
+          "members": [
+            "creative_travel_city_walk",
+            "skill_d46b8d594fed_video",
+            "creative_handheld_vlog",
+            "creative_retro_dv",
+            "skill_faa8523d051f",
+            "creative_food_asmr",
+            "skill_b3d4da93ce9c",
+            "skill_2d6e2436837c"
+          ]
+        },
+        {
+          "title": "宠物故事",
+          "members": [
+            "skill_da314cc36cb5",
+            "creative_pet_lead",
+            "skill_21573b8856ae",
+            "skill_aff24539b0b1",
+            "skill_4becc51838e2",
+            "skill_d7a042265c60",
+            "skill_d5219a09f3ce",
+            "skill_b06d94c782ec"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "剧情与特效短片",
+      "description": "按片型安排叙事、动作、动画和特效，从预告片到奇幻大场面。",
+      "sections": [
+        {
+          "title": "电影与叙事",
+          "members": [
+            "movie_trailer_director",
+            "creative_twist_comedy",
+            "creative_horror_suspense",
+            "skill_ac50b593b323",
+            "skill_84a066069c48",
+            "skill_dd0271d463d6",
+            "skill_460539d7d857",
+            "skill_59a32ceab7a0",
+            "skill_f30219a80f7a",
+            "skill_145097a26de2_video"
+          ]
+        },
+        {
+          "title": "动画与游戏",
+          "members": [
+            "creative_stop_motion",
+            "creative_anime_cel",
+            "animated_character_film",
+            "creative_3d_cartoon",
+            "creative_gameplay_mission",
+            "skill_f145fd70a0d5",
+            "skill_3579b9d8cf62"
+          ]
+        },
+        {
+          "title": "追逐与动作",
+          "members": [
+            "creative_thriller_escape",
+            "creative_disaster_escape",
+            "creative_vehicle_speed",
+            "creative_extreme_sport",
+            "skill_1bf998e5e864"
+          ]
+        },
+        {
+          "title": "奇幻与科幻",
+          "members": [
+            "skill_07d442491a11",
+            "skill_30e9e6eaeba9",
+            "creative_scifi_spectacle",
+            "creative_fantasy_spectacle",
+            "skill_fdfbe0112489",
+            "skill_1b9306cb65f1",
+            "skill_71a84731fc56"
+          ]
+        },
+        {
+          "title": "变装与创意玩法",
+          "members": [
+            "skill_d79f2f4fcf21",
+            "skill_ba9c55fcb2e6",
+            "skill_0651c54fd9a7",
+            "skill_566bd24c78c2",
+            "skill_15dd1f239b9f",
+            "skill_0d70dbe008b6",
+            "skill_be2ecafd262c",
+            "skill_d667ecb73bec_video",
+            "skill_c27d4ea38b42"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "分镜与运镜",
+      "description": "从镜头表和故事板到机位、跟拍、长镜头、转场与时间特效。",
+      "sections": [
+        {
+          "title": "分镜与故事板",
+          "members": [
+            "image_storyboard_general",
+            "image_storyboard_sheet",
+            "general_storyboard_to_video",
+            "video_shots",
+            "video_timeline_script",
+            "skill_f49b195b38fc",
+            "skill_0cf32b830e39",
+            "skill_5117105f7126",
+            "skill_f7789018e1dc"
+          ]
+        },
+        {
+          "title": "运镜与机位",
+          "members": [
+            "video_camera",
+            "video_reference_view_graph",
+            "skill_18c4f6252d4e",
+            "skill_73c36427e08e",
+            "skill_49a58af32327"
+          ]
+        },
+        {
+          "title": "跟拍与穿越",
+          "members": [
+            "skill_584aec2f517b",
+            "skill_e77460155137",
+            "skill_5d7a32d95303",
+            "skill_46ce0bd8d99c",
+            "skill_0ee84ae405d5",
+            "skill_25edec2eb00d"
+          ]
+        },
+        {
+          "title": "环绕与变焦",
+          "members": [
+            "skill_a3e38bcfff99",
+            "skill_cff74533db43",
+            "skill_dfda852b5673",
+            "skill_9b7d2119f369",
+            "skill_a370ad90d7a1",
+            "skill_f7cc023593ba",
+            "dolly_zoom"
+          ]
+        },
+        {
+          "title": "长镜头",
+          "members": [
+            "creative_pov_one_take",
+            "skill_6fabdaf448c5",
+            "skill_b108b51f7429"
+          ]
+        },
+        {
+          "title": "转场与分屏",
+          "members": [
+            "video_transition",
+            "skill_14112f03433b",
+            "skill_6cd967acd2ed",
+            "skill_1c0008bfa3c1",
+            "skill_1867b09bdc50",
+            "skill_36b8da2d57d1",
+            "skill_62cb4bd60cdf"
+          ]
+        },
+        {
+          "title": "特效运镜",
+          "members": [
+            "creative_time_freeze_rewind",
+            "skill_09b8ea0bca10",
+            "skill_63a4383bfe58",
+            "skill_914886c9208a",
+            "skill_de0a91b7eb72",
+            "skill_724947d02b21"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "视频提示词与动效",
+      "description": "编写视频提示词，让静态画面动起来，或设计演示、拼贴和补充镜头。",
+      "sections": [
+        {
+          "title": "视频提示词",
+          "members": [
+            "video_text",
+            "skill_a2e204de3360",
+            "skill_49a406886f27",
+            "skill_9304c4476307",
+            "skill_3ccee6d50101",
+            "general_video_treatment"
+          ]
+        },
+        {
+          "title": "图片动态化",
+          "members": [
+            "video_image_motion",
+            "skill_65d4dd2602d9",
+            "skill_4850940c24f6",
+            "skill_2098ae12338a",
+            "video_atmosphere",
+            "creative_process_transformation"
+          ]
+        },
+        {
+          "title": "演示与图形动效",
+          "members": [
+            "video_screen_demonstration",
+            "creative_ui_motion",
+            "video_motion_graphics",
+            "video_graphic_composition",
+            "creative_interactive_wallpaper",
+            "skill_b423b2c7d01f",
+            "skill_ae06a349b973"
+          ]
+        },
+        {
+          "title": "剪辑与素材",
+          "members": [
+            "video_broll_clip",
+            "video_broll_direction",
+            "skill_bbe9259d8e2b_video",
+            "skill_50c6c3536e60",
+            "skill_27cc4bb6e899"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "声音与音乐",
+      "description": "设计台词声音、字幕节奏、配乐和音乐视频。",
+      "sections": [
+        {
+          "title": "配音与字幕",
+          "members": [
+            "video_voice_casting",
+            "video_sound_mix",
+            "video_voice_subtitle",
+            "video_caption_cue_design",
+            "video_caption_tracking"
+          ]
+        },
+        {
+          "title": "音乐与 MV",
+          "members": [
+            "skill_fb347631fdb6",
+            "skill_d1ba468574ee",
+            "creative_music_beat_sync",
+            "skill_6f219bfdb35f"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "角色与场景",
+      "description": "绘制人物参考、角色造型、场景插画、玩偶和游戏素材。",
+      "sections": [
+        {
+          "title": "人物与造型",
+          "members": [
+            "image_character",
+            "image_multi_view",
+            "skill_f4d8af96a3a1",
+            "skill_717682b9c7fa",
+            "image_action_pose_sheet",
+            "skill_80837832a302",
+            "skill_d8f5df3be52d",
+            "skill_5fa4d1c99385",
+            "skill_30ea8e84ff7c"
+          ]
+        },
+        {
+          "title": "卡通与玩偶",
+          "members": [
+            "image_toy",
+            "skill_07a41a52d2cf",
+            "skill_d34254d1ef0b",
+            "skill_a75a2834320b",
+            "skill_01cd95cb1a8c"
+          ]
+        },
+        {
+          "title": "场景与插画",
+          "members": [
+            "image_illustration",
+            "image_story_moment",
+            "image_architecture",
+            "world_visual_design",
+            "skill_07af48a3ff23",
+            "skill_80968af3a8a1",
+            "skill_157d1793eec4"
+          ]
+        },
+        {
+          "title": "城市与文化",
+          "members": [
+            "image_illustrated_city_map",
+            "image_classical",
+            "skill_1daebf618aa1",
+            "skill_43982bb0d4a9",
+            "skill_bfaae444033f",
+            "skill_a9784336c120"
+          ]
+        },
+        {
+          "title": "摄影与电影感",
+          "members": [
+            "image_commercial_photo",
+            "image_street_candid_moment",
+            "skill_e249aadd229f",
+            "skill_b067447a092e"
+          ]
+        },
+        {
+          "title": "游戏素材",
+          "members": [
+            "skill_da0de8b724e9",
+            "skill_2cf9c422587a",
+            "skill_a140ada0db52",
+            "skill_25870367e5fd",
+            "skill_d77b96ba0e9a"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "海报与品牌设计",
+      "description": "设计品牌视觉、海报、图标、信息图、界面和社媒物料。",
+      "sections": [
+        {
+          "title": "海报与活动",
+          "members": [
+            "image_poster",
+            "skill_1e4cd7533220",
+            "skill_cd64a22d865e",
+            "image_sports_campaign_poster",
+            "skill_4f7ba1b93578",
+            "skill_04cbc3af38f4",
+            "skill_687a30e5e8a2",
+            "skill_d667ecb73bec_image"
+          ]
+        },
+        {
+          "title": "品牌与标志",
+          "members": [
+            "skill_cdad72a7c8b5",
+            "skill_e9bba9bfdbe4",
+            "image_brand_board",
+            "image_logo_mark_concept",
+            "image_app_icon",
+            "skill_3472bbc7b4b2",
+            "image_packaging",
+            "image_signature_choice_board"
+          ]
+        },
+        {
+          "title": "字体设计",
+          "members": [
+            "skill_4e1ee0ff0128",
+            "image_concept_typography_poster",
+            "skill_49ef907b12db",
+            "skill_35b0baffc671",
+            "skill_685e0117cc07",
+            "skill_a487ec8bd401",
+            "skill_3cccd1639634"
+          ]
+        },
+        {
+          "title": "构图与版式",
+          "members": [
+            "skill_737816c537f3",
+            "skill_a34da7a520c7",
+            "skill_1b75029fd265",
+            "image_editorial_spread",
+            "skill_4c8be34a3f78",
+            "skill_76e93c299440",
+            "skill_0cd2146e8b42"
+          ]
+        },
+        {
+          "title": "信息图与科普",
+          "members": [
+            "image_brand_persona_comic",
+            "image_data_diagram",
+            "image_layout",
+            "image_infographic",
+            "image_preschool_vocabulary_card",
+            "image_nature_science_poster"
+          ]
+        },
+        {
+          "title": "界面与社媒",
+          "members": [
+            "image_ui_mockup",
+            "image_social_post_mockup",
+            "image_livestream_screen_mockup",
+            "skill_f20c63853fb4"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "照片编辑",
+      "description": "调整参考图，修复与调色，制作风格统一的照片、拼贴和系列套图。",
+      "sections": [
+        {
+          "title": "编辑与修复",
+          "members": [
+            "image_edit",
+            "skill_e26091bac419",
+            "skill_6525f2425546",
+            "skill_ba059ae5d638",
+            "skill_557a3aa27139",
+            "skill_ca85c89c081d",
+            "skill_85698d717bcb"
+          ]
+        },
+        {
+          "title": "套图与一致性",
+          "members": [
+            "image_series",
+            "skill_7bc112301ce3",
+            "skill_17119ced1376",
+            "skill_4db5394909b4",
+            "skill_b503a16e7f30"
+          ]
+        },
+        {
+          "title": "人物与场景",
+          "members": [
+            "skill_5e771d9fa72b",
+            "skill_a37a507459fa",
+            "skill_487af3aeb9a6",
+            "skill_146471ce7b59",
+            "skill_270169824d40",
+            "skill_253addac5488",
+            "skill_145097a26de2_image",
+            "skill_c9f126f6000a"
+          ]
+        },
+        {
+          "title": "创意修图与拼贴",
+          "members": [
+            "skill_9c966714c3c9",
+            "skill_403e23913fe5",
+            "skill_c85e996f421e",
+            "skill_36447481740a",
+            "skill_d78fba3f723e",
+            "skill_d46b8d594fed_image",
+            "skill_bbe9259d8e2b_image",
+            "skill_a9ffbaa0ad6a"
+          ]
+        },
+        {
+          "title": "古画写实化",
+          "members": [
+            "skill_0c663b2301a7",
+            "skill_c6be3d8981c4"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "风格转绘",
+      "description": "把照片转成手绘、版画、水墨、拼豆、手作或旅行纪念品。",
+      "sections": [
+        {
+          "title": "手绘与涂鸦",
+          "members": [
+            "skill_9f03740c5d06",
+            "skill_a34b9946c03a",
+            "skill_12cfb9953e95",
+            "skill_3535175b8fed",
+            "skill_d6af1895090c",
+            "skill_933d03ba1695",
+            "skill_798a40462dbc",
+            "skill_9aa7b0597245",
+            "skill_ca2064532d48"
+          ]
+        },
+        {
+          "title": "版画与印刷",
+          "members": [
+            "skill_600799045e92",
+            "skill_b29ae6ee3cc8",
+            "skill_6fcd420b887c",
+            "skill_927c3d64cea7",
+            "skill_cf035f5b9600",
+            "skill_f6d2a58666b6",
+            "skill_3e98c2a23b21"
+          ]
+        },
+        {
+          "title": "水墨与油画",
+          "members": [
+            "skill_76de2f06f7b7",
+            "skill_3e40e757e81f",
+            "skill_51ec3a458cbf",
+            "skill_4dcd65b4d086",
+            "skill_5449718ff547"
+          ]
+        },
+        {
+          "title": "剪纸与布艺",
+          "members": [
+            "skill_943875e96ee3",
+            "skill_f7adc8e32b24",
+            "skill_4befd0f92a18",
+            "skill_7e19d5cf9660",
+            "skill_a60ffc9f8eff"
+          ]
+        },
+        {
+          "title": "像素与拼豆",
+          "members": [
+            "skill_4839abadbfff",
+            "skill_ccaf96534813",
+            "skill_c1dccf6558cd",
+            "skill_1495a5ae732b",
+            "skill_2b7f6379710a",
+            "skill_327fa9ad9bf5",
+            "skill_a5cbd00b6462",
+            "skill_cfc5a753c4ad"
+          ]
+        },
+        {
+          "title": "几何与微缩",
+          "members": [
+            "skill_a16dc840699f",
+            "skill_304ff74c4c87",
+            "skill_a1a953ee78de",
+            "skill_6a2469194f92",
+            "skill_45f60baf79de"
+          ]
+        },
+        {
+          "title": "徽章与明信片",
+          "members": [
+            "skill_83c6b0ad860c",
+            "skill_711338d1733f",
+            "image_enamel_scene_pin",
+            "skill_9ca0e164dd26",
+            "skill_09f877ce0160",
+            "skill_fd171e0e49d0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "提示词与创作辅助",
+      "description": "改写提示词、分析参考、翻译、检查创作结果，或使用其他文案工具。",
+      "sections": [
+        {
+          "title": "改写与翻译",
+          "members": [
+            "prompt_rewrite",
+            "custom_agent",
+            "quality_bilingual",
+            "skill_134425c16f37"
+          ]
+        },
+        {
+          "title": "图片提示词",
+          "members": [
+            "image_prompt",
+            "image_ir",
+            "image_style_direction",
+            "skill_ffef9dbc3f4a",
+            "skill_55ba9eb6de04",
+            "skill_39387843a7c1"
+          ]
+        },
+        {
+          "title": "场景提示词",
+          "members": [
+            "skill_4a3e4caac222",
+            "skill_2214447b618b",
+            "skill_d0ed74877286",
+            "skill_73d6cf912932"
+          ]
+        },
+        {
+          "title": "参考与交接",
+          "members": [
+            "skill_763ce713f963",
+            "quality_references",
+            "quality_sequence"
+          ]
+        },
+        {
+          "title": "质量检查",
+          "members": [
+            "quality_readiness",
+            "image_result_review",
+            "image_audit",
+            "video_pacing"
+          ]
+        },
+        {
+          "title": "办公文案",
+          "members": [
+            "skill_dada0d229977"
+          ]
+        }
+      ]
+    }
+  ],
+  "packagedRevisions": [
+    "builtin-agent-v23",
+    "builtin-agent-v24",
+    "builtin-agent-v25",
+    "builtin-agent-v26",
+    "builtin-agent-v27",
+    "builtin-agent-v28",
+    "builtin-agent-v29",
+    "builtin-agent-v30",
+    "builtin-agent-v31",
+    "builtin-agent-v32"
+  ],
+  "families": [
+    {
+      "title": "打斗导演",
+      "scope": "直接描述这场戏，按需组合动作编排、仙侠分镜和运镜设计。也可单选一项。",
+      "primary": "creative_combat_choreography",
+      "directEntry": {
+        "aliases": [
+          "打斗",
+          "打戏",
+          "武打",
+          "武打戏",
+          "格斗"
+        ]
+      },
+      "members": [
+        "creative_combat_choreography",
+        "skill_b631f66e5f92",
+        "skill_3248afb2170d"
+      ]
+    },
+    {
+      "title": "照片版画与印刷",
+      "scope": "按成图选择雕版、套色印刷、拓印或上下对照。",
+      "primary": "skill_600799045e92",
+      "members": [
+        "skill_600799045e92",
+        "skill_b29ae6ee3cc8",
+        "skill_6fcd420b887c",
+        "skill_927c3d64cea7",
+        "skill_cf035f5b9600",
+        "skill_f6d2a58666b6"
+      ]
+    },
+    {
+      "title": "照片手绘与涂鸦",
+      "scope": "按线条、干媒介和纸张质感选择具体画法。",
+      "primary": "skill_9f03740c5d06",
+      "members": [
+        "skill_9f03740c5d06",
+        "skill_a34b9946c03a",
+        "skill_12cfb9953e95",
+        "skill_3535175b8fed",
+        "skill_d6af1895090c",
+        "skill_933d03ba1695",
+        "skill_798a40462dbc"
+      ]
+    },
+    {
+      "title": "纸艺与布艺转绘",
+      "scope": "用剪纸、手缝、刺绣或揭纸表现照片的主体。",
+      "primary": "skill_943875e96ee3",
+      "members": [
+        "skill_943875e96ee3",
+        "skill_f7adc8e32b24",
+        "skill_4befd0f92a18",
+        "skill_7e19d5cf9660",
+        "skill_a60ffc9f8eff"
+      ]
+    },
+    {
+      "title": "照片像素化",
+      "scope": "区分复古系统窗口、像素景观、体素和美食像素图。",
+      "primary": "skill_4839abadbfff",
+      "members": [
+        "skill_4839abadbfff",
+        "skill_ccaf96534813",
+        "skill_c1dccf6558cd",
+        "skill_1495a5ae732b"
+      ]
+    },
+    {
+      "title": "拼豆创作",
+      "scope": "选择可制作图纸、旅行照片转绘或手帐效果。",
+      "primary": "skill_2b7f6379710a",
+      "members": [
+        "skill_2b7f6379710a",
+        "skill_327fa9ad9bf5",
+        "skill_a5cbd00b6462",
+        "skill_cfc5a753c4ad"
+      ]
+    },
+    {
+      "title": "水墨与厚涂转绘",
+      "scope": "按素材选择建筑水墨、彩墨、水墨海报或有笔触的油画。",
+      "members": [
+        "skill_76de2f06f7b7",
+        "skill_3e40e757e81f",
+        "skill_51ec3a458cbf",
+        "skill_4dcd65b4d086",
+        "skill_5449718ff547"
+      ]
+    },
+    {
+      "title": "几何图形转绘",
+      "scope": "保留原图的关键结构，选择建筑简化、硬边或抽象对照。",
+      "primary": "skill_a16dc840699f",
+      "members": [
+        "skill_a16dc840699f",
+        "skill_304ff74c4c87",
+        "skill_a1a953ee78de"
+      ]
+    },
+    {
+      "title": "旅行纪念徽章",
+      "scope": "用照片制作流金珐琅徽章或深色麻布衬底的纪念海报。",
+      "primary": "skill_83c6b0ad860c",
+      "members": [
+        "skill_83c6b0ad860c",
+        "skill_711338d1733f",
+        "image_enamel_scene_pin"
+      ]
+    },
+    {
+      "title": "城市与旅行明信片",
+      "scope": "从城市地标或实拍照片制作插画、印章或摄影明信片。",
+      "members": [
+        "skill_9ca0e164dd26",
+        "skill_09f877ce0160",
+        "skill_fd171e0e49d0"
+      ]
+    },
+    {
+      "title": "漫剧题材画面导演",
+      "scope": "为已定故事选画面语言，可作为分镜的辅助方法。",
+      "members": [
+        "drama_genre_ancient_2d",
+        "drama_genre_wuxia_3d",
+        "drama_genre_xianxia_3d",
+        "drama_genre_ancient_romance",
+        "drama_genre_female_manhwa",
+        "drama_genre_campus",
+        "drama_genre_urban_superpower",
+        "drama_genre_supernatural_suspense"
+      ]
+    },
+    {
+      "title": "小说改编剧本",
+      "scope": "按单集压缩或可拍摄分场交付，保留原著事件。",
+      "members": [
+        "drama_novel_to_short_script",
+        "drama_novel_to_shooting_script"
+      ]
+    },
+    {
+      "title": "剧本写作",
+      "scope": "从故事构想到分场剧本，按已有材料选择起点。",
+      "members": [
+        "story_development",
+        "skill_59cf1a90d068",
+        "screenplay_writing",
+        "skill_7d14e65b632e"
+      ]
+    },
+    {
+      "title": "短剧钩子与反转",
+      "scope": "为单集设计开头、冲突或局部兑现。",
+      "members": [
+        "drama_logline",
+        "drama_reversal",
+        "drama_beats"
+      ]
+    },
+    {
+      "title": "主体视觉正典卡",
+      "scope": "分角色、场景和道具制作文字设定卡。",
+      "members": [
+        "drama_scene_canon_card",
+        "drama_prop_canon_card",
+        "drama_character_canon_card"
+      ]
+    },
+    {
+      "title": "对白镜头与表演",
+      "scope": "根据已有对白，设计镜头反应、细微表演或视频。",
+      "members": [
+        "skill_2093ceaa76c8",
+        "drama_dialogue_performance",
+        "skill_634174ab66a5",
+        "skill_b6d5fe5007b9",
+        "drama_scene_direction"
+      ]
+    },
+    {
+      "title": "冲突与连续性审阅",
+      "scope": "按对白站位、镜头可生成性或最小返修选择审阅方法。",
+      "members": [
+        "drama_continuity",
+        "drama_shot_readiness_review",
+        "drama_take_repair"
+      ]
+    },
+    {
+      "title": "跨集状态与交接",
+      "scope": "整理角色当前状态与下一段剧情的起点。",
+      "members": [
+        "drama_serial_character_state_ledger",
+        "drama_handoff"
+      ]
+    },
+    {
+      "title": "节奏与字幕设计",
+      "scope": "选择口播节奏表、字幕分句或人物跟随字幕。",
+      "members": [
+        "video_voice_subtitle",
+        "video_caption_cue_design",
+        "video_caption_tracking"
+      ]
+    },
+    {
+      "title": "动作摄影与跟拍",
+      "scope": "按主体和相机的相对运动选择跟拍、固定、摆荡或穿越。",
+      "members": [
+        "skill_584aec2f517b",
+        "skill_e77460155137",
+        "skill_5d7a32d95303",
+        "skill_46ce0bd8d99c",
+        "skill_0ee84ae405d5",
+        "skill_25edec2eb00d"
+      ]
+    },
+    {
+      "title": "变焦与环绕运镜",
+      "scope": "按轨迹选择双主体环绕、滚轴、螺旋、视差或变焦。",
+      "primary": "skill_a3e38bcfff99",
+      "members": [
+        "skill_a3e38bcfff99",
+        "skill_cff74533db43",
+        "skill_dfda852b5673",
+        "skill_9b7d2119f369",
+        "skill_a370ad90d7a1",
+        "skill_f7cc023593ba",
+        "dolly_zoom"
+      ]
+    },
+    {
+      "title": "长镜头设计",
+      "scope": "按主观视角、电影长镜头或伪纪录手持设计连续镜头。",
+      "primary": "skill_6fabdaf448c5",
+      "members": [
+        "creative_pov_one_take",
+        "skill_6fabdaf448c5",
+        "skill_b108b51f7429"
+      ]
+    },
+    {
+      "title": "时间特效摄影",
+      "scope": "选择冻结、倒流、局部时间控制或子弹时间的画面。",
+      "members": [
+        "creative_time_freeze_rewind",
+        "skill_09b8ea0bca10",
+        "skill_63a4383bfe58",
+        "skill_914886c9208a"
+      ]
+    },
+    {
+      "title": "镜头转场",
+      "scope": "选择动作匹配、遮挡、天气、食物或道具衔接。",
+      "primary": "video_transition",
+      "members": [
+        "video_transition",
+        "skill_14112f03433b",
+        "skill_6cd967acd2ed",
+        "skill_1c0008bfa3c1",
+        "skill_1867b09bdc50",
+        "skill_36b8da2d57d1"
+      ]
+    },
+    {
+      "title": "奇幻效果运镜",
+      "scope": "为法宝或召唤物显现设计镜头。",
+      "members": [
+        "skill_de0a91b7eb72",
+        "skill_724947d02b21"
+      ]
+    },
+    {
+      "title": "镜头表与时间轴",
+      "scope": "按叙事节拍或逐秒时间安排镜头。",
+      "members": [
+        "video_shots",
+        "video_timeline_script"
+      ]
+    },
+    {
+      "title": "音乐视频导演",
+      "scope": "按歌曲、歌词或既有角色参考设计 MV。",
+      "members": [
+        "skill_fb347631fdb6",
+        "skill_d1ba468574ee"
+      ]
+    },
+    {
+      "title": "动画片画风",
+      "scope": "选择定格、赛璐珞或三维卡通成片。",
+      "members": [
+        "creative_stop_motion",
+        "creative_anime_cel",
+        "animated_character_film",
+        "creative_3d_cartoon"
+      ]
+    },
+    {
+      "title": "纪实生活短片",
+      "scope": "选择旅行漫游、手持 Vlog、手账或家庭 DV 的观察视角。",
+      "members": [
+        "creative_travel_city_walk",
+        "skill_d46b8d594fed_video",
+        "creative_handheld_vlog",
+        "creative_retro_dv"
+      ]
+    },
+    {
+      "title": "宠物剧情短片",
+      "scope": "选择真实动物故事、拟人 Vlog 或救场等情节。",
+      "members": [
+        "skill_da314cc36cb5",
+        "creative_pet_lead",
+        "skill_21573b8856ae",
+        "skill_aff24539b0b1",
+        "skill_4becc51838e2",
+        "skill_d7a042265c60",
+        "skill_d5219a09f3ce"
+      ]
+    },
+    {
+      "title": "采访与对谈短片",
+      "scope": "选择街访、远程通话、数字人采访或双人播客。",
+      "members": [
+        "format_street_interview",
+        "format_video_call",
+        "skill_7d035a8a1d8e",
+        "format_two_person_podcast"
+      ]
+    },
+    {
+      "title": "奇观场面导演",
+      "scope": "按尺度、空间及主要视觉主体选择巨物、科幻或幻想场面。",
+      "members": [
+        "skill_07d442491a11",
+        "skill_30e9e6eaeba9",
+        "creative_scifi_spectacle",
+        "creative_fantasy_spectacle"
+      ]
+    },
+    {
+      "title": "追逐与逃生短片",
+      "scope": "选择写实追逃、载具速度或灾难逃生。",
+      "members": [
+        "creative_thriller_escape",
+        "creative_disaster_escape",
+        "creative_vehicle_speed"
+      ]
+    },
+    {
+      "title": "产品广告导演",
+      "scope": "根据制作目标选择通用广告、品牌 TVC、宣传片或影院广告。",
+      "members": [
+        "skill_632c9d522e62",
+        "skill_4c665dc569dd",
+        "skill_cfe7a1600d11",
+        "skill_af86746c863d",
+        "skill_1df1e5bc65d7",
+        "image_to_film_director"
+      ]
+    },
+    {
+      "title": "商品快剪广告",
+      "scope": "按节奏选择四拍广告或限定时长的快剪。",
+      "members": [
+        "commerce_four_beat_ad",
+        "skill_ad33d6f2c5e7"
+      ]
+    },
+    {
+      "title": "大屏商品广告",
+      "scope": "选择屏幕互动或裸眼三维展示。",
+      "members": [
+        "skill_7ba4bf1209ee",
+        "skill_c5105661ded7"
+      ]
+    },
+    {
+      "title": "喜剧带货广告",
+      "scope": "选择反差叙事、古风喜剧或一般商业喜剧。",
+      "members": [
+        "skill_ed46413040cf",
+        "skill_ad3c4b1113f1",
+        "skill_48adbd6fc70d"
+      ]
+    },
+    {
+      "title": "饮品微距广告",
+      "scope": "按拍摄环境选择冷感微距或夏日水下视频。",
+      "members": [
+        "skill_4dee2ee105e1_video",
+        "skill_c448e63bfb78"
+      ]
+    },
+    {
+      "title": "美食与饮品摄影",
+      "scope": "为饮品、食品或餐饮菜单制作商品图片。",
+      "members": [
+        "skill_4dee2ee105e1_image",
+        "skill_47374e527544",
+        "skill_9c79de81b958",
+        "image_food",
+        "skill_7f9f0f2c6fec",
+        "skill_40bc2322c451"
+      ]
+    },
+    {
+      "title": "产品演示与对比",
+      "scope": "按卖点选择演示、美妆上脸、前后对比或痛点解决。",
+      "members": [
+        "commerce_demo",
+        "commerce_beauty_application",
+        "commerce_before_after_video",
+        "commerce_problem_solution"
+      ]
+    },
+    {
+      "title": "商品广告开场",
+      "scope": "按开场视觉钩子或多版开场实验交付文稿。",
+      "members": [
+        "commerce_visual_hook",
+        "ads_hooks"
+      ]
+    },
+    {
+      "title": "饰品与珠宝设计",
+      "scope": "按商业摄影、款式开发或已有款式演化选择方法。",
+      "members": [
+        "skill_d49a98453d70",
+        "skill_ce60d0a3b81c",
+        "skill_f810dec2e01c"
+      ]
+    },
+    {
+      "title": "服装模特商拍",
+      "scope": "在模特转化图、商业穿搭和时尚大片间选择。",
+      "members": [
+        "skill_a41d9c134e12",
+        "skill_6d78e3f1270f",
+        "skill_7ba82a73ccf0",
+        "image_fashion_contact_sheet"
+      ]
+    },
+    {
+      "title": "商品材质与灯光",
+      "scope": "选择材质细节、产品光效或服装面料特写。",
+      "members": [
+        "image_macro",
+        "skill_6e3a5cb22661",
+        "skill_667d68bf7a02"
+      ]
+    },
+    {
+      "title": "手办与玩偶设计",
+      "scope": "按人物素材和收藏品形态选择成图方法。",
+      "members": [
+        "image_toy",
+        "skill_07a41a52d2cf",
+        "skill_d34254d1ef0b"
+      ]
+    },
+    {
+      "title": "角色参考图",
+      "scope": "按需要生成多视角设定、角色身份组图或通用设定表。",
+      "members": [
+        "image_multi_view",
+        "skill_f4d8af96a3a1",
+        "skill_717682b9c7fa"
+      ]
+    },
+    {
+      "title": "像素游戏资产",
+      "scope": "按用途制作角色、界面、场景、道具或特效图。",
+      "members": [
+        "skill_da0de8b724e9",
+        "skill_2cf9c422587a",
+        "skill_a140ada0db52",
+        "skill_25870367e5fd",
+        "skill_d77b96ba0e9a"
+      ]
+    },
+    {
+      "title": "商业与叙事故事板",
+      "scope": "选择广告、UGC、漫剧或由视频提示词转成的故事板图。",
+      "members": [
+        "image_storyboard_comic",
+        "image_storyboard_general",
+        "image_storyboard_ad",
+        "skill_f49b195b38fc",
+        "skill_0cf32b830e39",
+        "image_storyboard_ugc",
+        "image_storyboard_sheet"
+      ]
+    },
+    {
+      "title": "品牌视觉与延展",
+      "scope": "区分品牌视觉体系、应用板和已定活动物料延展。",
+      "members": [
+        "skill_cdad72a7c8b5",
+        "skill_e9bba9bfdbe4",
+        "image_brand_board"
+      ]
+    },
+    {
+      "title": "标志与图标",
+      "scope": "按原创标志、已有图片转标志或应用图标选择。",
+      "members": [
+        "image_logo_mark_concept",
+        "image_app_icon",
+        "skill_3472bbc7b4b2"
+      ]
+    },
+    {
+      "title": "字体与字形海报",
+      "scope": "选择概念字体、建筑字形、巨型字、促销立体字或字形蒙版。",
+      "primary": "image_concept_typography_poster",
+      "members": [
+        "skill_4e1ee0ff0128",
+        "image_concept_typography_poster",
+        "skill_49ef907b12db",
+        "skill_35b0baffc671",
+        "skill_685e0117cc07"
+      ]
+    },
+    {
+      "title": "品牌与活动海报",
+      "scope": "为品牌主视觉、运动活动或商业促销选择海报方法。",
+      "members": [
+        "image_poster",
+        "skill_1e4cd7533220",
+        "skill_cd64a22d865e",
+        "image_sports_campaign_poster",
+        "skill_4f7ba1b93578"
+      ]
+    },
+    {
+      "title": "海报构图",
+      "scope": "选择几何窗口、巨物尺度、上下分区或跨页版式。",
+      "members": [
+        "skill_737816c537f3",
+        "skill_a34da7a520c7",
+        "skill_1b75029fd265",
+        "image_editorial_spread"
+      ]
+    },
+    {
+      "title": "图解与信息排版",
+      "scope": "按数据、商品卖点或信息层级组织成图。",
+      "members": [
+        "image_brand_persona_comic",
+        "image_data_diagram",
+        "image_layout",
+        "image_infographic"
+      ]
+    },
+    {
+      "title": "手机界面与社媒截图",
+      "scope": "按社群帖子、直播截图或系统界面选择成图方法。",
+      "members": [
+        "image_social_post_mockup",
+        "image_livestream_screen_mockup",
+        "skill_f20c63853fb4"
+      ]
+    },
+    {
+      "title": "折叠产品创意海报",
+      "scope": "把实物或产品图转译成双折叠主题的发布海报。",
+      "primary": "skill_4c8be34a3f78",
+      "members": [
+        "skill_4c8be34a3f78",
+        "skill_76e93c299440"
+      ]
+    },
+    {
+      "title": "城市文化与东方场景",
+      "scope": "选择城市地图、古风场景、田园群像或东方巨物意境。",
+      "members": [
+        "image_illustrated_city_map",
+        "image_classical",
+        "skill_1daebf618aa1",
+        "skill_43982bb0d4a9",
+        "skill_bfaae444033f"
+      ]
+    },
+    {
+      "title": "贴纸与手账图片",
+      "scope": "区分实拍人物贴纸、复古手账海报和照片卡通贴纸。",
+      "members": [
+        "skill_d46b8d594fed_image",
+        "skill_bbe9259d8e2b_image",
+        "skill_a9ffbaa0ad6a"
+      ]
+    },
+    {
+      "title": "配色与精修",
+      "scope": "按原图选择精修、风景调色或参考配色迁移。",
+      "members": [
+        "skill_6525f2425546",
+        "skill_ba059ae5d638",
+        "skill_557a3aa27139"
+      ]
+    },
+    {
+      "title": "产品拆解与概念设计板",
+      "scope": "选择部件爆炸图或概念演进过程板。",
+      "members": [
+        "image_product_exploded_view",
+        "image_concept_product_board"
+      ]
+    },
+    {
+      "title": "商品信息排版图",
+      "scope": "区分卖点叙事海报与平台专用排版图。",
+      "members": [
+        "skill_f5fdc3afba09",
+        "skill_8adc800c532d"
+      ]
+    },
+    {
+      "title": "视频画面动态化",
+      "scope": "从静态图、品牌 KV、情绪板或幻灯片制作动态镜头。",
+      "members": [
+        "video_image_motion",
+        "skill_65d4dd2602d9",
+        "skill_4850940c24f6",
+        "skill_2098ae12338a"
+      ]
+    },
+    {
+      "title": "人物变装与变身视频",
+      "scope": "选择音乐卡点换装、国漫变身或时尚穿搭出场。",
+      "members": [
+        "skill_d79f2f4fcf21",
+        "skill_ba9c55fcb2e6",
+        "skill_0651c54fd9a7"
+      ]
+    },
+    {
+      "title": "信息讲解文稿",
+      "scope": "根据受众和信息量选择排行或出镜讲解方案。",
+      "members": [
+        "format_ranking_listicle",
+        "format_presenter_explainer"
+      ]
+    },
+    {
+      "title": "恐怖与灾难场景提示词",
+      "scope": "按哥特、旅馆、阈限空间或灾难设定交付文字。",
+      "members": [
+        "skill_4a3e4caac222",
+        "skill_2214447b618b",
+        "skill_d0ed74877286",
+        "skill_73d6cf912932"
+      ]
+    },
+    {
+      "title": "参考片结构分析",
+      "scope": "区分结构拆解、表现证据和拆解准确性审查。",
+      "members": [
+        "remake_performance_evidence",
+        "remake_reference_evidence_audit",
+        "remake_reference_analysis"
+      ]
+    },
+    {
+      "title": "参考片表现迁移",
+      "scope": "按结构、动作、镜头路径、图文状态或音乐切点迁移。",
+      "members": [
+        "remake_structure_transfer",
+        "remake_action_contact_chain",
+        "remake_camera_path_only",
+        "remake_graphic_state_system",
+        "remake_music_semantic_cuts"
+      ]
+    },
+    {
+      "title": "连续动作辅助画面",
+      "scope": "按需要编排 B-roll 文稿或制作无口播单镜。",
+      "members": [
+        "video_broll_clip",
+        "video_broll_direction"
+      ]
+    }
+  ],
+  "taxonomy": [
+    {
+      "id": "general",
+      "label": "通用",
+      "children": [
+        {
+          "id": "general_prompt",
+          "label": "提示词与需求"
+        },
+        {
+          "id": "general_direction",
+          "label": "创意方案"
+        },
+        {
+          "id": "general_reference",
+          "label": "参考素材"
+        },
+        {
+          "id": "general_storyboard",
+          "label": "通用分镜"
+        },
+        {
+          "id": "general_state",
+          "label": "状态交接"
+        },
+        {
+          "id": "general_translation",
+          "label": "语言编译"
+        },
+        {
+          "id": "general_review",
+          "label": "交付检查"
+        }
+      ]
+    },
+    {
+      "id": "commerce",
+      "label": "电商",
+      "children": [
+        {
+          "id": "commerce_research",
+          "label": "受众与选品"
+        },
+        {
+          "id": "commerce_proof",
+          "label": "卖点与证据"
+        },
+        {
+          "id": "commerce_demo",
+          "label": "产品演示"
+        },
+        {
+          "id": "commerce_ugc",
+          "label": "UGC 与开箱"
+        },
+        {
+          "id": "commerce_ad",
+          "label": "广告短片"
+        },
+        {
+          "id": "commerce_copy",
+          "label": "商品文案"
+        },
+        {
+          "id": "commerce_localization",
+          "label": "市场本地化"
+        },
+        {
+          "id": "commerce_listing_images",
+          "label": "商品上架图"
+        }
+      ]
+    },
+    {
+      "id": "drama",
+      "label": "漫剧与短剧",
+      "children": [
+        {
+          "id": "drama_story",
+          "label": "故事与节拍"
+        },
+        {
+          "id": "drama_genre",
+          "label": "题材类型"
+        },
+        {
+          "id": "drama_adaptation",
+          "label": "小说改编"
+        },
+        {
+          "id": "drama_character",
+          "label": "角色与主体"
+        },
+        {
+          "id": "drama_dialogue",
+          "label": "对白表演"
+        },
+        {
+          "id": "drama_storyboard",
+          "label": "分镜与补间"
+        },
+        {
+          "id": "drama_continuity",
+          "label": "连续性"
+        },
+        {
+          "id": "drama_cliffhanger",
+          "label": "悬念收尾"
+        }
+      ]
+    },
+    {
+      "id": "remake",
+      "label": "爆款复刻",
+      "children": [
+        {
+          "id": "remake_analysis",
+          "label": "参考片拆解"
+        },
+        {
+          "id": "remake_ugc",
+          "label": "带货复刻"
+        },
+        {
+          "id": "remake_ad",
+          "label": "广告复刻"
+        },
+        {
+          "id": "remake_demo",
+          "label": "产品证明复刻"
+        },
+        {
+          "id": "remake_drama",
+          "label": "漫剧复刻"
+        },
+        {
+          "id": "remake_creative",
+          "label": "创意片型复刻"
+        }
+      ]
+    },
+    {
+      "id": "creative",
+      "label": "创意片型",
+      "children": [
+        {
+          "id": "creative_format",
+          "label": "内容片型"
+        },
+        {
+          "id": "creative_explainer",
+          "label": "讲解与榜单"
+        },
+        {
+          "id": "creative_interview",
+          "label": "采访与播客"
+        },
+        {
+          "id": "creative_narrative",
+          "label": "叙事与喜剧"
+        },
+        {
+          "id": "creative_realism",
+          "label": "写实与纪实"
+        },
+        {
+          "id": "creative_animation",
+          "label": "动画与风格"
+        },
+        {
+          "id": "creative_action",
+          "label": "动作与奇观"
+        },
+        {
+          "id": "creative_music",
+          "label": "音乐与节奏"
+        }
+      ]
+    },
+    {
+      "id": "image",
+      "label": "图片创作",
+      "children": [
+        {
+          "id": "image_product",
+          "label": "商品摄影"
+        },
+        {
+          "id": "image_storyboard",
+          "label": "故事板"
+        },
+        {
+          "id": "image_character",
+          "label": "人物设定"
+        },
+        {
+          "id": "image_design",
+          "label": "平面与品牌"
+        },
+        {
+          "id": "image_scene",
+          "label": "场景与插画"
+        },
+        {
+          "id": "image_edit",
+          "label": "改图与系列"
+        },
+        {
+          "id": "image_quality",
+          "label": "图片检查"
+        }
+      ]
+    },
+    {
+      "id": "video",
+      "label": "视频制作",
+      "children": [
+        {
+          "id": "video_prompt",
+          "label": "视频提示词"
+        },
+        {
+          "id": "video_motion",
+          "label": "动作与运镜"
+        },
+        {
+          "id": "video_storyboard",
+          "label": "镜头与转场"
+        },
+        {
+          "id": "video_audio",
+          "label": "声音与字幕"
+        },
+        {
+          "id": "video_craft",
+          "label": "制作技法"
+        },
+        {
+          "id": "video_quality",
+          "label": "节奏检查"
+        }
+      ]
+    },
+    {
+      "id": "quality",
+      "label": "检查与交接",
+      "children": [
+        {
+          "id": "quality_reference",
+          "label": "素材契约"
+        },
+        {
+          "id": "quality_state",
+          "label": "片段状态"
+        },
+        {
+          "id": "quality_translation",
+          "label": "提示词翻译"
+        },
+        {
+          "id": "quality_review",
+          "label": "作品审查"
+        }
+      ]
+    }
+  ],
+  "aliases": {},
+  "outputs": {
+    "commerce_demo": "视频",
+    "ads_ugc": "视频",
+    "commerce_four_beat_ad": "视频",
+    "creative_strategy": "策略简报",
+    "viral_remake_ugc": "视频",
+    "viral_remake_ad": "视频",
+    "viral_remake_comic": "视频",
+    "drama_logline": "文档 / 脚本",
+    "image_storyboard_comic": "图片",
+    "image_hero": "图片",
+    "video_text": "视频",
+    "prompt_rewrite": "文档 / 脚本",
+    "skill_39387843a7c1": "文档 / 脚本",
+    "custom_agent": "文档 / 脚本",
+    "skill_4a3e4caac222": "文档 / 脚本",
+    "skill_2214447b618b": "文档 / 脚本",
+    "skill_d0ed74877286": "文档 / 脚本",
+    "image_ir": "文档 / 脚本",
+    "skill_ffef9dbc3f4a": "文档 / 脚本",
+    "skill_134425c16f37": "文档 / 脚本",
+    "skill_73d6cf912932": "文档 / 脚本",
+    "skill_d9e0bb614a04": "文档 / 脚本",
+    "skill_55ba9eb6de04": "文档 / 脚本",
+    "skill_9aa7b0597245": "文档 / 脚本",
+    "skill_763ce713f963": "文档 / 脚本",
+    "skill_687a30e5e8a2": "文档 / 脚本",
+    "skill_b423b2c7d01f": "文档 / 脚本",
+    "skill_ae06a349b973": "文档 / 脚本",
+    "world_visual_design": "文档 / 脚本",
+    "general_video_treatment": "文档 / 脚本",
+    "skill_dada0d229977": "文档 / 脚本",
+    "skill_c6be3d8981c4": "文档 / 脚本",
+    "general_storyboard_to_video": "视频",
+    "image_storyboard_general": "图片",
+    "skill_b631f66e5f92": "文档 / 脚本",
+    "commerce_audience": "文档 / 脚本",
+    "commerce_selection": "文档 / 脚本",
+    "commerce_benefits": "文档 / 脚本",
+    "commerce_comparison": "文档 / 脚本",
+    "commerce_proof": "文档 / 脚本",
+    "commerce_beauty_application": "视频",
+    "commerce_before_after_video": "视频",
+    "commerce_problem_solution": "视频",
+    "fashion_tryon_video": "视频",
+    "ads_unboxing": "视频",
+    "ads_testimonial": "文档 / 脚本",
+    "skill_aff2fb68cdd2": "文档 / 脚本",
+    "ads_creator": "图片",
+    "skill_ad33d6f2c5e7": "视频",
+    "skill_4dee2ee105e1_video": "视频",
+    "skill_632c9d522e62": "视频",
+    "skill_f3c13d2034cd": "视频",
+    "skill_4c665dc569dd": "视频",
+    "commerce_visual_hook": "文档 / 脚本",
+    "skill_cfe7a1600d11": "视频",
+    "skill_ed46413040cf": "视频",
+    "skill_af86746c863d": "视频",
+    "skill_6911286928ce": "视频",
+    "skill_ad3c4b1113f1": "视频",
+    "ads_hooks": "文档 / 脚本",
+    "skill_7ba4bf1209ee": "视频",
+    "skill_c5105661ded7": "视频",
+    "ads_brand_story": "视频",
+    "skill_f501999e9516": "视频",
+    "skill_7a39de0957d4": "视频",
+    "commerce_ad_shotlist": "文档 / 脚本",
+    "short_drama_commerce": "视频",
+    "alien_duo_director": "视频",
+    "skill_dc42f823f748": "视频",
+    "skill_978ef9e3a750": "视频",
+    "skill_8cc46ca7a465": "文档 / 脚本",
+    "skill_48adbd6fc70d": "视频",
+    "commerce_fragrance_mood": "视频",
+    "skill_1df1e5bc65d7": "视频",
+    "ads_native": "视频",
+    "skill_184aeb8598a2_video": "视频",
+    "commerce_detail_copy": "文档 / 脚本",
+    "ads_localization": "文档 / 脚本",
+    "short_drama_full_pipeline": "视频",
+    "drama_reversal": "文档 / 脚本",
+    "story_development": "文档 / 脚本",
+    "skill_450618387e7a": "视频",
+    "skill_59cf1a90d068": "文档 / 脚本",
+    "screenplay_writing": "文档 / 脚本",
+    "script_to_film_pipeline": "视频",
+    "drama_beats": "文档 / 脚本",
+    "skill_7d14e65b632e": "文档 / 脚本",
+    "drama_outline": "文档 / 脚本",
+    "skill_e2d8e7393a5b": "视频",
+    "drama_genre_ancient_2d": "文档 / 脚本",
+    "drama_genre_wuxia_3d": "文档 / 脚本",
+    "drama_genre_xianxia_3d": "文档 / 脚本",
+    "drama_genre_ancient_romance": "文档 / 脚本",
+    "drama_genre_female_manhwa": "文档 / 脚本",
+    "drama_genre_campus": "文档 / 脚本",
+    "drama_genre_urban_superpower": "文档 / 脚本",
+    "drama_genre_supernatural_suspense": "文档 / 脚本",
+    "drama_novel_first_person_voiceover": "文档 / 脚本",
+    "drama_novel_to_short_script": "文档 / 脚本",
+    "drama_novel_to_shooting_script": "文档 / 脚本",
+    "drama_character": "文档 / 脚本",
+    "character_concept_design": "文档 / 脚本",
+    "drama_character_form_variants": "文档 / 脚本",
+    "drama_relationship_evidence": "文档 / 脚本",
+    "drama_script_subject_extraction": "文档 / 脚本",
+    "drama_scene_canon_card": "文档 / 脚本",
+    "drama_prop_canon_card": "文档 / 脚本",
+    "drama_character_canon_card": "文档 / 脚本",
+    "drama_subject_reference_board": "图片",
+    "skill_544c1962d5b3": "文档 / 脚本",
+    "skill_2093ceaa76c8": "视频",
+    "drama_dialogue": "文档 / 脚本",
+    "drama_dialogue_performance": "文档 / 脚本",
+    "skill_634174ab66a5": "文档 / 脚本",
+    "skill_b6d5fe5007b9": "视频",
+    "drama_scene_direction": "文档 / 脚本",
+    "drama_script_to_shot_prompts": "文档 / 脚本",
+    "drama_comic_panel_interpolation": "文档 / 脚本",
+    "skill_7b5274379faa": "视频",
+    "skill_cb0db5e2cfb0": "视频",
+    "drama_continuity": "检查报告",
+    "drama_serial_character_state_ledger": "文档 / 脚本",
+    "drama_handoff": "文档 / 脚本",
+    "drama_cliffhanger_quality_gate": "检查报告",
+    "remake_performance_evidence": "文档 / 脚本",
+    "remake_structure_transfer": "文档 / 脚本",
+    "remake_reference_evidence_audit": "检查报告",
+    "remake_reference_analysis": "文档 / 脚本",
+    "remake_action_contact_chain": "文档 / 脚本",
+    "remake_camera_path_only": "文档 / 脚本",
+    "remake_graphic_state_system": "文档 / 脚本",
+    "remake_product_prompt": "文档 / 脚本",
+    "remake_ugc_pov_use": "视频",
+    "remake_ugc_unboxing": "视频",
+    "remake_ugc_spoken_review": "视频",
+    "ugc_beat_sync_remake": "视频",
+    "remake_product_orbit": "视频",
+    "remake_ad_clean_plate_prompt": "文档 / 脚本",
+    "remake_fashion_lookbook": "视频",
+    "remake_product_demo_video": "视频",
+    "remake_before_after_proof": "视频",
+    "remake_dialogue_reaction": "视频",
+    "remake_horror_escalation": "视频",
+    "remake_drama_mechanism_transfer": "文档 / 脚本",
+    "remake_identity_reveal": "视频",
+    "remake_comedy_punchline": "视频",
+    "skill_9a846e9ae725": "视频",
+    "remake_vlog_pov_video": "视频",
+    "remake_street_interview": "视频",
+    "skill_145097a26de2_video": "视频",
+    "remake_time_freeze_event": "文档 / 脚本",
+    "remake_podcast_exchange": "视频",
+    "remake_dance_performance_video": "视频",
+    "remake_music_semantic_cuts": "文档 / 脚本",
+    "format_talking_head": "视频",
+    "format_ranking_listicle": "文档 / 脚本",
+    "format_presenter_explainer": "文档 / 脚本",
+    "format_narration_led_demo": "视频",
+    "format_street_interview": "视频",
+    "format_video_call": "视频",
+    "skill_7d035a8a1d8e": "视频",
+    "format_two_person_podcast": "视频",
+    "creative_gameplay_mission": "视频",
+    "skill_ac50b593b323": "视频",
+    "skill_07d442491a11": "视频",
+    "movie_trailer_director": "视频",
+    "skill_40a2b8f2075c": "视频",
+    "creative_twist_comedy": "视频",
+    "creative_horror_suspense": "视频",
+    "skill_da314cc36cb5": "视频",
+    "creative_travel_city_walk": "视频",
+    "creative_pet_lead": "视频",
+    "skill_21573b8856ae": "视频",
+    "creative_pov_one_take": "视频",
+    "skill_2d6e2436837c": "视频",
+    "skill_b3d4da93ce9c": "视频",
+    "creative_fashion_lookbook": "视频",
+    "skill_d46b8d594fed_video": "视频",
+    "creative_food_asmr": "视频",
+    "creative_handheld_vlog": "视频",
+    "creative_retro_dv": "视频",
+    "skill_f145fd70a0d5": "视频",
+    "skill_d79f2f4fcf21": "视频",
+    "skill_aff24539b0b1": "视频",
+    "creative_stop_motion": "视频",
+    "creative_anime_cel": "视频",
+    "creative_ui_motion": "视频",
+    "creative_process_transformation": "视频",
+    "skill_3579b9d8cf62": "视频",
+    "skill_b06d94c782ec": "视频",
+    "animated_character_film": "视频",
+    "creative_3d_cartoon": "视频",
+    "creative_interactive_wallpaper": "视频",
+    "skill_f30219a80f7a": "文档 / 脚本",
+    "skill_71a84731fc56": "视频",
+    "creative_combat_choreography": "视频",
+    "creative_extreme_sport": "视频",
+    "skill_30e9e6eaeba9": "视频",
+    "creative_scifi_spectacle": "视频",
+    "creative_fantasy_spectacle": "视频",
+    "creative_time_freeze_rewind": "视频",
+    "creative_thriller_escape": "视频",
+    "skill_0d70dbe008b6": "视频",
+    "creative_disaster_escape": "视频",
+    "creative_vehicle_speed": "视频",
+    "skill_ba9c55fcb2e6": "视频",
+    "creative_music_beat_sync": "文档 / 脚本",
+    "skill_6f219bfdb35f": "文档 / 脚本",
+    "skill_fb347631fdb6": "视频",
+    "skill_d1ba468574ee": "视频",
+    "skill_4dee2ee105e1_image": "图片",
+    "image_macro": "图片",
+    "skill_47374e527544": "图片",
+    "skill_9c79de81b958": "图片",
+    "image_product_exploded_view": "图片",
+    "skill_6e3a5cb22661": "图片",
+    "skill_667d68bf7a02": "图片",
+    "skill_9ad76ff2b633": "图片",
+    "skill_f5fdc3afba09": "图片",
+    "skill_6113e332cedf": "图片",
+    "ecommerce_detail_images": "图片",
+    "ecommerce_main_images": "图片",
+    "skill_d49a98453d70": "图片",
+    "skill_fb83cfb9e981": "图片",
+    "skill_29da043e6234": "图片",
+    "image_white_grid": "图片",
+    "image_lifestyle": "图片",
+    "skill_46c89753a0ae": "图片",
+    "image_food": "图片",
+    "image_lip_shade_matrix": "图片",
+    "skill_7f9f0f2c6fec": "图片",
+    "skill_40bc2322c451": "图片",
+    "skill_a41d9c134e12": "图片",
+    "skill_8adc800c532d": "图片",
+    "skill_184aeb8598a2_image": "图片",
+    "skill_ce60d0a3b81c": "图片",
+    "skill_f810dec2e01c": "图片",
+    "skill_6d78e3f1270f": "图片",
+    "skill_5117105f7126": "图片",
+    "image_storyboard_ad": "图片",
+    "skill_f49b195b38fc": "图片",
+    "skill_f7789018e1dc": "图片",
+    "skill_0cf32b830e39": "图片",
+    "image_storyboard_ugc": "图片",
+    "image_storyboard_sheet": "图片",
+    "skill_80837832a302": "图片",
+    "skill_d8f5df3be52d": "图片",
+    "image_multi_view": "图片",
+    "skill_30ea8e84ff7c": "图片",
+    "image_action_pose_sheet": "图片",
+    "image_toy": "图片",
+    "skill_a75a2834320b": "图片",
+    "skill_07a41a52d2cf": "图片",
+    "image_character": "图片",
+    "skill_5fa4d1c99385": "图片",
+    "skill_7ba82a73ccf0": "图片",
+    "image_fashion_contact_sheet": "图片",
+    "skill_d46b8d594fed_image": "图片",
+    "skill_f4d8af96a3a1": "图片",
+    "skill_da0de8b724e9": "图片",
+    "skill_717682b9c7fa": "图片",
+    "skill_01cd95cb1a8c": "图片",
+    "image_ugc_camera_reference": "图片",
+    "image_packaging": "图片",
+    "skill_9ca0e164dd26": "图片",
+    "image_logo_mark_concept": "图片",
+    "skill_3a7e2f25b347": "图片",
+    "skill_4e1ee0ff0128": "图片",
+    "skill_0cd2146e8b42": "图片",
+    "skill_bbe9259d8e2b_image": "图片",
+    "image_concept_product_board": "图片",
+    "image_concept_typography_poster": "图片",
+    "skill_b503a16e7f30": "图片",
+    "skill_a487ec8bd401": "图片",
+    "skill_04cbc3af38f4": "图片",
+    "skill_cdad72a7c8b5": "图片",
+    "skill_737816c537f3": "图片",
+    "skill_49ef907b12db": "图片",
+    "image_ui_mockup": "图片",
+    "skill_a34da7a520c7": "图片",
+    "skill_35b0baffc671": "图片",
+    "skill_83c6b0ad860c": "图片",
+    "skill_711338d1733f": "图片",
+    "skill_17119ced1376": "图片",
+    "skill_2b7f6379710a": "图片",
+    "image_poster": "图片",
+    "image_brand_persona_comic": "图片",
+    "skill_e9bba9bfdbe4": "图片",
+    "image_brand_board": "图片",
+    "skill_1e4cd7533220": "图片",
+    "image_signature_choice_board": "图片",
+    "skill_cd64a22d865e": "图片",
+    "skill_1b75029fd265": "图片",
+    "image_social_post_mockup": "图片",
+    "skill_798a40462dbc": "图片",
+    "image_data_diagram": "图片",
+    "image_layout": "图片",
+    "skill_4c8be34a3f78": "图片",
+    "skill_2cf9c422587a": "图片",
+    "image_infographic": "图片",
+    "skill_3cccd1639634": "图片",
+    "image_app_icon": "图片",
+    "image_preschool_vocabulary_card": "图片",
+    "image_sports_campaign_poster": "图片",
+    "image_editorial_spread": "图片",
+    "image_livestream_screen_mockup": "图片",
+    "skill_64a255f65b42": "图片",
+    "skill_4f7ba1b93578": "图片",
+    "skill_685e0117cc07": "图片",
+    "image_nature_science_poster": "图片",
+    "skill_f20c63853fb4": "图片",
+    "skill_76e93c299440": "图片",
+    "skill_d667ecb73bec_image": "图片",
+    "image_illustration": "图片",
+    "image_illustrated_city_map": "图片",
+    "image_classical": "图片",
+    "image_story_moment": "图片",
+    "image_street_candid_moment": "图片",
+    "skill_a9784336c120": "图片",
+    "skill_1daebf618aa1": "图片",
+    "image_architecture": "图片",
+    "skill_e249aadd229f": "图片",
+    "skill_07af48a3ff23": "图片",
+    "image_commercial_photo": "图片",
+    "skill_43982bb0d4a9": "图片",
+    "skill_157d1793eec4": "图片",
+    "skill_a140ada0db52": "图片",
+    "skill_25870367e5fd": "图片",
+    "skill_d77b96ba0e9a": "图片",
+    "skill_80968af3a8a1": "图片",
+    "skill_b067447a092e": "图片",
+    "skill_bfaae444033f": "图片",
+    "skill_6525f2425546": "图片",
+    "skill_3e98c2a23b21": "图片",
+    "image_edit": "图片",
+    "skill_a37a507459fa": "图片",
+    "image_enamel_scene_pin": "图片",
+    "skill_4839abadbfff": "图片",
+    "skill_943875e96ee3": "图片",
+    "skill_9f03740c5d06": "图片",
+    "skill_6a2469194f92": "图片",
+    "skill_487af3aeb9a6": "图片",
+    "skill_5e771d9fa72b": "图片",
+    "skill_ca85c89c081d": "图片",
+    "skill_ccaf96534813": "图片",
+    "skill_ba059ae5d638": "图片",
+    "skill_600799045e92": "图片",
+    "skill_a34b9946c03a": "图片",
+    "skill_f7adc8e32b24": "图片",
+    "skill_b29ae6ee3cc8": "图片",
+    "skill_09f877ce0160": "图片",
+    "skill_9c966714c3c9": "图片",
+    "skill_12cfb9953e95": "图片",
+    "skill_3535175b8fed": "图片",
+    "skill_45f60baf79de": "图片",
+    "skill_a16dc840699f": "图片",
+    "skill_76de2f06f7b7": "图片",
+    "skill_0c663b2301a7": "图片",
+    "skill_d6af1895090c": "图片",
+    "skill_927c3d64cea7": "图片",
+    "skill_403e23913fe5": "图片",
+    "skill_e26091bac419": "图片",
+    "skill_327fa9ad9bf5": "图片",
+    "skill_1427f1899744": "图片",
+    "skill_c1dccf6558cd": "图片",
+    "skill_6fcd420b887c": "图片",
+    "skill_145097a26de2_image": "图片",
+    "skill_4db5394909b4": "图片",
+    "skill_557a3aa27139": "图片",
+    "skill_a5cbd00b6462": "图片",
+    "skill_146471ce7b59": "图片",
+    "skill_270169824d40": "图片",
+    "skill_fd171e0e49d0": "图片",
+    "skill_4befd0f92a18": "图片",
+    "skill_c85e996f421e": "图片",
+    "skill_ca2064532d48": "图片",
+    "skill_36447481740a": "图片",
+    "skill_85698d717bcb": "图片",
+    "image_style_direction": "文档 / 脚本",
+    "image_prompt": "图片",
+    "skill_3472bbc7b4b2": "图片",
+    "skill_cfc5a753c4ad": "图片",
+    "skill_3e40e757e81f": "图片",
+    "image_series": "文档 / 脚本",
+    "skill_7bc112301ce3": "图片",
+    "skill_1495a5ae732b": "图片",
+    "skill_cf035f5b9600": "图片",
+    "skill_c9f126f6000a": "图片",
+    "skill_51ec3a458cbf": "图片",
+    "skill_304ff74c4c87": "图片",
+    "skill_4dcd65b4d086": "图片",
+    "skill_933d03ba1695": "图片",
+    "skill_a1a953ee78de": "图片",
+    "skill_f6d2a58666b6": "图片",
+    "skill_a9ffbaa0ad6a": "图片",
+    "skill_d78fba3f723e": "图片",
+    "skill_5449718ff547": "图片",
+    "skill_d34254d1ef0b": "图片",
+    "skill_7e19d5cf9660": "图片",
+    "skill_253addac5488": "图片",
+    "skill_a60ffc9f8eff": "图片",
+    "image_result_review": "检查报告",
+    "image_audit": "检查报告",
+    "skill_49a406886f27": "文档 / 脚本",
+    "skill_9304c4476307": "文档 / 脚本",
+    "skill_3ccee6d50101": "文档 / 脚本",
+    "skill_a2e204de3360": "文档 / 脚本",
+    "skill_a3e38bcfff99": "视频",
+    "skill_584aec2f517b": "视频",
+    "skill_e77460155137": "视频",
+    "skill_6fabdaf448c5": "视频",
+    "skill_de0a91b7eb72": "视频",
+    "video_atmosphere": "视频",
+    "skill_cff74533db43": "视频",
+    "skill_dfda852b5673": "视频",
+    "skill_73c36427e08e": "视频",
+    "skill_49a58af32327": "视频",
+    "skill_18c4f6252d4e": "视频",
+    "skill_9b7d2119f369": "视频",
+    "skill_3248afb2170d": "视频",
+    "skill_09b8ea0bca10": "视频",
+    "skill_63a4383bfe58": "视频",
+    "skill_a370ad90d7a1": "视频",
+    "skill_5d7a32d95303": "视频",
+    "skill_46ce0bd8d99c": "视频",
+    "video_image_motion": "视频",
+    "skill_b108b51f7429": "视频",
+    "skill_f7cc023593ba": "视频",
+    "skill_0ee84ae405d5": "视频",
+    "dolly_zoom": "视频",
+    "video_camera": "视频",
+    "skill_724947d02b21": "视频",
+    "skill_914886c9208a": "视频",
+    "skill_25edec2eb00d": "视频",
+    "video_shots": "文档 / 脚本",
+    "skill_62cb4bd60cdf": "视频",
+    "skill_14112f03433b": "视频",
+    "skill_6cd967acd2ed": "视频",
+    "skill_1c0008bfa3c1": "视频",
+    "skill_1867b09bdc50": "视频",
+    "skill_36b8da2d57d1": "视频",
+    "video_timeline_script": "文档 / 脚本",
+    "video_transition": "视频",
+    "video_sound_mix": "文档 / 脚本",
+    "video_voice_casting": "文档 / 脚本",
+    "video_voice_subtitle": "文档 / 脚本",
+    "video_caption_cue_design": "文档 / 脚本",
+    "video_caption_tracking": "文档 / 脚本",
+    "skill_1187384e2d74": "视频",
+    "skill_be2ecafd262c": "视频",
+    "skill_dd0271d463d6": "视频",
+    "skill_fdfbe0112489": "视频",
+    "skill_460539d7d857": "视频",
+    "video_motion_graphics": "文档 / 脚本",
+    "skill_bbe9259d8e2b_video": "视频",
+    "skill_0651c54fd9a7": "视频",
+    "video_screen_demonstration": "文档 / 脚本",
+    "skill_1b9306cb65f1": "视频",
+    "skill_4becc51838e2": "视频",
+    "skill_d7a042265c60": "视频",
+    "skill_d5219a09f3ce": "视频",
+    "skill_15dd1f239b9f": "视频",
+    "skill_84a066069c48": "视频",
+    "skill_65d4dd2602d9": "视频",
+    "skill_50c6c3536e60": "视频",
+    "skill_566bd24c78c2": "视频",
+    "skill_bc0250c4aaca": "视频",
+    "skill_2143df692a9c": "视频",
+    "video_reference_view_graph": "文档 / 脚本",
+    "video_graphic_composition": "文档 / 脚本",
+    "skill_27cc4bb6e899": "视频",
+    "skill_faa8523d051f": "视频",
+    "video_broll_clip": "视频",
+    "skill_1bf998e5e864": "视频",
+    "skill_c448e63bfb78": "视频",
+    "image_to_film_director": "视频",
+    "skill_59a32ceab7a0": "视频",
+    "video_broll_direction": "文档 / 脚本",
+    "skill_4850940c24f6": "视频",
+    "skill_d667ecb73bec_video": "视频",
+    "skill_2098ae12338a": "视频",
+    "skill_c27d4ea38b42": "视频",
+    "video_pacing": "检查报告",
+    "quality_references": "文档 / 脚本",
+    "quality_sequence": "文档 / 脚本",
+    "quality_bilingual": "文档 / 脚本",
+    "quality_readiness": "检查报告",
+    "drama_shot_readiness_review": "检查报告",
+    "drama_video_prompt_compiler": "文档 / 脚本",
+    "drama_take_repair": "文档 / 脚本",
+    "drama_dialogue_localization": "文档 / 脚本"
+  },
+  "deliveries": {
+    "commerce_demo": "video",
+    "ads_ugc": "video",
+    "commerce_four_beat_ad": "video",
+    "creative_strategy": "document",
+    "viral_remake_ugc": "video",
+    "viral_remake_ad": "video",
+    "viral_remake_comic": "video",
+    "drama_logline": "document",
+    "image_storyboard_comic": "image",
+    "image_hero": "image",
+    "video_text": "video",
+    "prompt_rewrite": "flexible",
+    "skill_39387843a7c1": "document",
+    "custom_agent": "flexible",
+    "skill_4a3e4caac222": "document",
+    "skill_2214447b618b": "document",
+    "skill_d0ed74877286": "document",
+    "image_ir": "document",
+    "skill_ffef9dbc3f4a": "document",
+    "skill_134425c16f37": "document",
+    "skill_73d6cf912932": "document",
+    "skill_d9e0bb614a04": "document",
+    "skill_55ba9eb6de04": "document",
+    "skill_9aa7b0597245": "document",
+    "skill_763ce713f963": "document",
+    "skill_687a30e5e8a2": "document",
+    "skill_b423b2c7d01f": "document",
+    "skill_ae06a349b973": "document",
+    "world_visual_design": "document",
+    "general_video_treatment": "document",
+    "skill_dada0d229977": "document",
+    "skill_c6be3d8981c4": "document",
+    "general_storyboard_to_video": "video",
+    "image_storyboard_general": "image",
+    "skill_b631f66e5f92": "document",
+    "commerce_audience": "document",
+    "commerce_selection": "document",
+    "commerce_benefits": "document",
+    "commerce_comparison": "document",
+    "commerce_proof": "document",
+    "commerce_beauty_application": "video",
+    "commerce_before_after_video": "video",
+    "commerce_problem_solution": "video",
+    "fashion_tryon_video": "video",
+    "ads_unboxing": "video",
+    "ads_testimonial": "document",
+    "skill_aff2fb68cdd2": "document",
+    "ads_creator": "image",
+    "skill_ad33d6f2c5e7": "video",
+    "skill_4dee2ee105e1_video": "video",
+    "skill_632c9d522e62": "video",
+    "skill_f3c13d2034cd": "video",
+    "skill_4c665dc569dd": "video",
+    "commerce_visual_hook": "document",
+    "skill_cfe7a1600d11": "video",
+    "skill_ed46413040cf": "video",
+    "skill_af86746c863d": "video",
+    "skill_6911286928ce": "video",
+    "skill_ad3c4b1113f1": "video",
+    "ads_hooks": "document",
+    "skill_7ba4bf1209ee": "video",
+    "skill_c5105661ded7": "video",
+    "ads_brand_story": "video",
+    "skill_f501999e9516": "video",
+    "skill_7a39de0957d4": "video",
+    "commerce_ad_shotlist": "document",
+    "short_drama_commerce": "video",
+    "alien_duo_director": "video",
+    "skill_dc42f823f748": "video",
+    "skill_978ef9e3a750": "video",
+    "skill_8cc46ca7a465": "document",
+    "skill_48adbd6fc70d": "video",
+    "commerce_fragrance_mood": "video",
+    "skill_1df1e5bc65d7": "video",
+    "ads_native": "video",
+    "skill_184aeb8598a2_video": "video",
+    "commerce_detail_copy": "document",
+    "ads_localization": "document",
+    "short_drama_full_pipeline": "video",
+    "drama_reversal": "document",
+    "story_development": "document",
+    "skill_450618387e7a": "video",
+    "skill_59cf1a90d068": "document",
+    "screenplay_writing": "document",
+    "script_to_film_pipeline": "video",
+    "drama_beats": "document",
+    "skill_7d14e65b632e": "document",
+    "drama_outline": "document",
+    "skill_e2d8e7393a5b": "video",
+    "drama_genre_ancient_2d": "document",
+    "drama_genre_wuxia_3d": "document",
+    "drama_genre_xianxia_3d": "document",
+    "drama_genre_ancient_romance": "document",
+    "drama_genre_female_manhwa": "document",
+    "drama_genre_campus": "document",
+    "drama_genre_urban_superpower": "document",
+    "drama_genre_supernatural_suspense": "document",
+    "drama_novel_first_person_voiceover": "document",
+    "drama_novel_to_short_script": "document",
+    "drama_novel_to_shooting_script": "document",
+    "drama_character": "document",
+    "character_concept_design": "document",
+    "drama_character_form_variants": "document",
+    "drama_relationship_evidence": "document",
+    "drama_script_subject_extraction": "document",
+    "drama_scene_canon_card": "document",
+    "drama_prop_canon_card": "document",
+    "drama_character_canon_card": "document",
+    "drama_subject_reference_board": "image",
+    "skill_544c1962d5b3": "document",
+    "skill_2093ceaa76c8": "video",
+    "drama_dialogue": "document",
+    "drama_dialogue_performance": "document",
+    "skill_634174ab66a5": "document",
+    "skill_b6d5fe5007b9": "video",
+    "drama_scene_direction": "document",
+    "drama_script_to_shot_prompts": "document",
+    "drama_comic_panel_interpolation": "document",
+    "skill_7b5274379faa": "video",
+    "skill_cb0db5e2cfb0": "video",
+    "drama_continuity": "document",
+    "drama_serial_character_state_ledger": "document",
+    "drama_handoff": "document",
+    "drama_cliffhanger_quality_gate": "document",
+    "remake_performance_evidence": "document",
+    "remake_structure_transfer": "document",
+    "remake_reference_evidence_audit": "document",
+    "remake_reference_analysis": "document",
+    "remake_action_contact_chain": "document",
+    "remake_camera_path_only": "document",
+    "remake_graphic_state_system": "document",
+    "remake_product_prompt": "document",
+    "remake_ugc_pov_use": "video",
+    "remake_ugc_unboxing": "video",
+    "remake_ugc_spoken_review": "video",
+    "ugc_beat_sync_remake": "video",
+    "remake_product_orbit": "video",
+    "remake_ad_clean_plate_prompt": "document",
+    "remake_fashion_lookbook": "video",
+    "remake_product_demo_video": "video",
+    "remake_before_after_proof": "video",
+    "remake_dialogue_reaction": "video",
+    "remake_horror_escalation": "video",
+    "remake_drama_mechanism_transfer": "document",
+    "remake_identity_reveal": "video",
+    "remake_comedy_punchline": "video",
+    "skill_9a846e9ae725": "video",
+    "remake_vlog_pov_video": "video",
+    "remake_street_interview": "video",
+    "skill_145097a26de2_video": "video",
+    "remake_time_freeze_event": "document",
+    "remake_podcast_exchange": "video",
+    "remake_dance_performance_video": "video",
+    "remake_music_semantic_cuts": "document",
+    "format_talking_head": "video",
+    "format_ranking_listicle": "document",
+    "format_presenter_explainer": "document",
+    "format_narration_led_demo": "video",
+    "format_street_interview": "video",
+    "format_video_call": "video",
+    "skill_7d035a8a1d8e": "video",
+    "format_two_person_podcast": "video",
+    "creative_gameplay_mission": "video",
+    "skill_ac50b593b323": "video",
+    "skill_07d442491a11": "video",
+    "movie_trailer_director": "video",
+    "skill_40a2b8f2075c": "video",
+    "creative_twist_comedy": "video",
+    "creative_horror_suspense": "video",
+    "skill_da314cc36cb5": "video",
+    "creative_travel_city_walk": "video",
+    "creative_pet_lead": "video",
+    "skill_21573b8856ae": "video",
+    "creative_pov_one_take": "video",
+    "skill_2d6e2436837c": "video",
+    "skill_b3d4da93ce9c": "video",
+    "creative_fashion_lookbook": "video",
+    "skill_d46b8d594fed_video": "video",
+    "creative_food_asmr": "video",
+    "creative_handheld_vlog": "video",
+    "creative_retro_dv": "video",
+    "skill_f145fd70a0d5": "video",
+    "skill_d79f2f4fcf21": "video",
+    "skill_aff24539b0b1": "video",
+    "creative_stop_motion": "video",
+    "creative_anime_cel": "video",
+    "creative_ui_motion": "video",
+    "creative_process_transformation": "video",
+    "skill_3579b9d8cf62": "video",
+    "skill_b06d94c782ec": "video",
+    "animated_character_film": "video",
+    "creative_3d_cartoon": "video",
+    "creative_interactive_wallpaper": "video",
+    "skill_f30219a80f7a": "document",
+    "skill_71a84731fc56": "video",
+    "creative_combat_choreography": "video",
+    "creative_extreme_sport": "video",
+    "skill_30e9e6eaeba9": "video",
+    "creative_scifi_spectacle": "video",
+    "creative_fantasy_spectacle": "video",
+    "creative_time_freeze_rewind": "video",
+    "creative_thriller_escape": "video",
+    "skill_0d70dbe008b6": "video",
+    "creative_disaster_escape": "video",
+    "creative_vehicle_speed": "video",
+    "skill_ba9c55fcb2e6": "video",
+    "creative_music_beat_sync": "document",
+    "skill_6f219bfdb35f": "document",
+    "skill_fb347631fdb6": "video",
+    "skill_d1ba468574ee": "video",
+    "skill_4dee2ee105e1_image": "image",
+    "image_macro": "image",
+    "skill_47374e527544": "image",
+    "skill_9c79de81b958": "image",
+    "image_product_exploded_view": "image",
+    "skill_6e3a5cb22661": "image",
+    "skill_667d68bf7a02": "image",
+    "skill_9ad76ff2b633": "image",
+    "skill_f5fdc3afba09": "image",
+    "skill_6113e332cedf": "image",
+    "ecommerce_detail_images": "image",
+    "ecommerce_main_images": "image",
+    "skill_d49a98453d70": "image",
+    "skill_fb83cfb9e981": "image",
+    "skill_29da043e6234": "image",
+    "image_white_grid": "image",
+    "image_lifestyle": "image",
+    "skill_46c89753a0ae": "image",
+    "image_food": "image",
+    "image_lip_shade_matrix": "image",
+    "skill_7f9f0f2c6fec": "image",
+    "skill_40bc2322c451": "image",
+    "skill_a41d9c134e12": "image",
+    "skill_8adc800c532d": "image",
+    "skill_184aeb8598a2_image": "image",
+    "skill_ce60d0a3b81c": "image",
+    "skill_f810dec2e01c": "image",
+    "skill_6d78e3f1270f": "image",
+    "skill_5117105f7126": "image",
+    "image_storyboard_ad": "image",
+    "skill_f49b195b38fc": "image",
+    "skill_f7789018e1dc": "image",
+    "skill_0cf32b830e39": "image",
+    "image_storyboard_ugc": "image",
+    "image_storyboard_sheet": "image",
+    "skill_80837832a302": "image",
+    "skill_d8f5df3be52d": "image",
+    "image_multi_view": "image",
+    "skill_30ea8e84ff7c": "image",
+    "image_action_pose_sheet": "image",
+    "image_toy": "image",
+    "skill_a75a2834320b": "image",
+    "skill_07a41a52d2cf": "image",
+    "image_character": "image",
+    "skill_5fa4d1c99385": "image",
+    "skill_7ba82a73ccf0": "image",
+    "image_fashion_contact_sheet": "image",
+    "skill_d46b8d594fed_image": "image",
+    "skill_f4d8af96a3a1": "image",
+    "skill_da0de8b724e9": "image",
+    "skill_717682b9c7fa": "image",
+    "skill_01cd95cb1a8c": "image",
+    "image_ugc_camera_reference": "image",
+    "image_packaging": "image",
+    "skill_9ca0e164dd26": "image",
+    "image_logo_mark_concept": "image",
+    "skill_3a7e2f25b347": "image",
+    "skill_4e1ee0ff0128": "image",
+    "skill_0cd2146e8b42": "image",
+    "skill_bbe9259d8e2b_image": "image",
+    "image_concept_product_board": "image",
+    "image_concept_typography_poster": "image",
+    "skill_b503a16e7f30": "image",
+    "skill_a487ec8bd401": "image",
+    "skill_04cbc3af38f4": "image",
+    "skill_cdad72a7c8b5": "image",
+    "skill_737816c537f3": "image",
+    "skill_49ef907b12db": "image",
+    "image_ui_mockup": "image",
+    "skill_a34da7a520c7": "image",
+    "skill_35b0baffc671": "image",
+    "skill_83c6b0ad860c": "image",
+    "skill_711338d1733f": "image",
+    "skill_17119ced1376": "image",
+    "skill_2b7f6379710a": "image",
+    "image_poster": "image",
+    "image_brand_persona_comic": "image",
+    "skill_e9bba9bfdbe4": "image",
+    "image_brand_board": "image",
+    "skill_1e4cd7533220": "image",
+    "image_signature_choice_board": "image",
+    "skill_cd64a22d865e": "image",
+    "skill_1b75029fd265": "image",
+    "image_social_post_mockup": "image",
+    "skill_798a40462dbc": "image",
+    "image_data_diagram": "image",
+    "image_layout": "image",
+    "skill_4c8be34a3f78": "image",
+    "skill_2cf9c422587a": "image",
+    "image_infographic": "image",
+    "skill_3cccd1639634": "image",
+    "image_app_icon": "image",
+    "image_preschool_vocabulary_card": "image",
+    "image_sports_campaign_poster": "image",
+    "image_editorial_spread": "image",
+    "image_livestream_screen_mockup": "image",
+    "skill_64a255f65b42": "image",
+    "skill_4f7ba1b93578": "image",
+    "skill_685e0117cc07": "image",
+    "image_nature_science_poster": "image",
+    "skill_f20c63853fb4": "image",
+    "skill_76e93c299440": "image",
+    "skill_d667ecb73bec_image": "image",
+    "image_illustration": "image",
+    "image_illustrated_city_map": "image",
+    "image_classical": "image",
+    "image_story_moment": "image",
+    "image_street_candid_moment": "image",
+    "skill_a9784336c120": "image",
+    "skill_1daebf618aa1": "image",
+    "image_architecture": "image",
+    "skill_e249aadd229f": "image",
+    "skill_07af48a3ff23": "image",
+    "image_commercial_photo": "image",
+    "skill_43982bb0d4a9": "image",
+    "skill_157d1793eec4": "image",
+    "skill_a140ada0db52": "image",
+    "skill_25870367e5fd": "image",
+    "skill_d77b96ba0e9a": "image",
+    "skill_80968af3a8a1": "image",
+    "skill_b067447a092e": "image",
+    "skill_bfaae444033f": "image",
+    "skill_6525f2425546": "image",
+    "skill_3e98c2a23b21": "image",
+    "image_edit": "image",
+    "skill_a37a507459fa": "image",
+    "image_enamel_scene_pin": "image",
+    "skill_4839abadbfff": "image",
+    "skill_943875e96ee3": "image",
+    "skill_9f03740c5d06": "image",
+    "skill_6a2469194f92": "image",
+    "skill_487af3aeb9a6": "image",
+    "skill_5e771d9fa72b": "image",
+    "skill_ca85c89c081d": "image",
+    "skill_ccaf96534813": "image",
+    "skill_ba059ae5d638": "image",
+    "skill_600799045e92": "image",
+    "skill_a34b9946c03a": "image",
+    "skill_f7adc8e32b24": "image",
+    "skill_b29ae6ee3cc8": "image",
+    "skill_09f877ce0160": "image",
+    "skill_9c966714c3c9": "image",
+    "skill_12cfb9953e95": "image",
+    "skill_3535175b8fed": "image",
+    "skill_45f60baf79de": "image",
+    "skill_a16dc840699f": "image",
+    "skill_76de2f06f7b7": "image",
+    "skill_0c663b2301a7": "image",
+    "skill_d6af1895090c": "image",
+    "skill_927c3d64cea7": "image",
+    "skill_403e23913fe5": "image",
+    "skill_e26091bac419": "image",
+    "skill_327fa9ad9bf5": "image",
+    "skill_1427f1899744": "image",
+    "skill_c1dccf6558cd": "image",
+    "skill_6fcd420b887c": "image",
+    "skill_145097a26de2_image": "image",
+    "skill_4db5394909b4": "image",
+    "skill_557a3aa27139": "image",
+    "skill_a5cbd00b6462": "image",
+    "skill_146471ce7b59": "image",
+    "skill_270169824d40": "image",
+    "skill_fd171e0e49d0": "image",
+    "skill_4befd0f92a18": "image",
+    "skill_c85e996f421e": "image",
+    "skill_ca2064532d48": "image",
+    "skill_36447481740a": "image",
+    "skill_85698d717bcb": "image",
+    "image_style_direction": "document",
+    "image_prompt": "image",
+    "skill_3472bbc7b4b2": "image",
+    "skill_cfc5a753c4ad": "image",
+    "skill_3e40e757e81f": "image",
+    "image_series": "document",
+    "skill_7bc112301ce3": "image",
+    "skill_1495a5ae732b": "image",
+    "skill_cf035f5b9600": "image",
+    "skill_c9f126f6000a": "image",
+    "skill_51ec3a458cbf": "image",
+    "skill_304ff74c4c87": "image",
+    "skill_4dcd65b4d086": "image",
+    "skill_933d03ba1695": "image",
+    "skill_a1a953ee78de": "image",
+    "skill_f6d2a58666b6": "image",
+    "skill_a9ffbaa0ad6a": "image",
+    "skill_d78fba3f723e": "image",
+    "skill_5449718ff547": "image",
+    "skill_d34254d1ef0b": "image",
+    "skill_7e19d5cf9660": "image",
+    "skill_253addac5488": "image",
+    "skill_a60ffc9f8eff": "image",
+    "image_result_review": "document",
+    "image_audit": "document",
+    "skill_49a406886f27": "document",
+    "skill_9304c4476307": "document",
+    "skill_3ccee6d50101": "document",
+    "skill_a2e204de3360": "document",
+    "skill_a3e38bcfff99": "video",
+    "skill_584aec2f517b": "video",
+    "skill_e77460155137": "video",
+    "skill_6fabdaf448c5": "video",
+    "skill_de0a91b7eb72": "video",
+    "video_atmosphere": "video",
+    "skill_cff74533db43": "video",
+    "skill_dfda852b5673": "video",
+    "skill_73c36427e08e": "video",
+    "skill_49a58af32327": "video",
+    "skill_18c4f6252d4e": "video",
+    "skill_9b7d2119f369": "video",
+    "skill_3248afb2170d": "video",
+    "skill_09b8ea0bca10": "video",
+    "skill_63a4383bfe58": "video",
+    "skill_a370ad90d7a1": "video",
+    "skill_5d7a32d95303": "video",
+    "skill_46ce0bd8d99c": "video",
+    "video_image_motion": "video",
+    "skill_b108b51f7429": "video",
+    "skill_f7cc023593ba": "video",
+    "skill_0ee84ae405d5": "video",
+    "dolly_zoom": "video",
+    "video_camera": "video",
+    "skill_724947d02b21": "video",
+    "skill_914886c9208a": "video",
+    "skill_25edec2eb00d": "video",
+    "video_shots": "document",
+    "skill_62cb4bd60cdf": "video",
+    "skill_14112f03433b": "video",
+    "skill_6cd967acd2ed": "video",
+    "skill_1c0008bfa3c1": "video",
+    "skill_1867b09bdc50": "video",
+    "skill_36b8da2d57d1": "video",
+    "video_timeline_script": "document",
+    "video_transition": "video",
+    "video_sound_mix": "document",
+    "video_voice_casting": "document",
+    "video_voice_subtitle": "document",
+    "video_caption_cue_design": "document",
+    "video_caption_tracking": "document",
+    "skill_1187384e2d74": "video",
+    "skill_be2ecafd262c": "video",
+    "skill_dd0271d463d6": "video",
+    "skill_fdfbe0112489": "video",
+    "skill_460539d7d857": "video",
+    "video_motion_graphics": "document",
+    "skill_bbe9259d8e2b_video": "video",
+    "skill_0651c54fd9a7": "video",
+    "video_screen_demonstration": "document",
+    "skill_1b9306cb65f1": "video",
+    "skill_4becc51838e2": "video",
+    "skill_d7a042265c60": "video",
+    "skill_d5219a09f3ce": "video",
+    "skill_15dd1f239b9f": "video",
+    "skill_84a066069c48": "video",
+    "skill_65d4dd2602d9": "video",
+    "skill_50c6c3536e60": "video",
+    "skill_566bd24c78c2": "video",
+    "skill_bc0250c4aaca": "video",
+    "skill_2143df692a9c": "video",
+    "video_reference_view_graph": "document",
+    "video_graphic_composition": "document",
+    "skill_27cc4bb6e899": "video",
+    "skill_faa8523d051f": "video",
+    "video_broll_clip": "video",
+    "skill_1bf998e5e864": "video",
+    "skill_c448e63bfb78": "video",
+    "image_to_film_director": "video",
+    "skill_59a32ceab7a0": "video",
+    "video_broll_direction": "document",
+    "skill_4850940c24f6": "video",
+    "skill_d667ecb73bec_video": "video",
+    "skill_2098ae12338a": "video",
+    "skill_c27d4ea38b42": "video",
+    "video_pacing": "document",
+    "quality_references": "document",
+    "quality_sequence": "document",
+    "quality_bilingual": "document",
+    "quality_readiness": "document",
+    "drama_shot_readiness_review": "document",
+    "drama_video_prompt_compiler": "document",
+    "drama_take_repair": "document",
+    "drama_dialogue_localization": "document"
+  }
+}

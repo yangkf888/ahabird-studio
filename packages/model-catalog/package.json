@@ -1,0 +1,19 @@
+{
+  "name": "@ahabird/model-catalog",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": {
+    "./providers": "./src/publicProviders.ts",
+    "./generation-models": "./src/publicGenerationModels.ts",
+    "./generation-tools": "./src/generationTools.ts",
+    "./generation-choices": "./src/publicGenerationChoices.ts",
+    "./public-providers": "./src/publicProviders.ts",
+    "./public-generation-models": "./src/publicGenerationModels.ts",
+    "./public-generation-choices": "./src/publicGenerationChoices.ts"
+  },
+  "peerDependencies": {
+    "@ahabird/generation-schema": "0.0.0"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "profiles": [
+    {
+      "previousRevision": "builtin-narrative-shot-v1.7.0",
+      "previousSha256": "cb26ccca6a1d39620f8f4d5a9c3c824216f2936e84b1b192d986cafea3f0e44f",
+      "revision": "builtin-narrative-shot-v1.7.1",
+      "contentDigest": "1f0de8868850c45ef337558e7e2f285f2a1efdd790e0e02bb33f46d28033e932",
+      "instructionSha256": "6337ee088396839479cc5c6f828495dc61a85803aaa330513df0affbde7c4841",
+      "instructionBytes": 44836
+    },
+    {
+      "previousRevision": "builtin-narrative-shot-v1.8.0",
+      "previousSha256": "be0cc52a8ae16fe4b0cbc741ad36d2602b73708518c6c0840a72ce8cd3bdb21a",
+      "revision": "builtin-narrative-shot-v1.8.1",
+      "contentDigest": "61451fbef8749b961b82112b9cbce314cb0eae47020891d80dd02803a095b9cf",
+      "instructionSha256": "ea1e2ed251f304d0403eb31d548b4f6c0703771878047d027aa8f9f94f7368c4",
+      "instructionBytes": 48134
+    },
+    {
+      "previousRevision": "builtin-narrative-shot-v1.9.0",
+      "previousSha256": "9476f19e676153007497e617fb7d16730b57a2c8cfc84b660503d1dfee5d061a",
+      "revision": "builtin-narrative-shot-v1.9.1",
+      "contentDigest": "f775f456ff1f009c1467635992f5eb689b9525f193da51c3f0c07cc2966fe4f2",
+      "instructionSha256": "0c8ff12cb9d112ab18cff40454fa5e0bfe58859d40668f2d047b10dfdf7aac14",
+      "instructionBytes": 49350
+    }
+  ],
+  "runtime": [
+    {
+      "revision": "builtin-narrative-shot-v1.9.1",
+      "packageDigest": "c6677e1ea775b8bba19c64aaab227b26b77374adbf2d37bdfc4f07dfcf20ba03",
+      "packageName": "narrative-shot-runtime-1-9-1"
+    },
+    {
+      "revision": "builtin-narrative-shot-v1.10.1",
+      "packageDigest": "82a094d2e04fbc83ba968023c42cd51a256a4fc4d3c92ee6b5107610b47c628c",
+      "packageName": "narrative-shot-runtime-1-10-1"
+    },
+    {
+      "revision": "builtin-narrative-shot-v1.11.1",
+      "packageDigest": "f4ce4c6cd452ffd446bbf0c18f61a2d4ec3c88aa696d908aaf27427da6d3c3f4",
+      "packageName": "narrative-shot-runtime-1-11-1"
+    },
+    {
+      "revision": "builtin-narrative-shot-v1.12.1",
+      "packageDigest": "40956f94ef05954fa0ee02a323f82cbffee4051f34278b6c8a737835bb8e7f0b",
+      "packageName": "narrative-shot-runtime-1-12-1"
+    }
+  ]
+}

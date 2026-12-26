@@ -1,0 +1,21 @@
+{
+  "name": "@ahabird/frontend-core",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": {
+    "./model-display-tags": "./src/model-display-tags.ts",
+    "./model-channel-groups": "./src/model-channel-groups.ts",
+    "./agent-skills": "./src/agent-skills.ts",
+    "./agent-skill-metadata": "./src/agent-skill-metadata.ts",
+    "./ui/button": "./src/ui/button.tsx",
+    "./ui/cn": "./src/ui/cn.ts"
+  },
+  "peerDependencies": {
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "react": "^19.2.0",
+    "tailwind-merge": "^3.5.0"
+  }
+}

@@ -1,0 +1,487 @@
+export type CanvasCatalogNodeKind = "text" | "image" | "video" | "audio" | "director" | "generation" | "task" | "output";
+
+export type CanvasCatalog = {
+  locale: "zh-CN";
+  preserveServerMessages: true;
+  dateLocale: string;
+  workspace: {
+    ariaLabel: string;
+    untitled: string;
+    stageLoading: string;
+    saveStates: Record<"loading" | "saving" | "error" | "saved", string>;
+    renameProject: string;
+    projectName: string;
+    nameGroup: string;
+    defaultGroupTitle: (index: number) => string;
+    create: string;
+    saveTemplate: string;
+    groupName: string;
+    save: string;
+    cancel: string;
+    templateNotices: {
+      saveFailed: string;
+      saved: (title: string) => string;
+      inserted: (title: string) => string;
+    };
+    batchDownloadNotices: {
+      workspaceRequired: string;
+      empty: string;
+      preparing: (count: number) => string;
+      completed: (count: number) => string;
+      localOnly: string;
+      completedWithLocal: (count: number, skipped: number) => string;
+      failed: string;
+    };
+    videoToolNotices: {
+      workspaceRequiredFrames: string;
+      chooseVideoFrames: string;
+      extractingFrames: string;
+      noFrames: string;
+      extractedFrames: (count: number) => string;
+      extractFramesFailed: string;
+      workspaceRequiredAudio: string;
+      chooseVideoAudio: string;
+      separatingAudio: string;
+      noAudio: string;
+      separatedAudio: string;
+      separateAudioFailed: string;
+      firstFrame: string;
+      lastFrame: string;
+      audioResult: string;
+    };
+    viralRemakeNotices: {
+      workspaceRequired: string;
+      connectVideo: string;
+      generating: string;
+      noPrompts: string;
+      generated: (count: number) => string;
+      failed: string;
+      variantTitles: [string, string, string];
+      resultTitle: (index: number) => string;
+    };
+    assetNotices: {
+      replacing: string;
+      uploading: string;
+      replaced: string;
+      added: string;
+      uploadFailed: string;
+      defaultTitles: Record<"image" | "video" | "audio", string>;
+    };
+    derivedImageNotices: {
+      cropping: string;
+      cropped: string;
+      annotating: string;
+      annotated: string;
+      splitting: (count: number) => string;
+      split: (count: number) => string;
+      savingCaptures: (count: number) => string;
+      savedCaptures: (count: number) => string;
+    };
+    editNotices: {
+      undone: string;
+      copied: (count: number) => string;
+      pasted: (count: number) => string;
+    };
+    textResultTitle: (sourceTitle?: string) => string;
+    projectNotices: {
+      workspaceRequiredList: string;
+      listFailed: string;
+      opening: (title: string) => string;
+      openFailed: string;
+      workspaceRequiredRename: string;
+      renaming: (title: string) => string;
+      renameFailed: string;
+      renameSuccess: string;
+      workspaceRequiredDelete: string;
+      deleting: (title: string) => string;
+      deletedWithNew: string;
+      deletedNeedsProject: string;
+      deleted: string;
+      deleteFailed: string;
+      workspaceRequiredNew: string;
+      creating: string;
+      created: string;
+      createFailed: string;
+      workspaceRequiredName: string;
+      savingName: string;
+      saveNameFailed: string;
+      workspaceRequiredSave: string;
+      saving: string;
+      saved: string;
+      saveFailed: string;
+    };
+  };
+  nodeKinds: Record<CanvasCatalogNodeKind, { label: string; description: string; baseTitle: string }>;
+  promptConfigs: Record<"text" | "image" | "video" | "audio" | "generation", {
+    ariaLabel: string;
+    label: string;
+    modeLabel: string;
+    placeholder: string;
+  }>;
+  promptComposer: {
+    manualText: string;
+    createManualText: string;
+    estimating: string;
+    estimatePending: string;
+    currentModel: Record<"image" | "video" | "audio", string>;
+    defaultModel: Record<"image" | "video" | "audio", string>;
+    configuredModelFallback: string;
+    modelSelection: (label: string) => string;
+    audioSummary: {
+      simple: string;
+      custom: string;
+      instrumental: string;
+      vocals: string;
+    };
+    references: {
+      kinds: Record<"image" | "video" | "audio", { label: string; description: string }>;
+      connectedImage: string;
+      connectedVideo: string;
+      referenceImage: (index: number) => string;
+    };
+    storyboard: {
+      title: string;
+      close: string;
+      shot: (index: number) => string;
+      deleteShot: (index: number) => string;
+      shotPrompt: (index: number) => string;
+      shotPlaceholder: string;
+      shotDuration: (index: number) => string;
+      addShot: string;
+      totalDuration: (seconds: number) => string;
+      closeAction: string;
+      save: string;
+    };
+    viralRemake: {
+      types: Record<"ugc" | "ad" | "comic" | "other", string>;
+      clearTitle: string;
+      activeAria: (type: string, duration: string) => string;
+      activeLabel: (type: string, duration: string) => string;
+      settings: string;
+      submitting: string;
+      duration: (seconds: number) => string;
+      durationAria: string;
+    };
+    modes: Record<"text" | "image" | "video" | "audio" | "music", string>;
+    parameters: Record<"image" | "video" | "audio", string>;
+    submitPrompt: string;
+  };
+  generationNotices: {
+    workspaceRequiredRun: string;
+    localStorageFull: string;
+    storageRetentionExpired: string;
+    failed: Record<"image" | "video" | "audio" | "text", string>;
+    workspaceRequiredGroup: string;
+    emptyGroup: string;
+    runningGroup: (title: string) => string;
+    completedGroup: (title: string) => string;
+  };
+  taskErrors: {
+    failed: Record<"image" | "video" | "audio" | "text", string>;
+    contentPolicy: string;
+    referenceTooLarge: (limit?: string) => string;
+    unsupportedReference: string;
+    transient: string;
+  };
+  textNode: {
+    running: string;
+    emptyPrompt: string;
+    manualPlaceholder: string;
+    manualEditorAria: string;
+    doubleClickToEdit: string;
+    editTextAria: string;
+    renameAria: (title: string) => string;
+    background: string;
+    backgroundAria: string;
+    backgroundOptions: { default: string; teal: string; indigo: string; purple: string; orange: string; yellow: string };
+    summary: string;
+    fullTextCharacters: (count: number) => string;
+    referenceUnavailable: string;
+    loadingFullText: string;
+    fullTextLoadFailed: string;
+    retryFullText: string;
+    manualActions: string;
+    copyManualText: string;
+    downloadManualText: string;
+    expandManualText: string;
+    expandResult: string;
+    expand: string;
+    closeExpandedEditor: string;
+    expandedEditorAria: (title: string) => string;
+    characterCount: (count: number) => string;
+    actions: string;
+    copyResult: string;
+    copy: string;
+    downloadResult: string;
+    download: string;
+    nodeAria: (title: string) => string;
+    resultAria: string;
+  };
+  mediaNode: {
+    status: {
+      uploading: (progress?: number) => string;
+      uploadUnconfirmed: string;
+      queued: string;
+      generating: (progress?: number) => string;
+      savingResult: string;
+      loadingPreview: string;
+      loadingAudio: string;
+      stalePreview: string;
+      previewUnavailable: string;
+      retryPreview: string;
+    };
+    actions: string;
+    replace: string;
+    replaceTooltip: string;
+    replaceAria: (title: string) => string;
+    preview: string;
+    previewTooltip: string;
+    previewAria: string;
+    download: string;
+    downloadTooltip: string;
+    downloadAria: string;
+    panorama: {
+      tools: string;
+      preview: string;
+      captureCurrent: string;
+      captureCardinal: string;
+    };
+    videoTools: {
+      actions: string;
+      viralRemake: string;
+      extractFrames: string;
+      extractFramesTitle: string;
+      extractingFrames: string;
+      separateAudio: string;
+      separatingAudio: string;
+    };
+    imageTools: {
+      actions: string;
+      gridSplit: string;
+      panoramaTitle: string;
+      shortcuts: Record<"describe" | "panorama-720" | "grid-split" | "crop" | "annotate", { label: string; title: string }>;
+      prompts: Record<"describe" | "panorama-720" | "grid-split" | "crop" | "annotate", string>;
+      gridOption: (count: number, dimensions: string) => string;
+    };
+  };
+  mediaEditors: {
+    crop: {
+      editorAria: (title: string) => string;
+      toolbar: string;
+      tool: string;
+      reset: string;
+      saveAria: string;
+      save: string;
+      saving: string;
+      cancel: string;
+      surface: string;
+      moveFrame: string;
+      resizeFrame: (handle: string) => string;
+    };
+    markup: {
+      editorAria: (title: string) => string;
+      toolbar: string;
+      label: string;
+      brush: string;
+      rectangle: string;
+      text: string;
+      color: string;
+      brushSize: string;
+      undo: string;
+      save: string;
+      saving: string;
+      cancel: string;
+      surface: string;
+      textInput: string;
+    };
+    preview: {
+      dialogAria: string;
+      defaultTitle: string;
+      download: string;
+      close: string;
+      openingPanorama: string;
+      panoramaTitle: string;
+    };
+    panorama: {
+      viewerAria: (title: string) => string;
+      surface: string;
+      loading: string;
+      error: string;
+      nodeHint: string;
+      hints: Record<"current" | "cardinal" | "default", string>;
+      controls: string;
+      zoomIn: string;
+      zoomOut: string;
+      reset: string;
+      captureCurrent: string;
+      captureCardinal: string;
+      fullscreen: string;
+      readout: (yaw: number, pitch: number, fov: number) => string;
+      captureLabels: Record<"front" | "right" | "back" | "left" | "current", string>;
+      errors: Record<"shaderCreate" | "shaderCompile" | "programCreate" | "programLink" | "textureCreate", string>;
+    };
+    workflow: {
+      cropTitle: (sourceTitle: string) => string;
+      markupTitle: (sourceTitle: string) => string;
+      panoramaCaptureTitle: (sourceTitle: string, captureLabel: string) => string;
+      capturedCurrent: string;
+      capturedCardinal: string;
+    };
+  };
+  directorDesk: {
+    dialog: {
+      ariaLabel: string;
+      loadingTitle: string;
+      loadingDescription: string;
+      iframeTitle: string;
+      errorTitle: string;
+      errorDescription: string;
+      retry: string;
+      close: string;
+    };
+    node: {
+      eyebrow: string;
+      defaultTitle: string;
+      sceneSaved: string;
+      newScene: string;
+      backgroundConnected: string;
+      captures: (count: number) => string;
+      open: string;
+    };
+    captureTitle: (index: number) => string;
+  };
+  topBar: {
+    projectName: string;
+    renameProject: string;
+    openProject: string;
+    newProject: string;
+  };
+  projects: {
+    ariaLabel: string;
+    eyebrow: string;
+    title: string;
+    refresh: string;
+    loading: string;
+    error: string;
+    empty: string;
+    noUpdate: string;
+    open: (title: string) => string;
+    actions: (title: string) => string;
+    rename: (title: string) => string;
+    delete: (title: string) => string;
+    renameShort: string;
+    deleteShort: string;
+    deleteDialogTitle: string;
+    deleteDescription: (title: string) => string;
+    cancel: string;
+    confirmDelete: string;
+  };
+  toolRail: {
+    ariaLabel: string;
+    addNode: string;
+    closePalette: string;
+    templates: string;
+  };
+  palette: {
+    chooseAsset: string;
+  };
+  viewport: {
+    ariaLabel: string;
+    fit: string;
+    zoomOut: string;
+    zoomIn: string;
+    showMiniMap: string;
+    hideMiniMap: string;
+    showConnections: string;
+    hideConnections: string;
+    enableSnap: string;
+    disableSnap: string;
+    arrange: string;
+    cutConnection: string;
+    shortcutGuide: string;
+    shortcuts: string;
+    closeShortcuts: string;
+    shortcutGroups: Array<{ title: string; items: Array<{ label: string; shortcut: string }> }>;
+  };
+  contextMenu: {
+    ariaLabel: string;
+    title: string;
+    upload: string;
+    node: {
+      ariaLabel: string;
+      selectedNodes: (count: number) => string;
+      preview: string;
+      download: string;
+      downloading: string;
+      replace: string;
+      addSubject: string;
+      copyText: string;
+      rename: string;
+      copy: string;
+      copySelection: string;
+      duplicate: string;
+      duplicateSelection: string;
+      paste: string;
+      delete: string;
+      deleteSelection: string;
+    };
+  };
+  inspector: {
+    ariaLabel: string;
+    titleField: string;
+    nodeId: string;
+    mediaType: string;
+    status: string;
+    eyebrow: string;
+    emptyTitle: string;
+    emptyDescription: string;
+  };
+  templates: {
+    ariaLabel: string;
+    eyebrow: string;
+    title: string;
+    close: string;
+    empty: string;
+    summary: (nodes: number, edges: number) => string;
+    insert: (title: string) => string;
+    delete: (title: string) => string;
+    insertShort: string;
+    deleteShort: string;
+  };
+  selection: {
+    ariaLabel: string;
+    createGroup: string;
+    batchDownload: string;
+    batchDownloading: string;
+  };
+  connectionMenu: {
+    ariaLabel: string;
+    title: string;
+  };
+  groupDialog: {
+    fieldLabel: string;
+    save: string;
+    cancel: string;
+  };
+  groupLayer: {
+    frameAria: (title: string) => string;
+    toolbarAria: (title: string) => string;
+    run: string;
+    runGroup: string;
+    runAria: (title: string) => string;
+    saveTemplate: string;
+    saveTemplateShort: string;
+    saveTemplateAria: (title: string) => string;
+    rename: string;
+    renameGroup: string;
+    renameAria: (title: string) => string;
+    copy: string;
+    copyGroup: string;
+    copyAria: (title: string) => string;
+    batchDownload: string;
+    batchDownloading: string;
+    batchDownloadAria: (title: string) => string;
+    ungroup: string;
+    ungroupAria: (title: string) => string;
+  };
+};

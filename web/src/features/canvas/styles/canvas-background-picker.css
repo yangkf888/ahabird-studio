@@ -1,0 +1,68 @@
+:is([data-text-background], [data-group-background]) {
+  --text-card-surface: var(--canvas-studio-surface, var(--panel, #1c1c1e));
+  --text-card-ink: var(--canvas-studio-text, var(--text, #efeff0));
+  --text-card-muted: var(--canvas-studio-muted, var(--subtext, #8b8c90));
+  --text-card-line: var(--canvas-studio-line, var(--border, #38393c));
+}
+
+.canvas-background-picker { position: relative; flex: none; }
+.canvas-background-picker__trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.canvas-background-picker__trigger:hover { background: var(--canvas-studio-raised, var(--panel-soft)); }
+.canvas-background-picker__trigger:disabled { opacity: .35; cursor: default; }
+.canvas-background-picker button:focus-visible { outline: 2px solid var(--canvas-studio-accent, var(--primary)); outline-offset: 2px; }
+.canvas-text-toolbar__swatch,
+.canvas-text-palette__swatch { flex: none; width: 14px; height: 14px; border: 1px solid color-mix(in srgb, var(--canvas-studio-text, var(--text)) 18%, transparent); border-radius: 4px; background: var(--text-card-surface); }
+.canvas-text-palette__swatch[data-text-background="default"] { background: var(--canvas-studio-surface, var(--panel)); }
+.canvas-text-palette {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 0;
+  z-index: 1;
+  display: grid;
+  width: 160px;
+  padding: 5px;
+  border: 1px solid var(--canvas-studio-line, var(--border));
+  border-radius: 8px;
+  background: var(--canvas-studio-surface, var(--panel));
+  color: var(--canvas-studio-text, var(--text));
+  box-shadow: 0 6px 20px rgb(0 0 0 / 12%);
+}
+.canvas-text-palette button { display: flex; align-items: center; gap: 9px; min-height: 32px; padding: 5px 8px; border: 0; border-radius: 5px; background: transparent; color: inherit; font: inherit; font-size: 12px; text-align: left; cursor: pointer; }
+.canvas-text-palette button:hover,
+.canvas-text-palette button[aria-checked="true"] { background: var(--canvas-studio-raised, var(--panel-soft)); }
+.canvas-text-palette__check { margin-left: auto; }
+.canvas-text-palette--floating {
+  position: fixed;
+  z-index: 1800;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  pointer-events: auto;
+}
+.canvas-text-palette--floating button:focus-visible { outline: 2px solid var(--canvas-studio-accent, var(--primary)); outline-offset: -2px; }
+
+:is([data-text-background="teal"], [data-group-background="teal"]) { --text-card-surface: #eaf5f1; --text-card-ink: #26443b; --text-card-muted: #69867b; }
+:is([data-text-background="indigo"], [data-group-background="indigo"]) { --text-card-surface: #edf0fb; --text-card-ink: #303c64; --text-card-muted: #7580a3; }
+:is([data-text-background="purple"], [data-group-background="purple"]) { --text-card-surface: #f4edfa; --text-card-ink: #51375e; --text-card-muted: #94799d; }
+:is([data-text-background="orange"], [data-group-background="orange"]) { --text-card-surface: #fcf0e7; --text-card-ink: #65412d; --text-card-muted: #a28471; }
+:is([data-text-background="yellow"], [data-group-background="yellow"]) { --text-card-surface: #faf6df; --text-card-ink: #5e532d; --text-card-muted: #968b65; }
+html[data-theme="dark"] :is([data-text-background="teal"], [data-group-background="teal"]) { --text-card-surface: #18352f; --text-card-ink: #d6eee7; --text-card-muted: #82a398; }
+html[data-theme="dark"] :is([data-text-background="indigo"], [data-group-background="indigo"]) { --text-card-surface: #242d46; --text-card-ink: #e0e5f9; --text-card-muted: #8f9fc1; }
+html[data-theme="dark"] :is([data-text-background="purple"], [data-group-background="purple"]) { --text-card-surface: #35273e; --text-card-ink: #ecdff4; --text-card-muted: #a58daf; }
+html[data-theme="dark"] :is([data-text-background="orange"], [data-group-background="orange"]) { --text-card-surface: #3d2b20; --text-card-ink: #f3e4d8; --text-card-muted: #ae9482; }
+html[data-theme="dark"] :is([data-text-background="yellow"], [data-group-background="yellow"]) { --text-card-surface: #38331c; --text-card-ink: #f2edd4; --text-card-muted: #a8a078; }

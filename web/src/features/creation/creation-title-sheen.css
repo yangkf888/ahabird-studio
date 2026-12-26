@@ -1,0 +1,33 @@
+.creation-agent-title-accent {
+  position: relative;
+  color: #2260dd;
+  font-family: var(--font-ui-family);
+  font-weight: 700;
+  letter-spacing: -.045em;
+}
+.creation-agent-title-accent svg {
+  position: absolute;
+  width: 112%;
+  left: -5%;
+  bottom: -.22em;
+  color: #ffac45;
+  animation: creation-underline .75s .28s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes creation-underline { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+html[data-theme="dark"] .creation-agent-title-accent { color: inherit; }
+html[data-theme="dark"] .creation-agent-title-accent svg { color: #c9ac80; }
+
+/* One glint while the underline draws. Keep the heading a single text run. */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (background-clip: text) {
+    html[data-theme="light"] .creation-agent-title-accent {
+      background: linear-gradient(110deg, currentColor 38%, #75cfff 50%, currentColor 62%) 0 50% / 300% 100%;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: creation-glint 1.3s cubic-bezier(.25,.4,.45,1);
+    }
+  }
+}
+@keyframes creation-glint { from { background-position: 100% 50%; } to { background-position: 0% 50%; } }
+@media (prefers-reduced-motion: reduce) { .creation-agent-title-accent svg { animation: none; } }
+@media (forced-colors: active) { .creation-agent-title-accent svg { display: none; } }

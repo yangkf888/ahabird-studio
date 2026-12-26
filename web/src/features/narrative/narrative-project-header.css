@@ -1,0 +1,132 @@
+html[data-product-ui="studio"] .narrative-studio-project-page > .native-canvas-main {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+html[data-product-ui="studio"] .narrative-studio-project-page .narrative-studio-project-header--unified {
+  position: relative;
+  inset: auto;
+  display: flex;
+  flex: none;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  height: auto;
+  min-height: 64px;
+  padding: 12px 24px 12px 24px;
+  border: 0;
+  border-bottom: 1px solid var(--canvas-studio-line);
+  border-radius: 0;
+  background: var(--canvas-studio-surface);
+  box-sizing: border-box;
+}
+
+html[data-product-ui="studio"] .narrative-studio-project-header--unified :is(.narrative-novel-project-identity, .narrative-comic-project-identity) {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+html[data-product-ui="studio"] .narrative-studio-project-header--unified .narrative-studio-project-back {
+  flex: 0 0 auto;
+  padding-right: 14px;
+  border-right: 1px solid var(--canvas-studio-line);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+html[data-product-ui="studio"] .narrative-studio-project-header--unified .narrative-project-name { flex: 0 1 auto; }
+html[data-product-ui="studio"] .narrative-studio-project-header--unified .narrative-project-name strong { font-size: 16px; font-weight: 600; }
+
+html[data-product-ui="studio"] .narrative-studio-project-header--unified .narrative-project-header-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+
+html[data-product-ui="studio"] .narrative-studio-project-header--unified .narrative-project-header-actions:empty { display: none; }
+html[data-product-ui="studio"] .narrative-studio-project-header--unified .narrative-project-header-actions > nav { width: auto; max-width: none; margin: 0; overflow: visible; }
+html[data-product-ui="studio"] .narrative-studio-project-header--unified :is(.narrative-project-adapt, .narrative-canvas-deploy button) { min-height: 36px; padding: 7px 12px; font-size: 12px; line-height: 20px; white-space: nowrap; }
+html[data-product-ui="studio"] .narrative-studio-project-header--unified .narrative-project-adapt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--studio-accent);
+  color: var(--studio-accent-foreground);
+  font-weight: 500;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+html[data-product-ui="studio"] .narrative-studio-project-header--unified .narrative-project-adapt:hover { background: color-mix(in srgb, var(--studio-accent) 85%, var(--studio-bg)); }
+html[data-product-ui="studio"] .narrative-studio-project-header--unified .narrative-project-adapt:focus-visible { outline: 2px solid var(--studio-brand); outline-offset: 3px; }
+.narrative-project-adapt-action { position: relative; display: inline-flex; align-items: center; max-width: 100%; }
+.narrative-project-adapt-action > [role="alert"] { position: absolute; inset: calc(100% + 8px) auto auto 0; z-index: 30; width: max-content; max-width: min(320px, calc(100vw - 64px)); box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--studio-line, var(--border)); border-radius: 8px; background: var(--studio-surface, var(--panel)); color: var(--studio-text, var(--text)); box-shadow: var(--studio-shadow, var(--shadow-soft)); font-size: 12px; line-height: 1.6; white-space: normal; overflow-wrap: anywhere; }
+.novel-adaptation-start .narrative-project-adapt { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; margin-right: 8px; padding: 7px 12px; border: 0; border-radius: 8px; background: var(--studio-accent, var(--primary)); color: var(--studio-accent-foreground, var(--primary-foreground)); font: inherit; font-size: 12px; cursor: pointer; }
+.narrative-project-adapt:disabled { cursor: not-allowed; opacity: .5; }
+html[data-product-ui="studio"] .narrative-studio-project-header--unified .narrative-project-adapt-action > [role="alert"] { right: 0; left: auto; }
+html[data-product-ui="studio"] .narrative-studio-project-header--unified .narrative-canvas-deploy { position: relative; align-items: center; gap: 8px; }
+html[data-product-ui="studio"] .narrative-studio-project-header--unified .narrative-canvas-deploy > span[role] { inset: calc(100% + 8px) 0 auto auto; width: max-content; max-width: min(320px, calc(100vw - 32px)); }
+
+html[data-product-ui="studio"] .narrative-studio-project-page :is(.narrative-novel-workspace, .narrative-comic-workspace) {
+  position: relative;
+  inset: auto;
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+}
+
+html[data-product-ui="studio"] .narrative-studio-project-page .narrative-comic-editor-column > .narrative-comic-overview {
+  min-height: 36px;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 24px;
+}
+
+@media (max-width: 760px) {
+  html[data-product-ui="studio"] .narrative-studio-project-page .narrative-studio-project-header--unified { flex-wrap: wrap; gap: 10px; padding: 12px 16px; }
+  html[data-product-ui="studio"] .narrative-studio-project-header--unified :is(.narrative-novel-project-identity, .narrative-comic-project-identity) { flex: 1 1 100%; gap: 10px; }
+  html[data-product-ui="studio"] .narrative-studio-project-header--unified .narrative-project-name { max-width: calc(100% - 92px); }
+  html[data-product-ui="studio"] .narrative-studio-project-header--unified .narrative-project-header-actions { flex: 1 1 100%; justify-content: flex-end; flex-wrap: wrap; }
+  html[data-product-ui="studio"] .narrative-studio-project-page .narrative-comic-editor-column > .narrative-comic-overview { padding-inline: 16px; }
+}
+
+/* Stacked workspaces can scroll as a whole on narrow screens. Reserve enough
+   room for the assistant's input and footer instead of clipping the actions. */
+@media (max-width: 1100px) {
+  html[data-product-ui="studio"][data-theme] .narrative-studio-project-page .narrative-novel-workspace[data-agent-open="true"] {
+    grid-template-rows: minmax(292px, 1fr) minmax(356px, 1.15fr);
+    overflow: auto;
+  }
+  html[data-product-ui="studio"][data-theme] .narrative-studio-project-page .narrative-novel-workspace .project-agent-panel .creative-composer-area {
+    min-height: 0;
+    flex-shrink: 0;
+    max-height: 72%;
+    overflow-y: auto;
+  }
+}
+@media (max-width: 900px) {
+  html[data-product-ui="studio"][data-theme] .narrative-studio-project-page .narrative-comic-workspace[data-agent-open="true"] {
+    grid-template-rows: minmax(292px, 1fr) minmax(356px, 1.15fr);
+    overflow: auto;
+  }
+  html[data-product-ui="studio"][data-theme] .narrative-studio-project-page .narrative-comic-workspace .project-agent-panel .creative-composer-area {
+    min-height: 0;
+    flex-shrink: 0;
+    max-height: 72%;
+    overflow-y: auto;
+  }
+}

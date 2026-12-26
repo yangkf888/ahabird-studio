@@ -1,0 +1,568 @@
+/* Product canvas skin. The workspace owns these aliases so lazy canvas
+   styles cannot replace them. */
+html[data-theme] .native-canvas-page.canvas-studio {
+  --canvas-studio-bg: var(--studio-bg, #fafafa);
+  --canvas-studio-surface: var(--studio-surface, #ffffff);
+  --canvas-studio-raised: var(--studio-surface-raised, #f3f3f3);
+  --canvas-studio-text: var(--studio-text, #202020);
+  --canvas-studio-muted: var(--studio-muted, #707070);
+  --canvas-studio-line: var(--studio-line, #dedede);
+  --canvas-studio-accent: var(--studio-accent, #202020);
+  --canvas-studio-on-accent: var(--studio-accent-foreground, #ffffff);
+  --canvas-studio-shadow: 0 4px 16px rgb(0 0 0 / 5%);
+  --canvas-studio-dot: #cbd1db;
+  --canvas-theme-bg: var(--canvas-studio-bg);
+  --canvas-theme-bg-deep: var(--canvas-studio-bg);
+  --canvas-theme-paper: var(--canvas-studio-surface);
+  --canvas-theme-paper-raised: var(--canvas-studio-surface);
+  --canvas-theme-paper-soft: var(--canvas-studio-raised);
+  --canvas-theme-paper-muted: var(--canvas-studio-raised);
+  --canvas-theme-border: var(--canvas-studio-line);
+  --canvas-theme-border-strong: var(--canvas-studio-accent);
+  --canvas-theme-ink: var(--canvas-studio-text);
+  --canvas-theme-body: var(--canvas-studio-text);
+  --canvas-theme-muted: var(--canvas-studio-muted);
+  --canvas-theme-soft: var(--canvas-studio-muted);
+  --canvas-theme-teal: var(--canvas-studio-accent);
+  --canvas-theme-gold: var(--canvas-studio-accent);
+  --canvas-theme-shadow: var(--canvas-studio-shadow);
+  --canvas-theme-shadow-deep: var(--canvas-studio-shadow);
+  --bg: var(--canvas-studio-bg);
+  --panel: var(--canvas-studio-surface);
+  --panel-soft: var(--canvas-studio-raised);
+  --text: var(--canvas-studio-text);
+  --subtext: var(--canvas-studio-muted);
+  --text-muted: var(--canvas-studio-muted);
+  --text-body: var(--canvas-studio-text);
+  --border: var(--canvas-studio-line);
+  --primary: var(--canvas-studio-accent);
+  --primary-foreground: var(--canvas-studio-on-accent);
+  --primary-soft: var(--canvas-studio-raised);
+  --shadow-soft: var(--canvas-studio-shadow);
+  --shadow-panel: var(--canvas-studio-shadow);
+  background: var(--canvas-studio-bg);
+  color: var(--canvas-studio-text);
+}
+
+html[data-theme="dark"] .native-canvas-page.canvas-studio {
+  --canvas-studio-bg: var(--studio-bg, #191919);
+  --canvas-studio-surface: var(--studio-surface, #212121);
+  --canvas-studio-raised: var(--studio-surface-raised, #292929);
+  --canvas-studio-text: var(--studio-text, #ededed);
+  --canvas-studio-muted: var(--studio-muted, #a0a0a0);
+  --canvas-studio-line: var(--studio-line, #383838);
+  --canvas-studio-accent: var(--studio-accent, #f2f2f2);
+  --canvas-studio-on-accent: var(--studio-accent-foreground, #202020);
+  --canvas-studio-shadow: 0 4px 16px rgb(0 0 0 / 14%);
+  --canvas-studio-dot: #59616c;
+}
+
+.canvas-awaiting-project {
+  background: radial-gradient(circle, var(--canvas-studio-dot) 1px, transparent 1px) 0 0 / 16px 16px var(--canvas-studio-bg);
+}
+.canvas-studio-loading { min-height: calc(100vh - var(--app-header-height, 64px)); background: var(--studio-bg, var(--bg)); }
+
+@media (max-width: 760px) {
+  html[data-theme] .native-canvas-page.canvas-studio .canvas-node__image-shortcuts {
+    width: max-content; max-width: min(calc(100vw - 24px), calc(100% / var(--canvas-node-floating-ui-scale, 1)));
+    overflow-x: auto; scrollbar-width: thin;
+  }
+}
+
+html[data-theme] .native-canvas-page.canvas-studio .creative-turn-actions button { border: 0; padding: 6px; background: transparent; font-size: 11px; box-shadow: none; }
+
+html[data-theme] .native-canvas-page.canvas-studio :is(.canvas-workspace, .canvas-stage-loading) {
+  min-height: 0;
+  background: var(--canvas-studio-bg);
+  color: var(--canvas-studio-text);
+}
+/* Share the moving texture across the canvas and the gaps around its Agent.
+   Keep the backdrop in its own layer without changing the canvas viewport. */
+.native-canvas-page.canvas-studio > .canvas-workspace-backdrop {
+  position: absolute; inset: 0; isolation: isolate; pointer-events: none;
+}
+html[data-theme] .native-canvas-page.canvas-studio:has(> .canvas-workspace-backdrop) > .native-canvas-main .canvas-workspace { background: transparent; }
+html[data-theme] .native-canvas-page.canvas-studio .canvas-workspace {
+  --xy-node-color: var(--canvas-studio-text);
+  --xy-node-background-color-default: var(--canvas-studio-surface);
+  --xy-selection-background-color-default: color-mix(in srgb, var(--canvas-studio-accent) 7%, transparent);
+  --xy-selection-border-color-default: var(--canvas-studio-muted);
+  --xy-minimap-background-color-default: var(--canvas-studio-surface);
+  --xy-minimap-node-background-color-default: var(--canvas-studio-muted);
+}
+html[data-theme] .native-canvas-page.canvas-studio .react-flow__background-pattern.dots { fill: var(--canvas-studio-dot); }
+
+html[data-theme] .native-canvas-page.canvas-studio .canvas-topbar {
+  top: 16px;
+  left: 66px;
+  right: auto;
+  width: max-content;
+  max-width: calc(100% - 330px);
+  min-height: 40px;
+  gap: 8px;
+  justify-content: flex-start;
+  pointer-events: auto;
+}
+html[data-theme] .native-canvas-page.canvas-studio .canvas-topbar__controls {
+  flex: 0 1 auto;
+  min-height: 40px;
+  padding: 4px 6px 4px 12px;
+  gap: 10px;
+  justify-content: flex-start;
+  border: 1px solid var(--canvas-studio-line);
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--canvas-studio-surface) 94%, transparent);
+  box-shadow: var(--canvas-studio-shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  pointer-events: auto;
+}
+html[data-theme] .native-canvas-page.canvas-studio[data-agent-open="true"] .canvas-topbar { max-width: calc(100% - 84px); }
+html[data-theme] .native-canvas-page.canvas-studio :is(.canvas-topbar__mark, .canvas-topbar__brand > strong, .canvas-topbar__divider) { display: none; }
+html[data-theme] .native-canvas-page.canvas-studio .canvas-topbar__brand { flex: 0 1 auto; }
+html[data-theme] .native-canvas-page.canvas-studio .canvas-topbar__actions { display: inline-flex; flex: none; gap: 4px; padding-left: 8px; border-left: 1px solid var(--canvas-studio-line); }
+html[data-theme] .native-canvas-page.canvas-studio .canvas-topbar__title-button { max-width: min(230px, 22vw); font-size: 13px; font-weight: 600; }
+html[data-theme] .native-canvas-page.canvas-studio .canvas-topbar .canvas-icon-button { min-width: 30px; height: 30px; padding: 0 8px; gap: 5px; border-color: transparent; background: transparent; border-radius: 7px; box-shadow: none; font-size: 12px; }
+html[data-theme] .native-canvas-page.canvas-studio .canvas-topbar .canvas-icon-button:hover { background: var(--canvas-studio-raised); }
+html[data-theme] .native-canvas-page.canvas-studio .canvas-topbar .canvas-topbar__new { background: var(--canvas-studio-accent); color: var(--canvas-studio-on-accent); padding-inline: 10px; }
+html[data-theme] .native-canvas-page.canvas-studio .canvas-topbar .canvas-topbar__new:hover { opacity: .88; }
+html[data-theme] .native-canvas-page.canvas-studio .canvas-project-list { top: 66px; left: 66px; right: auto; z-index: 14; }
+
+html[data-theme] .native-canvas-page.canvas-studio :is(
+  .canvas-icon-button, .canvas-topbar__title-input, .canvas-edge-cut,
+  .canvas-project-list,
+  .canvas-context-menu, .canvas-connection-node-menu,
+  .canvas-group-name-dialog, .canvas-shortcut-reference,
+  .canvas-action-notice,
+  .canvas-node__image-shortcut-menu
+) {
+  border-color: var(--canvas-studio-line);
+  background: var(--canvas-studio-surface);
+  color: var(--canvas-studio-text);
+  box-shadow: var(--canvas-studio-shadow);
+}
+html[data-theme] .native-canvas-page.canvas-studio :is(.canvas-icon-button, .canvas-topbar__title-input) { box-shadow: none; }
+html[data-theme] .native-canvas-page.canvas-studio :is(.canvas-topbar__brand, .canvas-topbar__title-button) { color: var(--canvas-studio-text); }
+html[data-theme] .native-canvas-page.canvas-studio .canvas-topbar__title-button svg { color: var(--canvas-studio-muted); }
+
+/* Only floating tool surfaces have a light frosted finish. */
+html[data-theme] .native-canvas-page.canvas-studio :is(.canvas-floating-toolbar, .canvas-node__image-shortcuts) {
+  border-color: var(--canvas-studio-line);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--canvas-studio-surface) 94%, transparent);
+  color: var(--canvas-studio-text);
+  box-shadow: var(--canvas-studio-shadow);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+html[data-theme] .native-canvas-page.canvas-studio .canvas-tool-rail {
+  left: 50%;
+  width: max-content;
+  padding: 5px;
+  border: 1px solid var(--canvas-studio-line);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--canvas-studio-surface) 96%, transparent);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 6%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+html[data-theme] .native-canvas-page.canvas-studio .canvas-tool-rail__button { width: 36px; height: 36px; border-radius: 6px; cursor: pointer; }
+html[data-theme] .native-canvas-page.canvas-studio .canvas-viewport-controls {
+  left: 16px;
+  right: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+html[data-theme] .native-canvas-page.canvas-studio :is(.canvas-tool-rail__button, .canvas-viewport-controls__button, .canvas-floating-toolbar__button, .canvas-viewport-controls__zoom, .canvas-node__image-shortcut, .canvas-node__image-shortcut-menu-item) { color: var(--canvas-studio-text); }
+html[data-theme] .native-canvas-page.canvas-studio :is(.canvas-tool-rail__divider, .canvas-viewport-controls__divider) { background: var(--canvas-studio-line); }
+html[data-theme] .native-canvas-page.canvas-studio :is(.canvas-icon-button:hover, .canvas-topbar__title-button:hover, .canvas-tool-rail__button:hover, .canvas-tool-rail__button--active, .canvas-viewport-controls__button:hover, .canvas-viewport-controls__button--active, .canvas-floating-toolbar__button:hover, .canvas-node__image-shortcut:hover, .canvas-node__image-shortcut-menu-item:hover, .canvas-node__download:hover) {
+  background: var(--canvas-studio-raised);
+  border-color: var(--canvas-studio-line);
+  color: var(--canvas-studio-text);
+  box-shadow: none;
+}
+html[data-theme] .native-canvas-page.canvas-studio .canvas-tool-rail__button--primary {
+  background: var(--canvas-studio-accent);
+  color: var(--canvas-studio-on-accent);
+}
+html[data-theme] .native-canvas-page.canvas-studio .canvas-viewport-controls__button:disabled { color: var(--canvas-studio-muted); opacity: .45; background: transparent; }
+
+/* Keep media dimensions and previews intact; only their framing changes. */
+html[data-theme] .native-canvas-page.canvas-studio .canvas-node { color: var(--canvas-studio-text); }
+html[data-theme] .native-canvas-page.canvas-studio :is(.canvas-node--text, .canvas-node--director, .canvas-node--media, .canvas-node--generation, .canvas-node--task, .canvas-node--output) {
+  background: var(--canvas-studio-surface);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  box-shadow: none;
+}
+html[data-theme] .native-canvas-page.canvas-studio .canvas-node--media { padding: 0; background: transparent; }
+html[data-theme] .native-canvas-page.canvas-studio :is(.canvas-node--text.canvas-node--selected, .canvas-node--director.canvas-node--selected, .canvas-node--media.canvas-node--selected) {
+  border-color: transparent;
+  box-shadow: none;
+}
+html[data-theme] .native-canvas-page.canvas-studio .canvas-node--media.canvas-node--selected :is(.canvas-node__media, .canvas-node__audio-result) { box-shadow: none; }
+
+/* Keep director card surfaces and foregrounds in the light-theme palette. */
+html[data-theme="light"] .native-canvas-page.canvas-studio .canvas-node--director {
+  border-color: var(--canvas-studio-line);
+  box-shadow: var(--canvas-studio-shadow);
+}
+html[data-theme="light"] .native-canvas-page.canvas-studio .canvas-director-node__eyebrow {
+  color: var(--canvas-studio-muted);
+}
+html[data-theme="light"] .native-canvas-page.canvas-studio .canvas-director-node__hero {
+  border-color: var(--canvas-studio-line);
+  background:
+    radial-gradient(circle at 50% 44%, rgb(89 141 170 / 14%), transparent 42%),
+    linear-gradient(180deg, var(--canvas-studio-raised), var(--canvas-studio-surface));
+  color: #51758a;
+}
+html[data-theme="light"] .native-canvas-page.canvas-studio .canvas-director-node__stage-grid {
+  background-image:
+    linear-gradient(rgb(62 93 113 / 16%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(62 93 113 / 16%) 1px, transparent 1px);
+}
+html[data-theme="light"] .native-canvas-page.canvas-studio .canvas-director-node__camera {
+  color: #966124;
+  filter: drop-shadow(0 3px 8px rgb(114 78 32 / 12%));
+}
+html[data-theme="light"] .native-canvas-page.canvas-studio .canvas-director-node__content strong {
+  color: var(--canvas-studio-text);
+}
+html[data-theme="light"] .native-canvas-page.canvas-studio .canvas-director-node__status span {
+  background: var(--canvas-studio-raised);
+  color: var(--canvas-studio-muted);
+}
+html[data-theme="light"] .native-canvas-page.canvas-studio .canvas-director-node__content > button {
+  border-color: var(--canvas-studio-accent);
+  background: var(--canvas-studio-accent);
+  color: var(--canvas-studio-on-accent);
+}
+html[data-theme="light"] .native-canvas-page.canvas-studio .canvas-director-node__content > button:is(:hover, :focus-visible) {
+  border-color: var(--canvas-studio-accent);
+  background: color-mix(in srgb, var(--canvas-studio-accent) 88%, var(--canvas-studio-surface));
+  color: var(--canvas-studio-on-accent);
+}
+html[data-theme="light"] .native-canvas-page.canvas-studio .canvas-director-node__content > button:focus-visible {
+  outline: 2px solid var(--canvas-studio-accent);
+  outline-offset: 3px;
+}
+
+html[data-theme] .native-canvas-page.canvas-studio :is(.canvas-node__media, .canvas-node__audio-result) { background: var(--canvas-studio-raised); border-color: transparent; border-radius: 8px; }
+html[data-theme] .native-canvas-page.canvas-studio :is(.canvas-node__media-title, .canvas-node h3, .canvas-node__document, .canvas-node__manual-text-editor, .canvas-node .canvas-node__prompt--output) { color: var(--canvas-studio-text); }
+html[data-theme] .native-canvas-page.canvas-studio :is(.canvas-node__topline, .canvas-node__media-title svg, .canvas-node p, .canvas-node__model, .canvas-node__type, .canvas-node__download, .canvas-node__audio-time, .canvas-node__audio-result-footer) { color: var(--canvas-studio-muted); }
+html[data-theme] .native-canvas-page.canvas-studio :is(.canvas-node__document, .canvas-node__manual-text-editor) { background: transparent; border-color: var(--canvas-studio-line); }
+html[data-theme] .native-canvas-page.canvas-studio .canvas-node__type { background: var(--canvas-studio-raised); }
+html[data-theme] .native-canvas-page.canvas-studio :is(.canvas-node__editor-loading, .canvas-node--media-busy .canvas-node__media) { background: var(--canvas-studio-raised); }
+html[data-theme] .native-canvas-page.canvas-studio :is(.canvas-stage-loading span, .canvas-node__editor-loading span, .canvas-node__media-progress-track span, .canvas-node__audio-waveform-bar) { background: var(--canvas-studio-accent); }
+html[data-theme] .native-canvas-page.canvas-studio .canvas-node__handle-control::after,
+html[data-theme] .native-canvas-page.canvas-studio .canvas-node__handle:hover .canvas-node__handle-control::after {
+  width: 20px;
+  height: 20px;
+  background: var(--canvas-studio-accent);
+  border-color: var(--canvas-studio-surface);
+  box-shadow: none;
+}
+html[data-theme] .native-canvas-page.canvas-studio .canvas-node__handle-control::before,
+html[data-theme] .native-canvas-page.canvas-studio .canvas-node__handle:hover .canvas-node__handle-control::before { color: var(--canvas-studio-on-accent); font-size: 16px; font-weight: 500; }
+html[data-theme] .native-canvas-page.canvas-studio .canvas-stage .react-flow__edge.canvas-edge--reference .canvas-edge__base,
+html[data-theme] .native-canvas-page.canvas-studio :is(.canvas-stage .react-flow__connection-path, .canvas-stage .canvas-connection-line, .canvas-connection-preview-line path) { stroke: var(--canvas-studio-muted); filter: none; }
+html[data-theme] .native-canvas-page.canvas-studio .canvas-stage .react-flow__edge.canvas-edge--reference:is(.selected, .canvas-edge--node-active) .canvas-edge__base { stroke: var(--canvas-studio-accent); filter: none; }
+html[data-theme] .native-canvas-page.canvas-studio .canvas-stage .canvas-edge__glow { display: none; }
+html[data-theme] .native-canvas-page.canvas-studio .canvas-stage .canvas-edge__flow { stroke: var(--canvas-studio-accent); filter: none; }
+html[data-theme] .native-canvas-page.canvas-studio .canvas-alignment-guide--vertical { background-image: repeating-linear-gradient(to bottom, var(--canvas-studio-muted) 0 7px, transparent 7px 12px); }
+html[data-theme] .native-canvas-page.canvas-studio .canvas-alignment-guide--horizontal { background-image: repeating-linear-gradient(to right, var(--canvas-studio-muted) 0 7px, transparent 7px 12px); }
+
+/* Keep the payload beneath its node; inverse viewport scaling keeps controls readable. */
+html[data-theme] .native-canvas-page.canvas-studio .canvas-node-prompt-anchor {
+  width: min(var(--canvas-node-composer-width, 920px), calc(100vw - 112px));
+  max-width: var(--canvas-node-prompt-anchor-available-width, calc(100vw - 112px));
+  left: calc(50% + var(--canvas-node-prompt-anchor-shift, 0px));
+  visibility: var(--canvas-node-prompt-anchor-visibility, visible);
+}
+html[data-theme] .native-canvas-page.canvas-studio .generation-composer {
+  --composer-surface: var(--canvas-studio-surface);
+  --composer-border: var(--canvas-studio-line);
+  --composer-text: var(--canvas-studio-text);
+  --composer-muted: var(--canvas-studio-muted);
+  --composer-accent: var(--canvas-studio-accent);
+  --composer-accent-foreground: var(--canvas-studio-on-accent);
+  --composer-hover: var(--canvas-studio-raised);
+  --composer-min-height: var(--workspace-composer-compact-height, 240px);
+  --generation-composer-bg: var(--canvas-studio-surface);
+  --generation-composer-footer: var(--canvas-studio-surface);
+  --generation-composer-control: var(--canvas-studio-raised);
+  --generation-composer-border: var(--canvas-studio-line);
+}
+html[data-theme] .native-canvas-page.canvas-studio .canvas-prompt-composer__advanced-toggle { color: var(--canvas-studio-muted); }
+html[data-theme] .native-canvas-page.canvas-studio :is(.canvas-prompt-composer__shot-panel) { border-color: var(--canvas-studio-line); background: var(--canvas-studio-raised); box-shadow: none; }
+html[data-theme] .native-canvas-page.canvas-studio :is(.canvas-icon-button, .canvas-topbar__title-button, .canvas-tool-rail__button, .canvas-viewport-controls__button, .canvas-floating-toolbar__button, .canvas-node__image-shortcut, .canvas-node__download):focus-visible { outline: 2px solid var(--canvas-studio-accent); outline-offset: 3px; }
+
+@media (max-width: 1000px) {
+  html[data-theme] .native-canvas-page.canvas-studio .canvas-topbar__actions .canvas-icon-button--wide span { display: none; }
+  html[data-theme] .native-canvas-page.canvas-studio .canvas-topbar__actions .canvas-icon-button--wide { padding: 0; }
+  html[data-theme] .native-canvas-page.canvas-studio .canvas-topbar__title-button { max-width: 150px; }
+}
+@media (max-width: 760px) {
+  html[data-theme] .native-canvas-page.canvas-studio .canvas-topbar,
+  html[data-theme] .native-canvas-page.canvas-studio[data-agent-open="true"] .canvas-topbar { top: 62px; left: 10px; max-width: calc(100% - 62px); }
+  html[data-theme] .native-canvas-page.canvas-studio .canvas-topbar__controls { padding: 4px 5px 4px 8px; gap: 6px; }
+  html[data-theme] .native-canvas-page.canvas-studio .canvas-topbar__title-button { max-width: min(150px, 36vw); }
+  html[data-theme] .native-canvas-page.canvas-studio .canvas-topbar__actions { padding-left: 5px; gap: 2px; }
+  html[data-theme] .native-canvas-page.canvas-studio .canvas-project-list { top: 112px; left: 10px; max-width: calc(100% - 20px); }
+  html[data-theme] .native-canvas-page.canvas-studio .canvas-node-prompt-anchor { width: calc(100vw - 24px); }
+  html[data-theme] .native-canvas-page.canvas-studio .canvas-viewport-controls { left: 10px; }
+  html[data-theme] .native-canvas-page.canvas-studio .canvas-minimap.react-flow__panel.bottom.left { left: 10px; }
+}
+/* Keep status feedback attached to the project bar instead of the Agent controls. */
+html[data-theme] .native-canvas-page.canvas-studio .canvas-project-topline {
+  position: absolute;
+  z-index: 12;
+  top: 16px;
+  left: 66px;
+  right: calc(var(--app-utility-width, 280px) + 32px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  pointer-events: none;
+}
+/* The Agent occupies the right column; reserve only any utility overflow into the canvas. */
+html[data-theme] .native-canvas-page.canvas-studio[data-agent-open="true"] .canvas-project-topline { right: max(16px, calc(var(--app-utility-width, 280px) + 32px - var(--project-agent-width, var(--workspace-agent-panel-width, 560px)))); }
+html[data-theme] .native-canvas-page.canvas-studio .canvas-project-topline > .canvas-topbar {
+  position: relative;
+  inset: auto;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+html[data-theme] .native-canvas-page.canvas-studio .canvas-media-lifetime {
+  order: 1;
+  width: 100%;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--canvas-studio-muted);
+  text-shadow: 0 0 4px var(--canvas-studio-bg), 0 0 2px var(--canvas-studio-bg);
+  pointer-events: none;
+}
+html[data-theme] .native-canvas-page.canvas-studio .canvas-project-topline > .canvas-action-notice {
+  position: relative;
+  inset: auto;
+  pointer-events: auto;
+  flex: 0 1 auto;
+  min-width: min(160px, 100%);
+  max-width: min(360px, 100%);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1100px) {
+  html[data-theme] .native-canvas-page.canvas-studio .canvas-project-topline { flex-direction: column; }
+}
+@media (max-width: 760px) {
+  html[data-theme] .native-canvas-page.canvas-studio .canvas-project-topline,
+  html[data-theme] .native-canvas-page.canvas-studio[data-agent-open="true"] .canvas-project-topline { top: 62px; left: 10px; right: 62px; }
+  html[data-theme] .native-canvas-page.canvas-studio .canvas-media-lifetime {
+  order: 1;
+  width: 100%;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--canvas-studio-muted);
+  text-shadow: 0 0 4px var(--canvas-studio-bg), 0 0 2px var(--canvas-studio-bg);
+  pointer-events: none;
+}
+html[data-theme] .native-canvas-page.canvas-studio .canvas-project-topline > .canvas-action-notice { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] .native-canvas-page.canvas-studio :is(.canvas-node__handle, .canvas-stage .canvas-edge__base) { transition: none; }
+}
+
+/* Canvas is the primary image surface; chat keeps a compact delivery receipt. */
+html[data-theme] .canvas-studio .creative-agent--panel .creative-output-card:has(> img) {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; align-items: center;
+  padding: 8px; border: 1px solid var(--canvas-studio-line); border-radius: 9px;
+}
+html[data-theme] .canvas-studio .creative-agent--panel .creative-output-card > img { width: 64px; height: 64px; max-height: 64px; object-fit: cover; border-radius: 5px; }
+html[data-theme] .canvas-studio .creative-agent--panel .creative-output-card:has(> img) figcaption { padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
+html[data-theme] .canvas-studio .creative-agent--panel .creative-output-card:has(> img) figcaption > div { display: flex; gap: 4px; }
+
+/* Media actions stay readable at canvas zoom while long toolbars can scroll on narrow screens. */
+html[data-theme] .canvas-studio .canvas-node__image-shortcuts {
+  width: max-content;
+  max-width: min(960px, calc(100vw - 32px));
+  gap: 3px;
+  padding: 5px;
+}
+html[data-theme] .canvas-studio .canvas-node__image-shortcut {
+  width: auto;
+  min-width: max-content;
+  min-height: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 550;
+}
+html[data-theme] .canvas-studio .canvas-node__image-shortcut > span { display: inline; }
+html[data-theme] .canvas-studio .canvas-node__image-shortcut > svg { width: 16px; height: 16px; flex: 0 0 auto; }
+html[data-theme] .canvas-studio .canvas-node__image-shortcut > .lucide-chevron-down { width: 12px; min-width: 12px; }
+@media (max-width: 760px) {
+  html[data-theme] .native-canvas-page.canvas-studio .canvas-node__image-shortcuts:has(.canvas-node__image-shortcut-menu) { overflow: visible; }
+}
+
+/* Light Studio chrome overrides the base canvas's fixed paper and gold colors. */
+html[data-product-ui="studio"][data-theme="light"] .native-canvas-page.canvas-studio .canvas-workspace [data-canvas-tooltip]::after {
+  border-color: var(--studio-line);
+  background: var(--studio-glass);
+  color: var(--studio-text);
+  box-shadow: var(--canvas-studio-shadow);
+}
+
+html[data-product-ui="studio"][data-theme="light"] .native-canvas-page.canvas-studio .canvas-group-frame {
+  border-color: var(--studio-brand-line);
+  background: var(--text-card-surface, color-mix(in srgb, var(--studio-brand) 3%, transparent));
+  box-shadow: none;
+}
+
+html[data-product-ui="studio"][data-theme="light"] .native-canvas-page.canvas-studio :is(
+  .canvas-group-name-dialog__field input,
+  .canvas-group-name-dialog__button,
+  .canvas-project-list__refresh,
+  .canvas-project-list__item-action
+) {
+  border-color: var(--studio-line);
+  background: var(--studio-surface);
+  color: var(--studio-text);
+}
+
+html[data-product-ui="studio"][data-theme="light"] .native-canvas-page.canvas-studio :is(
+  .canvas-group-name-dialog__button,
+  .canvas-project-list__refresh,
+  .canvas-project-list__item-action,
+  .canvas-edge-cut,
+  .canvas-floating-toolbar__button
+):is(:hover, :focus-visible) {
+  border-color: var(--studio-line-strong);
+  background: var(--studio-hover);
+  color: var(--studio-text);
+}
+
+html[data-product-ui="studio"][data-theme="light"] .native-canvas-page.canvas-studio .canvas-group-name-dialog__field input:focus {
+  border-color: var(--studio-brand);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--studio-brand) 12%, transparent);
+}
+
+html[data-product-ui="studio"][data-theme="light"] .native-canvas-page.canvas-studio :is(
+  .canvas-group-name-dialog__button,
+  .canvas-project-list__refresh,
+  .canvas-project-list__item-action,
+  .canvas-project-list__item-main
+):focus-visible {
+  outline: 2px solid var(--studio-brand);
+  outline-offset: 2px;
+}
+
+html[data-product-ui="studio"][data-theme="light"] .native-canvas-page.canvas-studio .canvas-group-name-dialog__button--primary {
+  border-color: var(--studio-accent);
+  background: var(--studio-accent);
+  color: var(--studio-accent-foreground);
+}
+html[data-product-ui="studio"][data-theme="light"] .native-canvas-page.canvas-studio .canvas-group-name-dialog__button--primary:is(:hover, :focus-visible) {
+  border-color: var(--studio-accent);
+  background: color-mix(in srgb, var(--studio-accent) 85%, var(--studio-bg));
+  color: var(--studio-accent-foreground);
+}
+
+html[data-product-ui="studio"][data-theme="light"] .native-canvas-page.canvas-studio .canvas-group-name-dialog__button--danger,
+html[data-product-ui="studio"][data-theme="light"] .native-canvas-page.canvas-studio :is(
+  .canvas-group-name-dialog__button--danger,
+  .canvas-project-list__item-action--danger
+):is(:hover, :focus-visible) {
+  border-color: color-mix(in srgb, var(--studio-danger) 35%, var(--studio-line));
+  background: color-mix(in srgb, var(--studio-danger) 8%, var(--studio-surface));
+  color: var(--studio-danger);
+}
+
+html[data-product-ui="studio"][data-theme="light"] .native-canvas-page.canvas-studio .canvas-minimap {
+  border-color: var(--studio-line);
+  background: var(--studio-surface);
+  box-shadow: var(--canvas-studio-shadow);
+}
+html[data-product-ui="studio"][data-theme="light"] .native-canvas-page.canvas-studio .canvas-minimap .react-flow__minimap-svg {
+  border-color: var(--studio-line);
+  background: var(--studio-surface);
+  box-shadow: none;
+}
+html[data-product-ui="studio"][data-theme="light"] .native-canvas-page.canvas-studio .canvas-minimap .react-flow__minimap-mask {
+  fill: color-mix(in srgb, var(--studio-bg) 68%, transparent);
+  stroke: var(--studio-brand-line);
+}
+/* React Flow writes the node colors inline from MiniMap props. */
+html[data-product-ui="studio"][data-theme="light"] .native-canvas-page.canvas-studio .canvas-minimap .react-flow__minimap-node {
+  fill: var(--studio-muted) !important;
+  stroke: var(--studio-line) !important;
+}
+html[data-product-ui="studio"][data-theme="light"] .native-canvas-page.canvas-studio .canvas-minimap .react-flow__minimap-node.selected {
+  fill: var(--studio-brand) !important;
+  stroke: var(--studio-brand-line) !important;
+}
+
+html[data-theme] .native-canvas-page.canvas-studio .canvas-recovery-notice > summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--canvas-studio-muted);
+}
+html[data-theme] .native-canvas-page.canvas-studio .canvas-recovery-notice[open] > summary { margin-bottom: 8px; }
+html[data-theme] .native-canvas-page.canvas-studio .canvas-recovery-notice > div + div { margin-top: 12px; }
+
+/* Floating chrome: the tool rail, viewport controls and agent panel read as
+   one family of raised, rounded surfaces over the canvas. */
+.native-canvas-page.canvas-studio {
+  --canvas-chrome-shadow: 0 1px 2px rgb(35 38 43 / 5%), 0 10px 28px -12px rgb(35 38 43 / 18%);
+}
+html[data-theme="dark"] .native-canvas-page.canvas-studio {
+  --canvas-chrome-shadow: 0 1px 0 rgb(255 255 255 / 4%) inset, 0 14px 36px -14px rgb(0 0 0 / 60%);
+}
+html[data-theme] .native-canvas-page.canvas-studio .canvas-tool-rail {
+  padding: 5px 6px;
+  border-color: color-mix(in srgb, var(--canvas-studio-line) 85%, transparent);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--canvas-studio-surface) 88%, transparent);
+  box-shadow: var(--canvas-chrome-shadow);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+html[data-theme] .native-canvas-page.canvas-studio .canvas-tool-rail__tools { gap: 4px; }
+html[data-theme] .native-canvas-page.canvas-studio .canvas-tool-rail__button {
+  width: 38px; height: 38px; border-radius: 11px;
+  transition: background-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+html[data-theme] .native-canvas-page.canvas-studio .canvas-tool-rail__button:hover { transform: translateY(-1px); }
+html[data-theme] .native-canvas-page.canvas-studio .canvas-viewport-controls {
+  gap: 2px;
+  padding: 4px 6px;
+  border: 1px solid color-mix(in srgb, var(--canvas-studio-line) 85%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--canvas-studio-surface) 88%, transparent);
+  box-shadow: var(--canvas-chrome-shadow);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+html[data-theme] .native-canvas-page.canvas-studio .canvas-viewport-controls__button { border-radius: 9px; }
+html[data-theme] .native-canvas-page.canvas-studio .canvas-viewport-controls__zoom {
+  min-width: 44px; padding: 0 6px; color: var(--canvas-studio-muted); font-size: 12px; font-variant-numeric: tabular-nums; text-align: center;
+}
+html[data-theme] .native-canvas-page.canvas-studio > .project-agent-panel {
+  border-color: color-mix(in srgb, var(--canvas-studio-line) 85%, transparent);
+  border-radius: 16px;
+  box-shadow: var(--canvas-chrome-shadow);
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] .native-canvas-page.canvas-studio .canvas-tool-rail__button { transition: none; }
+  html[data-theme] .native-canvas-page.canvas-studio .canvas-tool-rail__button:hover { transform: none; }
+}

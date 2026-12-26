@@ -1,0 +1,64 @@
+/* One sizing contract for home, canvas, and narrative Agent composers.
+   The shared workspace sizing tokens also drive media editors and side panels. */
+:root {
+  --agent-composer-max-width: var(--workspace-composer-wide-width, 1120px);
+  --agent-composer-comfortable-min-height: var(--workspace-composer-comfortable-height, 320px);
+  --agent-composer-compact-min-height: var(--workspace-composer-compact-height, 240px);
+  --agent-composer-input-min-height: var(--workspace-composer-input-height, 120px);
+}
+
+.agent-composer.ui-composer-surface {
+  --composer-min-height: var(--agent-composer-comfortable-min-height);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  position: relative;
+}
+.agent-composer.ui-composer-surface[data-density="compact"] {
+  --composer-min-height: var(--agent-composer-compact-min-height);
+  --agent-composer-input-min-height: var(--workspace-composer-compact-input-height, 120px);
+}
+.creative-agent .agent-composer.ui-composer-surface .agent-composer-input textarea {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: var(--agent-composer-input-min-height);
+  max-height: min(480px, 55dvh);
+  height: auto;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  resize: vertical;
+  padding: 0 1px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+}
+.agent-composer.ui-composer-surface > .creative-composer-controls {
+  flex: 0 0 auto;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+@media (max-height: 640px) {
+  .agent-composer.ui-composer-surface[data-density="compact"] {
+    --composer-min-height: min(var(--agent-composer-compact-min-height), 42dvh);
+    --agent-composer-input-min-height: 88px;
+  }
+}
+
+.creative-thread > .creative-composer-area:has(.agent-composer) {
+  min-height: 0;
+  max-height: 100%;
+  flex-shrink: 1;
+  overflow-y: auto;
+}
+
+.agent-composer > .agent-composer-input {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.agent-composer-input > span { display: flex; flex: 1 1 auto; min-height: 0; }

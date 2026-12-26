@@ -1,0 +1,322 @@
+[
+  {
+    "id": "shanghai-longanhuan",
+    "label": "上海话",
+    "voiceId": "longanhuan_v3.1",
+    "instruction": "请用上海话表达。",
+    "previewUrl": "/audio/dialects/speech-31-v1/shanghai-longanhuan.mp3",
+    "previewSource": "generated",
+    "sampleText": "你好呀，今天天气很好，我们一起出去走走，再坐下来喝杯茶，慢慢聊天。",
+    "available": true
+  },
+  {
+    "id": "shanghai-longanlingxin",
+    "label": "上海话",
+    "voiceId": "longanlingxin_v3.1",
+    "instruction": "请用上海话表达。",
+    "previewUrl": "/audio/dialects/speech-31-v1/shanghai-longanlingxin.mp3",
+    "previewSource": "official",
+    "sampleText": "",
+    "available": true
+  },
+  {
+    "id": "shanghai-longanfengyue",
+    "label": "上海话",
+    "voiceId": "longanfengyue_v3.1",
+    "instruction": "请用上海话表达。",
+    "previewUrl": "/audio/dialects/speech-31-v1/shanghai-longanfengyue.mp3",
+    "previewSource": "generated",
+    "sampleText": "你好呀，今天天气很好，我们一起出去走走，再坐下来喝杯茶，慢慢聊天。",
+    "available": true
+  },
+  {
+    "id": "shanghai-xunanchuan",
+    "label": "上海话",
+    "voiceId": "xunanchuan_v3.1",
+    "instruction": "请用上海话表达。",
+    "previewUrl": "/audio/dialects/speech-31-v1/shanghai-xunanchuan.mp3",
+    "previewSource": "generated",
+    "sampleText": "你好呀，今天天气很好，我们一起出去走走，再坐下来喝杯茶，慢慢聊天。",
+    "available": true
+  },
+  {
+    "id": "cantonese-longanhuan",
+    "label": "粤语",
+    "voiceId": "longanhuan_v3.1",
+    "instruction": "请用广东话表达。",
+    "previewUrl": "/audio/dialects/speech-31-v1/cantonese-longanhuan.mp3",
+    "previewSource": "generated",
+    "sampleText": "你好呀，今天天气很好，我们一起出去走走，再坐下来喝杯茶，慢慢聊天。",
+    "available": true
+  },
+  {
+    "id": "cantonese-longanlingxin",
+    "label": "粤语",
+    "voiceId": "longanlingxin_v3.1",
+    "instruction": "请用广东话表达。",
+    "previewUrl": "/audio/dialects/speech-31-v1/cantonese-longanlingxin.mp3",
+    "previewSource": "generated",
+    "sampleText": "你好呀，今天天气很好，我们一起出去走走，再坐下来喝杯茶，慢慢聊天。",
+    "available": true
+  },
+  {
+    "id": "cantonese-longanfengyue",
+    "label": "粤语",
+    "voiceId": "longanfengyue_v3.1",
+    "instruction": "请用广东话表达。",
+    "previewUrl": "/audio/dialects/speech-31-v1/cantonese-longanfengyue.mp3",
+    "previewSource": "generated",
+    "sampleText": "你好呀，今天天气很好，我们一起出去走走，再坐下来喝杯茶，慢慢聊天。",
+    "available": true
+  },
+  {
+    "id": "cantonese-xunanchuan",
+    "label": "粤语",
+    "voiceId": "xunanchuan_v3.1",
+    "instruction": "请用广东话表达。",
+    "previewUrl": "/audio/dialects/speech-31-v1/cantonese-xunanchuan.mp3",
+    "previewSource": "generated",
+    "sampleText": "你好呀，今天天气很好，我们一起出去走走，再坐下来喝杯茶，慢慢聊天。",
+    "available": true
+  },
+  {
+    "id": "dongbei-longanhuan",
+    "label": "东北话",
+    "voiceId": "longanhuan_v3.1",
+    "instruction": "请用东北话表达。",
+    "previewUrl": "/audio/dialects/speech-31-v1/dongbei-longanhuan.mp3",
+    "previewSource": "generated",
+    "sampleText": "你好呀，今天天气很好，我们一起出去走走，再坐下来喝杯茶，慢慢聊天。",
+    "available": true
+  },
+  {
+    "id": "dongbei-longanlingxin",
+    "label": "东北话",
+    "voiceId": "longanlingxin_v3.1",
+    "instruction": "请用东北话表达。",
+    "previewUrl": "/audio/dialects/speech-31-v1/dongbei-longanlingxin.mp3",
+    "previewSource": "generated",
+    "sampleText": "你好呀，今天天气很好，我们一起出去走走，再坐下来喝杯茶，慢慢聊天。",
+    "available": true
+  },
+  {
+    "id": "dongbei-longanfengyue",
+    "label": "东北话",
+    "voiceId": "longanfengyue_v3.1",
+    "instruction": "请用东北话表达。",
+    "previewUrl": "/audio/dialects/speech-31-v1/dongbei-longanfengyue.mp3",
+    "previewSource": "official",
+    "sampleText": "",
+    "available": true
+  },
+  {
+    "id": "dongbei-xunanchuan",
+    "label": "东北话",
+    "voiceId": "xunanchuan_v3.1",
+    "instruction": "请用东北话表达。",
+    "previewUrl": "/audio/dialects/speech-31-v1/dongbei-xunanchuan.mp3",
+    "previewSource": "official",
+    "sampleText": "",
+    "available": true
+  },
+  {
+    "id": "chongqing-longanhuan",
+    "label": "重庆话",
+    "voiceId": "longanhuan_v3.1",
+    "instruction": "请用重庆话表达。",
+    "previewUrl": "/audio/dialects/speech-31-v1/chongqing-longanhuan.mp3",
+    "previewSource": "official",
+    "sampleText": "",
+    "available": true
+  },
+  {
+    "id": "chongqing-longanlingxin",
+    "label": "重庆话",
+    "voiceId": "longanlingxin_v3.1",
+    "instruction": "请用重庆话表达。",
+    "previewUrl": "/audio/dialects/speech-31-v1/chongqing-longanlingxin.mp3",
+    "previewSource": "generated",
+    "sampleText": "你好呀，今天天气很好，我们一起出去走走，再坐下来喝杯茶，慢慢聊天。",
+    "available": true
+  },
+  {
+    "id": "chongqing-longanfengyue",
+    "label": "重庆话",
+    "voiceId": "longanfengyue_v3.1",
+    "instruction": "请用重庆话表达。",
+    "previewUrl": "/audio/dialects/speech-31-v1/chongqing-longanfengyue.mp3",
+    "previewSource": "generated",
+    "sampleText": "你好呀，今天天气很好，我们一起出去走走，再坐下来喝杯茶，慢慢聊天。",
+    "available": true
+  },
+  {
+    "id": "chongqing-xunanchuan",
+    "label": "重庆话",
+    "voiceId": "xunanchuan_v3.1",
+    "instruction": "请用重庆话表达。",
+    "previewUrl": "/audio/dialects/speech-31-v1/chongqing-xunanchuan.mp3",
+    "previewSource": "generated",
+    "sampleText": "你好呀，今天天气很好，我们一起出去走走，再坐下来喝杯茶，慢慢聊天。",
+    "available": true
+  },
+  {
+    "id": "shaanxi-longanhuan",
+    "label": "陕西话",
+    "voiceId": "longanhuan_v3.1",
+    "instruction": "请用陕西话表达。",
+    "previewUrl": "/audio/dialects/speech-31-v1/shaanxi-longanhuan.mp3",
+    "previewSource": "generated",
+    "sampleText": "你好呀，今天天气很好，我们一起出去走走，再坐下来喝杯茶，慢慢聊天。",
+    "available": true
+  },
+  {
+    "id": "shaanxi-longanlingxin",
+    "label": "陕西话",
+    "voiceId": "longanlingxin_v3.1",
+    "instruction": "请用陕西话表达。",
+    "previewUrl": "/audio/dialects/speech-31-v1/shaanxi-longanlingxin.mp3",
+    "previewSource": "official",
+    "sampleText": "",
+    "available": true
+  },
+  {
+    "id": "shaanxi-longanfengyue",
+    "label": "陕西话",
+    "voiceId": "longanfengyue_v3.1",
+    "instruction": "请用陕西话表达。",
+    "previewUrl": "/audio/dialects/speech-31-v1/shaanxi-longanfengyue.mp3",
+    "previewSource": "generated",
+    "sampleText": "你好呀，今天天气很好，我们一起出去走走，再坐下来喝杯茶，慢慢聊天。",
+    "available": true
+  },
+  {
+    "id": "shaanxi-xunanchuan",
+    "label": "陕西话",
+    "voiceId": "xunanchuan_v3.1",
+    "instruction": "请用陕西话表达。",
+    "previewUrl": "/audio/dialects/speech-31-v1/shaanxi-xunanchuan.mp3",
+    "previewSource": "generated",
+    "sampleText": "你好呀，今天天气很好，我们一起出去走走，再坐下来喝杯茶，慢慢聊天。",
+    "available": true
+  },
+  {
+    "id": "yunnan-longanhuan",
+    "label": "云南话",
+    "voiceId": "longanhuan_v3.1",
+    "instruction": "请用云南话表达。",
+    "previewUrl": "/audio/dialects/speech-31-v1/yunnan-longanhuan.mp3",
+    "previewSource": "generated",
+    "sampleText": "你好呀，今天天气很好，我们一起出去走走，再坐下来喝杯茶，慢慢聊天。",
+    "available": true
+  },
+  {
+    "id": "yunnan-longanlingxin",
+    "label": "云南话",
+    "voiceId": "longanlingxin_v3.1",
+    "instruction": "请用云南话表达。",
+    "previewUrl": "/audio/dialects/speech-31-v1/yunnan-longanlingxin.mp3",
+    "previewSource": "official",
+    "sampleText": "",
+    "available": true
+  },
+  {
+    "id": "yunnan-longanfengyue",
+    "label": "云南话",
+    "voiceId": "longanfengyue_v3.1",
+    "instruction": "请用云南话表达。",
+    "previewUrl": "/audio/dialects/speech-31-v1/yunnan-longanfengyue.mp3",
+    "previewSource": "generated",
+    "sampleText": "你好呀，今天天气很好，我们一起出去走走，再坐下来喝杯茶，慢慢聊天。",
+    "available": true
+  },
+  {
+    "id": "yunnan-xunanchuan",
+    "label": "云南话",
+    "voiceId": "xunanchuan_v3.1",
+    "instruction": "请用云南话表达。",
+    "previewUrl": "/audio/dialects/speech-31-v1/yunnan-xunanchuan.mp3",
+    "previewSource": "generated",
+    "sampleText": "你好呀，今天天气很好，我们一起出去走走，再坐下来喝杯茶，慢慢聊天。",
+    "available": true
+  },
+  {
+    "id": "ningbo-longanhuan",
+    "label": "宁波话",
+    "voiceId": "longanhuan_v3.1",
+    "instruction": "请用宁波话表达。",
+    "previewUrl": "/audio/dialects/speech-31-v1/ningbo-longanhuan.mp3",
+    "previewSource": "official",
+    "sampleText": "",
+    "available": true
+  },
+  {
+    "id": "ningbo-longanlingxin",
+    "label": "宁波话",
+    "voiceId": "longanlingxin_v3.1",
+    "instruction": "请用宁波话表达。",
+    "previewUrl": "/audio/dialects/speech-31-v1/ningbo-longanlingxin.mp3",
+    "previewSource": "generated",
+    "sampleText": "你好呀，今天天气很好，我们一起出去走走，再坐下来喝杯茶，慢慢聊天。",
+    "available": true
+  },
+  {
+    "id": "ningbo-longanfengyue",
+    "label": "宁波话",
+    "voiceId": "longanfengyue_v3.1",
+    "instruction": "请用宁波话表达。",
+    "previewUrl": "/audio/dialects/speech-31-v1/ningbo-longanfengyue.mp3",
+    "previewSource": "generated",
+    "sampleText": "你好呀，今天天气很好，我们一起出去走走，再坐下来喝杯茶，慢慢聊天。",
+    "available": true
+  },
+  {
+    "id": "ningbo-xunanchuan",
+    "label": "宁波话",
+    "voiceId": "xunanchuan_v3.1",
+    "instruction": "请用宁波话表达。",
+    "previewUrl": "/audio/dialects/speech-31-v1/ningbo-xunanchuan.mp3",
+    "previewSource": "generated",
+    "sampleText": "你好呀，今天天气很好，我们一起出去走走，再坐下来喝杯茶，慢慢聊天。",
+    "available": true
+  },
+  {
+    "id": "gansu-longanhuan",
+    "label": "甘肃话",
+    "voiceId": "longanhuan_v3.1",
+    "instruction": "请用甘肃话表达。",
+    "previewUrl": "/audio/dialects/speech-31-v1/gansu-longanhuan.mp3",
+    "previewSource": "generated",
+    "sampleText": "你好呀，今天天气很好，我们一起出去走走，再坐下来喝杯茶，慢慢聊天。",
+    "available": true
+  },
+  {
+    "id": "gansu-longanlingxin",
+    "label": "甘肃话",
+    "voiceId": "longanlingxin_v3.1",
+    "instruction": "请用甘肃话表达。",
+    "previewUrl": "/audio/dialects/speech-31-v1/gansu-longanlingxin.mp3",
+    "previewSource": "generated",
+    "sampleText": "你好呀，今天天气很好，我们一起出去走走，再坐下来喝杯茶，慢慢聊天。",
+    "available": true
+  },
+  {
+    "id": "gansu-longanfengyue",
+    "label": "甘肃话",
+    "voiceId": "longanfengyue_v3.1",
+    "instruction": "请用甘肃话表达。",
+    "previewUrl": "/audio/dialects/speech-31-v1/gansu-longanfengyue.mp3",
+    "previewSource": "generated",
+    "sampleText": "你好呀，今天天气很好，我们一起出去走走，再坐下来喝杯茶，慢慢聊天。",
+    "available": true
+  },
+  {
+    "id": "gansu-xunanchuan",
+    "label": "甘肃话",
+    "voiceId": "xunanchuan_v3.1",
+    "instruction": "请用甘肃话表达。",
+    "previewUrl": "/audio/dialects/speech-31-v1/gansu-xunanchuan.mp3",
+    "previewSource": "official",
+    "sampleText": "",
+    "available": true
+  }
+]

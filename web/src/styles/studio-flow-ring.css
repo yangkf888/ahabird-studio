@@ -1,0 +1,11 @@
+/* Shared by the creation entry and canvas so both animate on a fresh page load. */
+@property --studio-flow-ring-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+html[data-product-ui="studio"][data-theme="light"] { --studio-flow-ring-rgb: 145 196 231; }
+html[data-product-ui="studio"][data-theme="dark"] { --studio-flow-ring-rgb: 225 183 122; }
+
+@keyframes studio-flow-ring-orbit { to { --studio-flow-ring-angle: 360deg; } }

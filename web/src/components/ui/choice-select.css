@@ -1,0 +1,108 @@
+.choice-select {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+}
+.choice-select .choice-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  padding: 0 11px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  cursor: pointer;
+  white-space: nowrap;
+  text-align: left;
+}
+.choice-trigger .choice-value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.choice-select .choice-trigger > svg:last-child {
+  width: 14px;
+  height: 14px;
+  margin-left: 0;
+  color: var(--studio-muted);
+  flex-shrink: 0;
+}
+.choice-trigger > svg:first-child,
+.choice-option > svg {
+  flex-shrink: 0;
+}
+html[data-product-ui="studio"][data-theme] .choice-trigger.ui-raised-select[data-open="true"] {
+  border-color: var(--st-blue) !important;
+}
+.ui-select-content.choice-menu {
+  z-index: 10020 !important;
+  isolation: isolate;
+  min-width: 0;
+  padding: 5px;
+  font-family: var(--font-ui-family);
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: left;
+  white-space: normal;
+  pointer-events: auto;
+}
+.choice-menu .ui-select-search {
+  padding: 3px 8px 5px;
+  margin-bottom: 4px;
+  border-color: var(--studio-line);
+  color: var(--studio-muted);
+}
+.choice-menu .ui-select-search input {
+  padding: 6px 0;
+  font-size: 13px;
+  color: var(--studio-text);
+}
+.choice-menu .custom-scrollbar {
+  overscroll-behavior: contain;
+}
+.choice-menu .choice-option {
+  min-height: 34px;
+  gap: 9px;
+  padding: 7px 10px 7px 30px;
+  margin: 1px 0;
+  border: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  box-shadow: none;
+  cursor: pointer;
+}
+.choice-menu .choice-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+html[data-product-ui="studio"][data-theme] .choice-menu .choice-option[data-selected="true"] {
+  color: var(--st-blue);
+  background: var(--st-highlight);
+  box-shadow: none;
+  font-weight: 550;
+}
+html[data-product-ui="studio"][data-theme] .choice-menu .choice-option:hover:not([data-selected="true"]) {
+  background: var(--studio-hover);
+}
+.choice-menu .choice-option:focus-visible {
+  outline: 1px solid var(--st-blue);
+  outline-offset: -1px;
+}
+.choice-empty {
+  padding: 14px 9px;
+  text-align: center;
+  color: var(--studio-muted);
+}
+@media (pointer: coarse) {
+  .choice-menu .choice-option {
+    min-height: 42px;
+  }
+  .choice-menu .ui-select-search input {
+    font-size: 16px;
+  }
+}

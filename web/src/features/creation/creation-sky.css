@@ -1,0 +1,153 @@
+/* A single scroll-bound panorama, behind the controls and above the page tint. */
+.creation-sky {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: var(--creation-sky-height);
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  background: linear-gradient(165deg, #bddeff, #fff8f3 66%, #e8f1ff);
+  mask-image: linear-gradient(#000 54%, rgb(0 0 0 / 90%) 64%, transparent 100%);
+  transition: opacity .6s;
+}
+.creation-sky__landscape,
+.creation-sky__landscape :is(img, video),
+.creation-sky__landscape::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.creation-sky__landscape::after {
+  content: "";
+  background:
+    radial-gradient(ellipse 46% 57% at 50% 36%, #fff 1%, rgb(255 255 255 / 75%) 34%, transparent 82%),
+    linear-gradient(#fff9 0%, #fff1 30%, #fff4 66%, #fff);
+}
+html[data-theme="dark"] .creation-sky { background: var(--studio-bg); }
+html[data-theme="dark"] .creation-sky__landscape::after {
+  background: linear-gradient(#1118, #1113 30%, #111c 68%, var(--studio-bg) 94%);
+}
+.creation-sky__flock {
+  position: absolute;
+  left: 10.5%;
+  top: 16%;
+  width: min(15%, 290px);
+  color: #35527c;
+  opacity: .68;
+  animation: sky-flock 23s ease-in-out infinite;
+}
+html[data-theme="dark"] .creation-sky__flock { color: #ddd; }
+html[data-theme="dark"] .creation-bird { filter: saturate(.76) brightness(.93); }
+
+.creation-bird {
+  position: absolute;
+  top: 12%;
+  right: 6%;
+  width: min(19%, 366px, calc(var(--creation-sky-height) * .43));
+  overflow: visible;
+  filter: drop-shadow(0 8px 12px rgb(21 86 164 / 12%));
+  animation: sky-glide 11s ease-in-out infinite;
+}
+.creation-bird__near { transform-origin: 605px 361px; animation: sky-wing 5.5s ease-in-out infinite; }
+.creation-bird__far { transform-origin: 662px 381px; animation: sky-far-wing 5.5s -.08s ease-in-out infinite; }
+.creation-bird__tail { transform-origin: 510px 469px; animation: sky-plume 5.5s -.3s ease-in-out infinite; }
+.creation-sky__flock path { transform-origin: 25px 19px; animation: sky-beat 1.5s ease-in-out infinite alternate; }
+.creation-sky__flock g:nth-child(even) path { animation-delay: -.72s; }
+
+@keyframes sky-glide {
+  0%, 100% { transform: translate(-2%, 4%) rotate(-3deg); }
+  27% { transform: translate(3%, -6%) rotate(3deg); }
+  52% { transform: translate(7%, 3%) rotate(1deg); }
+  78% { transform: translate(1%, -2%) rotate(-4deg); }
+}
+@keyframes sky-wing {
+  0%, 50%, 100% { transform: rotate(5deg); }
+  12%, 33% { transform: rotate(-14deg) scaleY(.72); }
+  23%, 59%, 82% { transform: rotate(2deg) scaleY(.96); }
+}
+@keyframes sky-far-wing {
+  0%, 50%, 100% { transform: rotate(-4deg); }
+  12%, 33% { transform: rotate(19deg) scaleY(.83); }
+  23%, 59%, 82% { transform: rotate(-2deg); }
+}
+@keyframes sky-plume { 0%, 48%, 100% { transform: rotate(-3deg); } 24%, 76% { transform: rotate(5deg); } }
+@keyframes sky-flock { 0%, 100% { transform: translate(-17%, 4%); } 50% { transform: translate(20%, -13%); } }
+@keyframes sky-beat { 0%, 45% { transform: scaleY(1); } 70% { transform: scaleY(-.32); } 100% { transform: scaleY(.72); } }
+
+.creation-motion {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--creation-sky-height) * .66);
+  right: clamp(16px, 2.5vw, 54px);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid color-mix(in srgb, var(--studio-surface) 68%, transparent);
+  border-radius: 50%;
+  color: var(--creation-ink);
+  background: color-mix(in srgb, var(--studio-surface) 58%, transparent);
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+}
+.creation-motion:hover { background: var(--studio-surface); }
+html[data-theme="dark"] .creation-motion {
+  background: var(--studio-surface);
+  border-color: var(--studio-line);
+  backdrop-filter: none;
+}
+html[data-theme="dark"] .creation-motion:hover { background: var(--studio-hover); }
+.creation-sky[data-running="false"] *,
+.creation-entry--welcome:has(.ui-composer-surface:focus-within) .creation-sky * { animation-play-state: paused; }
+.creation-entry--welcome:has(.ui-composer-surface:focus-within) .creation-sky { opacity: .72; }
+
+.creation-bird__comet {
+  stroke-dasharray: 14 110;
+  animation: sky-sweep 3.8s ease-in-out infinite;
+}
+.creation-bird__light { animation: sky-sparks 3.8s ease-in-out infinite; }
+.creation-bird__light use:nth-child(2) { fill: white; }
+.creation-bird__light use:nth-child(3) { fill: #77c9ff; }
+@keyframes sky-sweep {
+  0% { stroke-dashoffset: 14; opacity: 0; }
+  35% { opacity: 1; }
+  75%, 100% { stroke-dashoffset: -102; opacity: 0; }
+}
+@keyframes sky-sparks {
+  0%, 100% { transform: translate(52px, -26px); opacity: 0; }
+  25% { opacity: .95; }
+  84% { transform: translate(-54px, 16px); opacity: 0; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .creation-bird, .creation-sky__flock { transition: translate 850ms ease-out; }
+  .creation-bird { translate: calc(var(--flight-x, 0) * 13%) calc(var(--flight-y, 0) * 10%); }
+  .creation-sky__flock { translate: calc(var(--flight-x, 0) * -9%) calc(var(--flight-y, 0) * -7%); }
+}
+@media (min-width: 761px) and (max-width: 1160px) {
+  .creation-motion { top: 192px; right: 16px; }
+  .creation-bird { right: 4%; width: 17%; top: 14%; }
+  .creation-sky__flock { left: 6%; }
+  .creation-sky__landscape :is(img, video) { object-position: 19% 30%; }
+}
+@media (max-width: 760px) {
+  .creation-sky__landscape :is(img, video) { object-position: 9% center; }
+  .creation-sky__flock { left: 7%; width: 22%; top: 13%; }
+  .creation-bird { width: min(124px, 34vw); right: calc(50% - 76px); top: 45px; }
+  .creation-motion { top: 65px; right: 14px; }
+  /* Mobile workspace controls have a second row when signed in. */
+  .app-main:has(> .studio-header-workspace) .creation-entry--welcome {
+    --creation-sky-height: 535px;
+    padding-top: 202px;
+  }
+  .app-main:has(> .studio-header-workspace) .creation-bird { top: 102px; }
+  .app-main:has(> .studio-header-workspace) .creation-motion { top: 114px; }
+  .app-main:has(> .studio-header-workspace) .creation-sky__flock { top: 22%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .creation-sky, .creation-sky * { animation: none; transition: none; }
+}
+@media (forced-colors: active) { .creation-sky, .creation-motion { display: none; } }

@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Additional terms under AGPLv3 Section 7 are in the root NOTICE.
+name: ahabird-studio
+
+services:
+  studio:
+    build: .
+    container_name: "${COMPOSE_PROJECT_NAME}"
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 20s
+    ports:
+      - "127.0.0.1:${AHABIRD_STUDIO_PORT:-17826}:${AHABIRD_STUDIO_PORT:-17826}"
+    environment:
+      AHABIRD_STUDIO_PORT: "${AHABIRD_STUDIO_PORT:-17826}"
+      AHABIRD_STUDIO_CONTAINER: "${COMPOSE_PROJECT_NAME}"
+      AHABIRD_STUDIO_INSPIRATION_URL: "${AHABIRD_STUDIO_INSPIRATION_URL:-}"
+    volumes:
+      - workspace:/data
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  workspace:

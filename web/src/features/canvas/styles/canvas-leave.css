@@ -1,0 +1,59 @@
+dialog.canvas-leave {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: min(408px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  overflow: auto;
+  padding: 22px;
+  border: 1px solid var(--studio-line, var(--border));
+  border-radius: 16px;
+  color: var(--studio-text, var(--text));
+  background: var(--studio-surface, var(--panel));
+  box-shadow: 0 16px 64px rgb(0 0 0 / 16%);
+}
+
+.canvas-leave::backdrop { background: rgb(18 22 28 / 30%); }
+html[data-theme="dark"] .canvas-leave::backdrop { background: rgb(0 0 0 / 58%); }
+body:has(> .canvas-leave[open]) .canvas-sync-error { visibility: hidden; }
+.canvas-leave__body { display: flex; gap: 14px; align-items: flex-start; }
+.canvas-leave__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--studio-hover, var(--panel-soft));
+}
+.canvas-leave h2 { margin: 0; font-size: 16px; line-height: 1.45; font-weight: 650; }
+.canvas-leave p { margin: 4px 0 0; color: var(--studio-muted, var(--subtext)); font-size: 13px; line-height: 1.65; white-space: pre-line; text-wrap: balance; }
+.canvas-leave__track { margin-top: 18px; height: 3px; overflow: hidden; border-radius: 3px; background: var(--studio-line, var(--border)); }
+.canvas-leave__track > span {
+  display: block;
+  width: 38%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--studio-accent, currentColor);
+  transform: translateX(82%);
+}
+.canvas-leave__actions { margin-top: 20px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+/* Keep Stay on the same side when the local-exit option appears. */
+.canvas-leave__actions > button:first-child { margin-inline-end: auto; }
+.canvas-leave__actions [data-variant="ghost"]:not(:focus-visible) { outline: 1px solid var(--studio-line, var(--border)); outline-offset: -1px; }
+@media (max-width: 430px) {
+  dialog.canvas-leave { padding: 18px; }
+  .canvas-leave__actions > button { min-height: 40px; }
+}
+@media (max-width: 389px) {
+  .canvas-leave__actions > button:nth-child(3) { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .canvas-leave[open] { animation: canvas-leave-in 150ms ease-out; }
+  .canvas-leave[open]::backdrop { animation: canvas-leave-dim 150ms ease-out; }
+  .canvas-leave__track > span { animation: canvas-leave-progress 1.25s ease-in-out infinite; }
+}
+@keyframes canvas-leave-in { from { opacity: 0; transform: translateY(5px); } }
+@keyframes canvas-leave-dim { from { opacity: 0; } }
+@keyframes canvas-leave-progress { from { transform: translateX(-100%); } to { transform: translateX(265%); } }

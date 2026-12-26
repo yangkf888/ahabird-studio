@@ -1,0 +1,105 @@
+.subject-add-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--studio-overlay, rgb(0 0 0 / 48%));
+  color: var(--studio-text, var(--text));
+}
+.subject-add-dialog {
+  width: min(100%, 460px);
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  border: 1px solid var(--studio-line, var(--border));
+  border-radius: 16px;
+  background: var(--studio-surface, var(--panel));
+  box-shadow: var(--studio-shadow, 0 20px 70px rgb(0 0 0 / 24%));
+}
+.subject-add-dialog__header,
+.subject-add-dialog__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  gap: 12px;
+}
+.subject-add-dialog__header { border-bottom: 1px solid var(--studio-line, var(--border)); }
+.subject-add-dialog__header h2 { margin: 0; font-size: 17px; font-weight: 600; color: var(--studio-text, var(--text)); }
+.subject-add-dialog__close {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 7px;
+  color: var(--studio-muted, var(--subtext));
+  background: transparent;
+  cursor: pointer;
+}
+.subject-add-dialog__close:hover,
+.subject-add-dialog__cancel:hover { background: var(--studio-hover, var(--panel-soft)); }
+.subject-add-dialog__body { padding: 24px; }
+.subject-add-dialog__preview {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  height: 190px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  border-radius: 10px;
+  background: var(--studio-surface-raised, var(--panel-soft));
+  color: var(--studio-muted, var(--subtext));
+}
+.subject-add-dialog__preview :is(img, video) { width: 100%; height: 100%; object-fit: contain; }
+.subject-add-dialog__preview audio { max-width: calc(100% - 32px); height: 36px; }
+.subject-add-dialog__label { display: block; margin-bottom: 10px; color: var(--studio-text, var(--text)); font-size: 13px; font-weight: 500; }
+.subject-add-dialog__input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  margin-bottom: 24px;
+  border: 1px solid var(--studio-line, var(--border));
+  border-radius: 8px;
+  background: var(--studio-surface, var(--panel));
+  color: var(--studio-text, var(--text));
+  font: inherit;
+  font-size: 14px;
+}
+.subject-add-dialog__categories { display: flex; gap: 6px; flex-wrap: wrap; }
+.subject-add-dialog__category {
+  flex: 1;
+  height: 34px;
+  min-width: 50px;
+  border: 1px solid var(--studio-line, var(--border));
+  border-radius: 7px;
+  background: transparent;
+  color: var(--studio-muted, var(--subtext));
+  font-size: 13px;
+  cursor: pointer;
+}
+.subject-add-dialog__category[aria-pressed="true"] {
+  border-color: var(--studio-text, var(--text));
+  background: var(--studio-hover, var(--panel-soft));
+  color: var(--studio-text, var(--text));
+}
+.subject-add-dialog__category:disabled { opacity: .3; cursor: default; }
+.subject-add-dialog__error { margin: 16px 0 0; color: var(--studio-danger, #b33838); font-size: 13px; }
+.subject-add-dialog__footer { justify-content: flex-end; border-top: 1px solid var(--studio-line, var(--border)); padding-top: 16px; padding-bottom: 16px; }
+.subject-add-dialog__cancel,
+.subject-add-dialog__submit { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 36px; padding: 0 16px; border-radius: 7px; border: 0; font-size: 13px; cursor: pointer; }
+.subject-add-dialog__cancel { color: var(--studio-text, var(--text)); background: transparent; }
+.subject-add-dialog__submit { color: var(--studio-accent-foreground, var(--panel)); background: var(--studio-accent, var(--text)); }
+.subject-add-dialog__submit:disabled { opacity: .45; cursor: default; }
+.subject-add-dialog :is(button, input):focus-visible { outline: 2px solid var(--studio-brand, var(--primary)); outline-offset: 3px; }
+@media (max-width: 480px) {
+  .subject-add-overlay { padding: 16px; }
+  .subject-add-dialog { max-height: calc(100dvh - 32px); }
+  .subject-add-dialog__header, .subject-add-dialog__body, .subject-add-dialog__footer { padding-left: 20px; padding-right: 20px; }
+}

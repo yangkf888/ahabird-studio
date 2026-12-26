@@ -1,0 +1,176 @@
+@import "../../../styles/studio-flow-ring.css";
+
+/* Stationary framing remains readable while a quiet highlight follows the work. */
+
+html[data-theme] .native-canvas-page.canvas-studio {
+  --canvas-flow-warm: var(--studio-flow-ring-rgb);
+  --canvas-flow-highlight: #a47739;
+  --canvas-flow-head: #d8b77f;
+}
+
+html[data-theme="dark"] .native-canvas-page.canvas-studio {
+  --canvas-flow-highlight: #e1b77a;
+  --canvas-flow-head: #f6dcb0;
+  --canvas-edge-base: #615747;
+  --canvas-edge-active: #b09a74;
+}
+
+html[data-theme="light"] .native-canvas-page.canvas-studio {
+  --canvas-flow-highlight: #70afd0;
+  --canvas-flow-head: #287fa9;
+  --canvas-edge-base: #87b4d0;
+  --canvas-edge-active: #5e9fc6;
+}
+html[data-product-ui="studio"][data-theme="light"] .native-canvas-page.canvas-studio {
+  --canvas-flow-highlight: #bfe2f7;
+  --canvas-flow-head: #6fa9d0;
+  --canvas-edge-base: #b6cfdf;
+  --canvas-edge-active: #91b9d4;
+}
+html[data-theme] .native-canvas-page.canvas-studio .canvas-stage .react-flow__edge.canvas-edge--reference .canvas-edge__base { stroke: var(--canvas-edge-base); }
+html[data-theme] .native-canvas-page.canvas-studio .canvas-stage .react-flow__edge.canvas-edge--reference:is(.selected, .canvas-edge--node-active) .canvas-edge__base { stroke: var(--canvas-edge-active); }
+html[data-theme] .native-canvas-page.canvas-studio :is(.canvas-stage .react-flow__connection-path, .canvas-stage .canvas-connection-line, .canvas-connection-preview-line path) { stroke: var(--canvas-edge-active); }
+
+html[data-theme] .native-canvas-page.canvas-studio :is(.canvas-node:not(.canvas-node--media).canvas-node--selected, .canvas-node--media.canvas-node--selected .canvas-node__media) {
+  position: relative;
+  border-color: transparent;
+  box-shadow: 0 0 14px rgb(var(--canvas-flow-warm) / 13%);
+}
+
+/* A masked ring paints only the border, leaving media and controls untouched. */
+html[data-theme] .native-canvas-page.canvas-studio :is(.canvas-node:not(.canvas-node--media).canvas-node--selected, .canvas-node--media.canvas-node--selected .canvas-node__media)::after,
+html[data-theme] .native-canvas-page.canvas-studio .canvas-node-prompt-anchor > .generation-composer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 2px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--studio-flow-ring-angle),
+    transparent 0deg 50deg,
+    rgb(var(--canvas-flow-warm) / 30%) 90deg,
+    rgb(var(--canvas-flow-warm) / 100%) 135deg,
+    transparent 175deg 230deg,
+    rgb(var(--canvas-flow-warm) / 75%) 310deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: studio-flow-ring-orbit 9s linear infinite;
+}
+
+/* Match the selected node with a finer ring around its attached editing surface. */
+/* Hundreds of animated gradient borders compete with pointer-driven geometry. */
+html[data-theme] .native-canvas-page.canvas-studio .canvas-stage:is(.canvas-stage--dragging, .canvas-stage--viewport-moving, .canvas-stage--large)
+  :is(.canvas-node--selected, .canvas-node--selected .canvas-node__media)::after {
+  animation: none;
+  background: rgb(var(--canvas-flow-warm) / 70%);
+}
+
+html[data-theme] .native-canvas-page.canvas-studio .canvas-node-prompt-anchor > .generation-composer::after {
+  padding: 1.5px;
+  opacity: .82;
+}
+
+/* Preserve the base path and its generous transparent interaction target. */
+html[data-theme] .native-canvas-page.canvas-studio .canvas-stage .react-flow__edge.canvas-edge--reference .canvas-edge__base {
+  filter: none;
+  transition: stroke 180ms ease, stroke-width 180ms ease, opacity 180ms ease;
+}
+
+/* Inherited hue drift changes the spectrum slowly while every beam retains
+   all of its spatial colors. No full-path filter or per-frame JS is needed. */
+@property --canvas-beam-hue-drift {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+html[data-theme] .native-canvas-page.canvas-studio .canvas-edge__signals {
+  --canvas-beam-lightness: 54%;
+  --canvas-beam-saturation: 56%;
+  --canvas-beam-carrier: var(--canvas-edge-active);
+  pointer-events: none;
+}
+html[data-theme="dark"] .native-canvas-page.canvas-studio .canvas-edge__signals {
+  --canvas-beam-lightness: 64%;
+  --canvas-beam-saturation: 62%;
+  --canvas-beam-carrier: #409ccb;
+}
+html[data-theme] .native-canvas-page.canvas-studio .canvas-edge__beam {
+  --canvas-beam-intensity: .68;
+  display: block;
+  pointer-events: none;
+  animation:
+    canvas-edge-beam-envelope var(--canvas-edge-travel-duration, 6s) linear var(--canvas-edge-travel-delay, 0s) infinite,
+    canvas-edge-beam-spectrum var(--canvas-edge-spectrum-duration, 32s) ease-in-out var(--canvas-edge-spectrum-delay, 0s) infinite;
+}
+html[data-theme] .native-canvas-page.canvas-studio .canvas-edge__beam.canvas-edge__flow--active {
+  --canvas-beam-intensity: 1;
+}
+html[data-theme] .native-canvas-page.canvas-studio .canvas-edge__beam-slice {
+  fill: none;
+  stroke: color-mix(in oklab, var(--canvas-beam-carrier) 30%, hsl(calc(195 + var(--canvas-beam-hue) + var(--canvas-beam-hue-drift)) var(--canvas-beam-saturation) var(--canvas-beam-lightness)));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+  animation: canvas-edge-beam-travel var(--canvas-edge-travel-duration, 6s) linear var(--canvas-edge-travel-delay, 0s) infinite;
+}
+html[data-theme] .native-canvas-page.canvas-studio .canvas-edge__beam-slice--core {
+  stroke: hsl(205 55% 84%);
+}
+
+@keyframes canvas-edge-beam-travel {
+  from { stroke-dashoffset: var(--canvas-beam-offset); }
+  to { stroke-dashoffset: calc(var(--canvas-beam-offset) - var(--canvas-beam-travel)); }
+}
+@keyframes canvas-edge-beam-envelope {
+  0%, 100% { opacity: 0; }
+  6%, 88% { opacity: var(--canvas-beam-intensity); }
+  98% { opacity: 0; }
+}
+@keyframes canvas-edge-beam-spectrum {
+  0%, 100% { --canvas-beam-hue-drift: -18; }
+  50% { --canvas-beam-hue-drift: 18; }
+}
+
+/* Native text edits flush styles. Track focus once rather than matching :has
+   across edited descendants; :focus-within also restores motion on removal. */
+html[data-theme] .native-canvas-page.canvas-studio .canvas-workspace[data-text-editing="true"]:focus-within
+  :is(.canvas-node:not(.canvas-node--media).canvas-node--selected, .canvas-node--media.canvas-node--selected .canvas-node__media, .canvas-node-prompt-anchor > .generation-composer)::after {
+  animation: none;
+  background: rgb(var(--canvas-flow-warm) / 70%);
+}
+html[data-theme] .native-canvas-page.canvas-studio .canvas-workspace[data-text-editing="true"]:focus-within
+  :is(.canvas-edge__beam, .canvas-edge__beam-slice) {
+  animation: none;
+}
+html[data-theme] .native-canvas-page.canvas-studio .canvas-workspace[data-text-editing="true"]:focus-within .canvas-edge__signals {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] .native-canvas-page.canvas-studio :is(.canvas-node:not(.canvas-node--media).canvas-node--selected, .canvas-node--media.canvas-node--selected .canvas-node__media)::after,
+  html[data-theme] .native-canvas-page.canvas-studio .canvas-node-prompt-anchor > .generation-composer::after,
+  html[data-theme] .native-canvas-page.canvas-studio .canvas-stage .react-flow__edge.canvas-edge--reference :is(.canvas-edge__beam, .canvas-edge__beam-slice) {
+    animation: none;
+  }
+  html[data-theme] .native-canvas-page.canvas-studio .canvas-stage .react-flow__edge.canvas-edge--reference .canvas-edge__beam { display: none; }
+  html[data-theme] .native-canvas-page.canvas-studio .canvas-stage .react-flow__edge.canvas-edge--reference .canvas-edge__base { transition: none; }
+}
+
+@media (forced-colors: active) {
+  html[data-theme] .native-canvas-page.canvas-studio .canvas-node.canvas-node--selected,
+  html[data-theme] .native-canvas-page.canvas-studio .canvas-node-prompt-anchor {
+    border-color: Highlight;
+    outline: 1px solid Highlight;
+    box-shadow: none;
+  }
+  html[data-theme] .native-canvas-page.canvas-studio :is(.canvas-node:not(.canvas-node--media).canvas-node--selected, .canvas-node--media.canvas-node--selected .canvas-node__media)::after,
+  html[data-theme] .native-canvas-page.canvas-studio .canvas-node-prompt-anchor > .generation-composer::after,
+  html[data-theme] .native-canvas-page.canvas-studio .canvas-stage .react-flow__edge.canvas-edge--reference .canvas-edge__beam { display: none; }
+}

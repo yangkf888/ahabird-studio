@@ -1,0 +1,26 @@
+.subject-selector { display: flex; flex: 1; flex-direction: column; gap: 18px; min-height: 300px; overflow: hidden; color: var(--studio-text, var(--text)); }
+.subject-selector-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--studio-line, var(--border)); }
+.subject-selector-categories { display: flex; flex-wrap: wrap; gap: 20px; }
+.subject-selector-categories button { position: relative; min-height: 42px; padding: 6px 0 12px; border: 0; background: transparent; color: var(--studio-muted, var(--subtext)); font: inherit; font-size: 13px; cursor: pointer; }
+.subject-selector-categories button[aria-pressed="true"] { color: var(--studio-text, var(--text)); font-weight: 550; }
+.subject-selector-categories button[aria-pressed="true"]::after { content: ""; position: absolute; inset-inline: 0; bottom: -1px; height: 2px; background: currentColor; }
+.subject-selector-search { display: flex; align-items: center; gap: 8px; width: 210px; margin-bottom: 10px; min-height: 34px; padding: 0 10px; border: 1px solid var(--studio-line, var(--border)); border-radius: 7px; color: var(--studio-muted, var(--subtext)); }
+.subject-selector-search input { width: 100%; min-width: 0; border: 0; outline: none; padding: 0; color: var(--studio-text, var(--text)); background: transparent; font: inherit; font-size: 13px; }
+.subject-selector-search:focus-within { border-color: var(--studio-brand, var(--primary)); }
+.subject-selector-results { min-height: 0; flex: 1; overflow-y: auto; }
+.subject-selector-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px 16px; }
+.subject-selector-choice { min-width: 0; padding: 0; border: 0; border-radius: 8px; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+.subject-selector-choice:disabled { opacity: .52; cursor: default; }
+.subject-selector-media { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--studio-line, var(--border)); border-radius: 8px; background: var(--studio-surface-raised, var(--panel-soft)); color: var(--studio-muted, var(--subtext)); }
+.subject-selector-choice:not(:disabled):hover .subject-selector-media { border-color: var(--studio-brand, var(--primary)); }
+.subject-selector-media > img, .subject-selector-media > video { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.subject-selector-video { position: absolute; left: 8px; bottom: 8px; display: grid; place-items: center; padding: 5px; border-radius: 5px; color: var(--studio-text, var(--text)); background: var(--studio-glass, var(--panel)); }
+.subject-selector-caption { display: flex; align-items: center; gap: 8px; padding: 10px 1px 0; }
+.subject-selector-caption strong { min-width: 0; flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; font-weight: 500; }
+.subject-selector-caption > span { flex-shrink: 0; color: var(--studio-muted, var(--subtext)); font-size: 11px; }
+.subject-selector-state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 240px; color: var(--studio-muted, var(--subtext)); font-size: 13px; }
+.subject-selector-more, .subject-selector-state button { display: block; margin: 20px auto 4px; padding: 7px 14px; border: 1px solid var(--studio-line, var(--border)); border-radius: 7px; background: transparent; color: var(--studio-text, var(--text)); font: inherit; font-size: 13px; cursor: pointer; }
+.subject-selector-more:disabled { opacity: .5; cursor: default; }
+.subject-selector :focus-visible { outline: 2px solid var(--studio-brand, var(--primary)); outline-offset: 3px; }
+.subject-selector-search input:focus-visible { outline: none; }
+@media (max-width: 600px) { .subject-selector-toolbar { gap: 4px; } .subject-selector-categories { gap: 16px; width: 100%; justify-content: space-between; } .subject-selector-search { width: 100%; margin-top: 8px; } .subject-selector-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; } }

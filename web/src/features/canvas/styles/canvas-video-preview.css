@@ -1,0 +1,132 @@
+.canvas-node__video-host {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+.canvas-node__video-element {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.canvas-node__video-controls {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+  box-sizing: border-box;
+  padding: 24px 10px 7px;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(transparent, rgba(7, 8, 9, 0.72) 45%, rgba(7, 8, 9, 0.88));
+  color: #fff;
+  pointer-events: auto;
+  cursor: var(--app-cursor-default, default);
+}
+
+.canvas-node__video-controls-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+}
+
+.canvas-node__video-button {
+  display: inline-grid;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  cursor: var(--app-cursor-pointer, pointer);
+}
+
+.canvas-node__video-button:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.canvas-node__video-button:focus-visible,
+.canvas-node__video-range:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.canvas-node__video-time {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.canvas-node__video-range {
+  display: block;
+  min-width: 0;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  appearance: none;
+  background: transparent;
+  cursor: var(--app-cursor-pointer, pointer);
+  touch-action: none;
+}
+
+.canvas-node__video-progress {
+  width: 100%;
+}
+
+.canvas-node__video-volume {
+  flex: 0 1 56px;
+  width: 56px;
+  min-width: 32px;
+}
+
+.canvas-node__video-range::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(to right, #fff var(--canvas-video-range, 0%), rgba(255, 255, 255, 0.35) var(--canvas-video-range, 0%));
+}
+
+.canvas-node__video-range::-moz-range-track {
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(to right, #fff var(--canvas-video-range, 0%), rgba(255, 255, 255, 0.35) var(--canvas-video-range, 0%));
+}
+
+.canvas-node__video-range::-webkit-slider-thumb {
+  width: 9px;
+  height: 9px;
+  margin-top: -3px;
+  border: 0;
+  border-radius: 50%;
+  appearance: none;
+  background: #fff;
+}
+
+.canvas-node__video-range::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.canvas-node__video-range:disabled {
+  opacity: 0.45;
+  cursor: var(--app-cursor-default, default);
+}

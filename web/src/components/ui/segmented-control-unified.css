@@ -1,0 +1,75 @@
+html[data-theme] .segmented-control__item {
+  min-height: 42px;
+  padding: 0 16px;
+  border-color: color-mix(in srgb, var(--border) 90%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--panel) 100%, var(--panel-soft));
+  color: var(--text-control-soft);
+  font-size: var(--font-segment-size);
+  font-weight: var(--font-ui-weight);
+  letter-spacing: 0.002em;
+  transform: none;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, white 10%, transparent);
+}
+
+html[data-theme] .segmented-control-compact .segmented-control__item {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-size: var(--font-segment-compact-size);
+}
+
+html[data-theme] .segmented-control__item:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--primary) 30%, var(--border));
+  background: color-mix(in srgb, var(--panel) 100%, var(--panel-soft));
+  color: var(--text);
+}
+
+html[data-theme] .segmented-control__item[data-active="true"] {
+  transform: none;
+  border-color: color-mix(in srgb, var(--primary) 36%, var(--border));
+  background: color-mix(in srgb, var(--primary) 11%, var(--panel));
+  color: var(--text-control-strong);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 12%, transparent),
+    0 10px 22px color-mix(in srgb, var(--primary) 8%, transparent);
+}
+
+html[data-theme] .segmented-control__badge {
+  min-width: 1.2rem;
+  height: 1.2rem;
+  padding: 0 0.38rem;
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: color-mix(in srgb, var(--primary) 78%, var(--text));
+  font-size: 0.74rem;
+  font-weight: var(--font-ui-strong-weight);
+}
+
+html[data-theme] .segmented-control__item[data-active="true"] .segmented-control__badge {
+  background: color-mix(in srgb, var(--primary) 18%, transparent);
+  color: color-mix(in srgb, var(--primary) 82%, var(--text));
+}
+
+html[data-theme="dark"] .segmented-control__item {
+  border-color: rgba(255, 255, 255, 0.05);
+  background: linear-gradient(180deg, rgba(10, 15, 24, 0.98), rgba(8, 12, 19, 0.98));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+html[data-theme="dark"] .segmented-control__item:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--primary) 30%, rgba(255, 255, 255, 0.05));
+  background: linear-gradient(180deg, rgba(10, 15, 24, 0.98), rgba(8, 12, 19, 0.98));
+}
+
+html[data-theme="dark"] .segmented-control__item[data-active="true"] {
+  border-color: color-mix(in srgb, var(--primary) 36%, rgba(255, 255, 255, 0.05));
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--primary) 10%, rgba(10, 15, 24, 0.98)),
+    color-mix(in srgb, var(--primary) 5%, rgba(8, 12, 19, 0.98))
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 10px 22px color-mix(in srgb, var(--primary) 8%, transparent);
+}

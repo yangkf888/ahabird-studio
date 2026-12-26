@@ -1,0 +1,4485 @@
+{
+  "profiles": [
+    {
+      "request": {
+        "profileKey": "narrative.novel-outline-macro",
+        "revision": "builtin-novel-outline-macro-v3",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_outline_macro",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-outline-macro",
+        "revision": "builtin-novel-outline-macro-v3",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_outline_macro"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "2a6341788920d7968dad3fcd3a2385b5d7315bf3f4f68a099d600110adb3fa35",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-outline-macro",
+          "revision": "builtin-novel-outline-macro-v3",
+          "contentDigest": "2a6341788920d7968dad3fcd3a2385b5d7315bf3f4f68a099d600110adb3fa35",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "6e915d97cd0ad2b3128822b3b558403159d06a507f9c79f3e3433962a562759b",
+      "instructionBytes": 4775
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-production",
+        "revision": "builtin-novel-chapter-production-v1.2",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_plan",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-production",
+        "revision": "builtin-novel-chapter-production-v1.2",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_plan"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "db68678038a48c491f4a887b6aed098b3b3d8741ab2f9c1a6eef9ecb03eeb16a",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-production",
+          "revision": "builtin-novel-chapter-production-v1.2",
+          "contentDigest": "db68678038a48c491f4a887b6aed098b3b3d8741ab2f9c1a6eef9ecb03eeb16a",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "51e3db33bb0b88d1c6f0b1f5979801f977e3c8e1a50a708ff49a64166f9ea6da",
+      "instructionBytes": 6491
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-production",
+        "revision": "builtin-novel-chapter-production-v5",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_plan",
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-production",
+        "revision": "builtin-novel-chapter-production-v5",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_plan"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "ebe025e7c5ac1df35fabced556db452f1a9353995c0854e1521744b254f17a7c",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-production",
+          "revision": "builtin-novel-chapter-production-v5",
+          "contentDigest": "ebe025e7c5ac1df35fabced556db452f1a9353995c0854e1521744b254f17a7c",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "ca729fc876fb504387ce50fb4587fd3ce2c575e88f69bd35e59e1a6a41f0d595",
+      "instructionBytes": 7262
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-review",
+        "revision": "builtin-novel-chapter-review-v1.3",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_review",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-review",
+        "revision": "builtin-novel-chapter-review-v1.3",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_review"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "e739a5d8cb01794a551662835cdacbf052e22f4db69156cc1dcc20b36f74c887",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-review",
+          "revision": "builtin-novel-chapter-review-v1.3",
+          "contentDigest": "e739a5d8cb01794a551662835cdacbf052e22f4db69156cc1dcc20b36f74c887",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "12aac76a0345fdb8ed6ccd2c323b91307c9aad11be2ccebe9cca20cd1bc93698",
+      "instructionBytes": 6971
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-review",
+        "revision": "builtin-novel-chapter-review-v4",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_review",
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-review",
+        "revision": "builtin-novel-chapter-review-v4",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_review"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "b5f440ff2e2fa8c26bcdb6032bf73249681e0c20cd2ca2af013f389f128a5166",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-review",
+          "revision": "builtin-novel-chapter-review-v4",
+          "contentDigest": "b5f440ff2e2fa8c26bcdb6032bf73249681e0c20cd2ca2af013f389f128a5166",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "c977ddb90952aa92f181153e7aa47f79c83f3e50472d33c5981071ba0335455c",
+      "instructionBytes": 6519
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-bible",
+        "revision": "builtin-novel-bible-v3",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_bible",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-bible",
+        "revision": "builtin-novel-bible-v3",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_bible"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "6401878c8ebf2a7a937bb4c880c6218ec4997ea5742e5a1801d248673ab494c8",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-bible",
+          "revision": "builtin-novel-bible-v3",
+          "contentDigest": "6401878c8ebf2a7a937bb4c880c6218ec4997ea5742e5a1801d248673ab494c8",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "84a2fed6b6f5605a1f2d70a27f3ed507f4c4c09b2726cca30be3b7227516ad69",
+      "instructionBytes": 6312
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-outline-macro",
+        "revision": "builtin-novel-outline-macro-v4",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_outline_macro",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-outline-macro",
+        "revision": "builtin-novel-outline-macro-v4",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_outline_macro"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "530e8fd384d3b41c4dfae85381665a3e82b1b0308e4d080b11f646396f85e21c",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-outline-macro",
+          "revision": "builtin-novel-outline-macro-v4",
+          "contentDigest": "530e8fd384d3b41c4dfae85381665a3e82b1b0308e4d080b11f646396f85e21c",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "1e180456b68dcee4fe99d0ec30fe79d3204a36026edb1bc6e602dd177bab21a9",
+      "instructionBytes": 5022
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-outline-batch",
+        "revision": "builtin-novel-outline-batch-v1.1",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_outline_batch",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-outline-batch",
+        "revision": "builtin-novel-outline-batch-v1.1",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_outline_batch"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "276d704869b3ab942b870c59bee2f5a5927f420d34a0ca08b7d6253e8220fbef",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-outline-batch",
+          "revision": "builtin-novel-outline-batch-v1.1",
+          "contentDigest": "276d704869b3ab942b870c59bee2f5a5927f420d34a0ca08b7d6253e8220fbef",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "8897d8e274492629710ae316f734fcf1e434d25af56a6e1e15dcfbced807c22d",
+      "instructionBytes": 4833
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-outline-batch",
+        "revision": "builtin-novel-outline-batch-v3",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_outline_batch",
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-outline-batch",
+        "revision": "builtin-novel-outline-batch-v3",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_outline_batch"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "f3dfa24d53517dd17f3de3f4aa4362e17642f2b01865a8ef28b0f73e8fab082a",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-outline-batch",
+          "revision": "builtin-novel-outline-batch-v3",
+          "contentDigest": "f3dfa24d53517dd17f3de3f4aa4362e17642f2b01865a8ef28b0f73e8fab082a",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "9d86285dc6118ccdb94ffde529137159d1c3e1b9d153264ab859370c0f51cf7a",
+      "instructionBytes": 4835
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-outline-batch",
+        "revision": "builtin-novel-outline-batch-v4",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_outline_batch",
+        "inputSchemaVersion": 3,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-outline-batch",
+        "revision": "builtin-novel-outline-batch-v4",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_outline_batch"
+        ],
+        "inputSchemaVersion": 3,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "f2ff914deb0946593d075da17cda6313bd39a84a9f1ab8f45cc8a8fb959dd1ed",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-outline-batch",
+          "revision": "builtin-novel-outline-batch-v4",
+          "contentDigest": "f2ff914deb0946593d075da17cda6313bd39a84a9f1ab8f45cc8a8fb959dd1ed",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "4335fecc73c26ddadc8d9ff86b4f544d6376657ac1774a25407e3528f7f5d6a5",
+      "instructionBytes": 5093
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-production",
+        "revision": "builtin-novel-chapter-production-v1.3",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_plan",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-production",
+        "revision": "builtin-novel-chapter-production-v1.3",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_plan"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "b2fdd1f0723abdd521ba30049725995c315bb5f3812bc547b2be8520c42036cc",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-production",
+          "revision": "builtin-novel-chapter-production-v1.3",
+          "contentDigest": "b2fdd1f0723abdd521ba30049725995c315bb5f3812bc547b2be8520c42036cc",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "7f2e136a73a1d4df87d16d72d00b42128bc7bd0b48c0b7da5c50ba893c4dea14",
+      "instructionBytes": 6935
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-production",
+        "revision": "builtin-novel-chapter-production-v6",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_plan",
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-production",
+        "revision": "builtin-novel-chapter-production-v6",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_plan"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "fa31b97a358fabddab8c43ea80e063056916aa75b16263d94cefe2276488de59",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-production",
+          "revision": "builtin-novel-chapter-production-v6",
+          "contentDigest": "fa31b97a358fabddab8c43ea80e063056916aa75b16263d94cefe2276488de59",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "e14b135c8ba3e3238b5f1927f44bf6aea54f25a1bcaa1106426fe872faa78d66",
+      "instructionBytes": 7706
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-prose",
+        "revision": "builtin-novel-chapter-prose-v1.4",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_draft",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-prose",
+        "revision": "builtin-novel-chapter-prose-v1.4",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_draft"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "7c6471162be001a1b12485fe3a4ce39e6d6a8b3c0d1556398e30206cb0df1ab9",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-prose",
+          "revision": "builtin-novel-chapter-prose-v1.4",
+          "contentDigest": "7c6471162be001a1b12485fe3a4ce39e6d6a8b3c0d1556398e30206cb0df1ab9",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "2d18ee7bbd4e9eceb8f90c11763afdcc489a4bdcde575f3ffcf915dd88dc0512",
+      "instructionBytes": 7996
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-prose",
+        "revision": "builtin-novel-chapter-prose-v6",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_draft",
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-prose",
+        "revision": "builtin-novel-chapter-prose-v6",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_draft"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "6065c9df2991f1fc6287fa7f5646634ab907b366db8cb378b88f91b3d3c5da67",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-prose",
+          "revision": "builtin-novel-chapter-prose-v6",
+          "contentDigest": "6065c9df2991f1fc6287fa7f5646634ab907b366db8cb378b88f91b3d3c5da67",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "38166d01931381432be90637a7780c6d52afee0c8d85f7c73be4be30ffb28845",
+      "instructionBytes": 8097
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-review",
+        "revision": "builtin-novel-chapter-review-v1.4",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_review",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-review",
+        "revision": "builtin-novel-chapter-review-v1.4",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_review"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "9ca36a5e1aa12b6947546218d8631aa3c786c050a0066d44e737ac4ec06641d7",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-review",
+          "revision": "builtin-novel-chapter-review-v1.4",
+          "contentDigest": "9ca36a5e1aa12b6947546218d8631aa3c786c050a0066d44e737ac4ec06641d7",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "7f4022b3e3a5862d6ad1e5837e4955518555ca4928bba9cb7814b8e481524a95",
+      "instructionBytes": 8313
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-review",
+        "revision": "builtin-novel-chapter-review-v5",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_review",
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-review",
+        "revision": "builtin-novel-chapter-review-v5",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_review"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "472a4cc6b8e39816a2ef3d482dab0692a17caeaec731e6ee31b015449a5fe797",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-review",
+          "revision": "builtin-novel-chapter-review-v5",
+          "contentDigest": "472a4cc6b8e39816a2ef3d482dab0692a17caeaec731e6ee31b015449a5fe797",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "53733035f1bff26b8f2ee32b00a18ef394717e54930f81ed69b8bdd9526aeeaa",
+      "instructionBytes": 7861
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-revision",
+        "revision": "builtin-novel-chapter-revision-v1.4",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_revision",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-revision",
+        "revision": "builtin-novel-chapter-revision-v1.4",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_revision"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "85207c85cb75341a5aa04ab78c3d9092027df9390080488c2da828bc07909e91",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-revision",
+          "revision": "builtin-novel-chapter-revision-v1.4",
+          "contentDigest": "85207c85cb75341a5aa04ab78c3d9092027df9390080488c2da828bc07909e91",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "171f7f69697559e495edf8adc30ebcc8f44c3e5dfc8f8d2c93a5bced54f39c4a",
+      "instructionBytes": 6996
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-revision",
+        "revision": "builtin-novel-chapter-revision-v6",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_revision",
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-revision",
+        "revision": "builtin-novel-chapter-revision-v6",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_revision"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "0b9326f16d7fa15d10ce00ccaf851d467ab159d8a1c687fe79025aaa68bf6f43",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-revision",
+          "revision": "builtin-novel-chapter-revision-v6",
+          "contentDigest": "0b9326f16d7fa15d10ce00ccaf851d467ab159d8a1c687fe79025aaa68bf6f43",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "ad57dc51c9bd712d583702ec8c4836514f68956374a17f7b0b10e3951ffb6845",
+      "instructionBytes": 7157
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-memory",
+        "revision": "builtin-novel-chapter-memory-v2",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_memory",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-memory",
+        "revision": "builtin-novel-chapter-memory-v2",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_memory"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "04cdb316b52b0885253d1c3d2296fa21a7ad18a032ec74f038b7b352f3c3b803",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-memory",
+          "revision": "builtin-novel-chapter-memory-v2",
+          "contentDigest": "04cdb316b52b0885253d1c3d2296fa21a7ad18a032ec74f038b7b352f3c3b803",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "8a59cb077242bd689c8b938afc8c9617dd025917fba940aea75bd51b11d564b4",
+      "instructionBytes": 3051
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-bible",
+        "revision": "builtin-novel-bible-v4",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_bible",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-bible",
+        "revision": "builtin-novel-bible-v4",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_bible"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "2ffffb3ad073a5275c42fa9d43b09db8ebb61effa4e401730e8a500056d0ff9d",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-bible",
+          "revision": "builtin-novel-bible-v4",
+          "contentDigest": "2ffffb3ad073a5275c42fa9d43b09db8ebb61effa4e401730e8a500056d0ff9d",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "251f6549eac7c21e6f45085d6e651d8c86b9390a04495f1b609c3f6e7b1b5899",
+      "instructionBytes": 8129
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-outline-macro",
+        "revision": "builtin-novel-outline-macro-v5",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_outline_macro",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-outline-macro",
+        "revision": "builtin-novel-outline-macro-v5",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_outline_macro"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "7bf9082cfd45cd2ed071f48adba6a88a74d02b0627b0d61728803081b62e066b",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-outline-macro",
+          "revision": "builtin-novel-outline-macro-v5",
+          "contentDigest": "7bf9082cfd45cd2ed071f48adba6a88a74d02b0627b0d61728803081b62e066b",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "d6cc594d2b952d6839a7a6fbe929a77175e21fc5daaa066f4d64d2dc664d6aa6",
+      "instructionBytes": 7286
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-outline-batch",
+        "revision": "builtin-novel-outline-batch-v1.2",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_outline_batch",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-outline-batch",
+        "revision": "builtin-novel-outline-batch-v1.2",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_outline_batch"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "d12876d26f8fdfa62653fdd97c25b026cf17b78acd5ef295c5d356a9e64b7c5c",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-outline-batch",
+          "revision": "builtin-novel-outline-batch-v1.2",
+          "contentDigest": "d12876d26f8fdfa62653fdd97c25b026cf17b78acd5ef295c5d356a9e64b7c5c",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "f0105f5d7e68bf532540542f6e41a5b6bc5c18e691d0d131efe0a87b6fa4d25e",
+      "instructionBytes": 7206
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-outline-batch",
+        "revision": "builtin-novel-outline-batch-v3.1",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_outline_batch",
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-outline-batch",
+        "revision": "builtin-novel-outline-batch-v3.1",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_outline_batch"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "82bddad7ec4b771ae60f628c7d9a31b6e19fa63166824c931dd3decc99f6b286",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-outline-batch",
+          "revision": "builtin-novel-outline-batch-v3.1",
+          "contentDigest": "82bddad7ec4b771ae60f628c7d9a31b6e19fa63166824c931dd3decc99f6b286",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "c9a4347b82690e071c8f36a9649a40d2d18402e00d02a892881030bc42db4ed5",
+      "instructionBytes": 7208
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-outline-batch",
+        "revision": "builtin-novel-outline-batch-v5",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_outline_batch",
+        "inputSchemaVersion": 3,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-outline-batch",
+        "revision": "builtin-novel-outline-batch-v5",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_outline_batch"
+        ],
+        "inputSchemaVersion": 3,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "829107c86c7dfba6be6739f7392c7737d00d947a50f991698ef67c0e3f973ef2",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-outline-batch",
+          "revision": "builtin-novel-outline-batch-v5",
+          "contentDigest": "829107c86c7dfba6be6739f7392c7737d00d947a50f991698ef67c0e3f973ef2",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "d0dd972355fd5bf01ef7981e871f0193c69699676cba0838b954f6f97bf88dba",
+      "instructionBytes": 7466
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-production",
+        "revision": "builtin-novel-chapter-production-v1.4",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_plan",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-production",
+        "revision": "builtin-novel-chapter-production-v1.4",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_plan"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "4463df750935d25ab1a1831ef2ab91364252a60165ec41d2d8f41b3a041f570e",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-production",
+          "revision": "builtin-novel-chapter-production-v1.4",
+          "contentDigest": "4463df750935d25ab1a1831ef2ab91364252a60165ec41d2d8f41b3a041f570e",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "f7c9edf5e51d3b29b56527f689294e4417af1b12cb8b16a96cc47a3601dfe0ee",
+      "instructionBytes": 8795
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-production",
+        "revision": "builtin-novel-chapter-production-v7",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_plan",
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-production",
+        "revision": "builtin-novel-chapter-production-v7",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_plan"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "16468a8caed6bd164474980767e120546a1c75ec71621aecba0c1aa2b1e16ed3",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-production",
+          "revision": "builtin-novel-chapter-production-v7",
+          "contentDigest": "16468a8caed6bd164474980767e120546a1c75ec71621aecba0c1aa2b1e16ed3",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "921bdd765a96b9b896c1ca936237980036e82c552dbb4a7cc05ac240ee22d839",
+      "instructionBytes": 9566
+    },
+    {
+      "request": {
+        "profileKey": "narrative.storyboard-shot",
+        "revision": "builtin-narrative-shot-v1.4.0",
+        "ownerKind": "storyboard_shot_extraction",
+        "inputKind": "canonical_subject_plan",
+        "inputSchemaVersion": 2,
+        "resultKind": "storyboard_shot_extraction",
+        "resultSchemaVersion": 2,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.storyboard-shot",
+        "revision": "builtin-narrative-shot-v1.4.0",
+        "status": "active",
+        "ownerKind": "storyboard_shot_extraction",
+        "inputKinds": [
+          "canonical_subject_plan"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "storyboard_shot_extraction",
+        "resultSchemaVersion": 2,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "c9e0f119aa6ae7197f56a37fa479f89d97bc3a43fb6ca65074ee3b8a01cabef7",
+        "executionSnapshot": {
+          "profileKey": "narrative.storyboard-shot",
+          "revision": "builtin-narrative-shot-v1.4.0",
+          "contentDigest": "c9e0f119aa6ae7197f56a37fa479f89d97bc3a43fb6ca65074ee3b8a01cabef7",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "585defaa7b8e31079d01cd4c29aa672e7f354d633a648cbbf12e30f03ab39f9d",
+      "instructionBytes": 21501
+    },
+    {
+      "request": {
+        "profileKey": "narrative.storyboard-shot",
+        "revision": "builtin-narrative-shot-v1.5.0",
+        "ownerKind": "storyboard_shot_extraction",
+        "inputKind": "canonical_subject_plan",
+        "inputSchemaVersion": 2,
+        "resultKind": "storyboard_shot_extraction",
+        "resultSchemaVersion": 2,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.storyboard-shot",
+        "revision": "builtin-narrative-shot-v1.5.0",
+        "status": "active",
+        "ownerKind": "storyboard_shot_extraction",
+        "inputKinds": [
+          "canonical_subject_plan"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "storyboard_shot_extraction",
+        "resultSchemaVersion": 2,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "31b11e700f3b6860219f4a911a09e1d1e0b3451107cf84702ea6af1e2904ccde",
+        "executionSnapshot": {
+          "profileKey": "narrative.storyboard-shot",
+          "revision": "builtin-narrative-shot-v1.5.0",
+          "contentDigest": "31b11e700f3b6860219f4a911a09e1d1e0b3451107cf84702ea6af1e2904ccde",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "518f33deb5b6ce8a2a461a9a666b2eb83aca874dbeb17bf70de0e7e2daf2f5b5",
+      "instructionBytes": 28000
+    },
+    {
+      "request": {
+        "profileKey": "narrative.storyboard-shot",
+        "revision": "builtin-narrative-shot-v1.6.0",
+        "ownerKind": "storyboard_shot_extraction",
+        "inputKind": "canonical_subject_plan",
+        "inputSchemaVersion": 2,
+        "resultKind": "storyboard_shot_extraction",
+        "resultSchemaVersion": 2,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.storyboard-shot",
+        "revision": "builtin-narrative-shot-v1.6.0",
+        "status": "active",
+        "ownerKind": "storyboard_shot_extraction",
+        "inputKinds": [
+          "canonical_subject_plan"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "storyboard_shot_extraction",
+        "resultSchemaVersion": 2,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "ed63363bfa1200cec820f710990ccee12a2fb171a2aae9b9ec5bc0a6d0bea372",
+        "executionSnapshot": {
+          "profileKey": "narrative.storyboard-shot",
+          "revision": "builtin-narrative-shot-v1.6.0",
+          "contentDigest": "ed63363bfa1200cec820f710990ccee12a2fb171a2aae9b9ec5bc0a6d0bea372",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "b33d18b52487096c8c2b63f8f96178721e04cd4e4763eca340f2d72e6b7f5762",
+      "instructionBytes": 37523
+    },
+    {
+      "request": {
+        "profileKey": "narrative.storyboard-shot",
+        "revision": "builtin-narrative-shot-v1.7.0",
+        "ownerKind": "storyboard_shot_extraction",
+        "inputKind": "canonical_subject_plan",
+        "inputSchemaVersion": 2,
+        "resultKind": "storyboard_shot_extraction",
+        "resultSchemaVersion": 2,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.storyboard-shot",
+        "revision": "builtin-narrative-shot-v1.7.0",
+        "status": "active",
+        "ownerKind": "storyboard_shot_extraction",
+        "inputKinds": [
+          "canonical_subject_plan"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "storyboard_shot_extraction",
+        "resultSchemaVersion": 2,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "9dc274fed1e4969a8ad8059611dd6d11026d4d785179851d0b517189da77c685",
+        "executionSnapshot": {
+          "profileKey": "narrative.storyboard-shot",
+          "revision": "builtin-narrative-shot-v1.7.0",
+          "contentDigest": "9dc274fed1e4969a8ad8059611dd6d11026d4d785179851d0b517189da77c685",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "cb26ccca6a1d39620f8f4d5a9c3c824216f2936e84b1b192d986cafea3f0e44f",
+      "instructionBytes": 45679
+    },
+    {
+      "request": {
+        "profileKey": "narrative.storyboard-shot",
+        "revision": "builtin-narrative-shot-v1.8.0",
+        "ownerKind": "storyboard_shot_extraction",
+        "inputKind": "canonical_subject_plan",
+        "inputSchemaVersion": 2,
+        "resultKind": "storyboard_shot_extraction",
+        "resultSchemaVersion": 2,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.storyboard-shot",
+        "revision": "builtin-narrative-shot-v1.8.0",
+        "status": "active",
+        "ownerKind": "storyboard_shot_extraction",
+        "inputKinds": [
+          "canonical_subject_plan"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "storyboard_shot_extraction",
+        "resultSchemaVersion": 2,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "51b750ea237e07c28406bfe51d36bfc3ebaf8f5ffa4999e8fcb54a0bb9d884cf",
+        "executionSnapshot": {
+          "profileKey": "narrative.storyboard-shot",
+          "revision": "builtin-narrative-shot-v1.8.0",
+          "contentDigest": "51b750ea237e07c28406bfe51d36bfc3ebaf8f5ffa4999e8fcb54a0bb9d884cf",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "be0cc52a8ae16fe4b0cbc741ad36d2602b73708518c6c0840a72ce8cd3bdb21a",
+      "instructionBytes": 48983
+    },
+    {
+      "request": {
+        "profileKey": "narrative.storyboard-shot",
+        "revision": "builtin-narrative-shot-v1.9.0",
+        "ownerKind": "storyboard_shot_extraction",
+        "inputKind": "canonical_subject_plan",
+        "inputSchemaVersion": 2,
+        "resultKind": "storyboard_shot_extraction",
+        "resultSchemaVersion": 2,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.storyboard-shot",
+        "revision": "builtin-narrative-shot-v1.9.0",
+        "status": "active",
+        "ownerKind": "storyboard_shot_extraction",
+        "inputKinds": [
+          "canonical_subject_plan"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "storyboard_shot_extraction",
+        "resultSchemaVersion": 2,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "095f789d3f1bd261a499987352dee606fd965152c620aac9a1a285941f035c80",
+        "executionSnapshot": {
+          "profileKey": "narrative.storyboard-shot",
+          "revision": "builtin-narrative-shot-v1.9.0",
+          "contentDigest": "095f789d3f1bd261a499987352dee606fd965152c620aac9a1a285941f035c80",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "9476f19e676153007497e617fb7d16730b57a2c8cfc84b660503d1dfee5d061a",
+      "instructionBytes": 50199
+    },
+    {
+      "request": {
+        "profileKey": "narrative.storyboard-subject",
+        "revision": "builtin-narrative-subject-v1.7.1",
+        "ownerKind": "storyboard_subject_extraction",
+        "inputKind": "canonical_script",
+        "inputSchemaVersion": 2,
+        "resultKind": "storyboard_subject_extraction",
+        "resultSchemaVersion": 2,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.storyboard-subject",
+        "revision": "builtin-narrative-subject-v1.7.1",
+        "status": "active",
+        "ownerKind": "storyboard_subject_extraction",
+        "inputKinds": [
+          "canonical_script"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "storyboard_subject_extraction",
+        "resultSchemaVersion": 2,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "eb5731603f7ed9bf6537645ade908b52916a00fc8a9b07b890a7603f91a97f06",
+        "executionSnapshot": {
+          "profileKey": "narrative.storyboard-subject",
+          "revision": "builtin-narrative-subject-v1.7.1",
+          "contentDigest": "eb5731603f7ed9bf6537645ade908b52916a00fc8a9b07b890a7603f91a97f06",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "ae4bc76771be9630e92c65276f8e61b8a82a00e1ee5e16fd86ade80f53726e6a",
+      "instructionBytes": 28976
+    },
+    {
+      "request": {
+        "profileKey": "narrative.storyboard-subject",
+        "revision": "builtin-narrative-subject-v1.8.0",
+        "ownerKind": "storyboard_subject_extraction",
+        "inputKind": "canonical_script",
+        "inputSchemaVersion": 2,
+        "resultKind": "storyboard_subject_extraction",
+        "resultSchemaVersion": 2,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.storyboard-subject",
+        "revision": "builtin-narrative-subject-v1.8.0",
+        "status": "active",
+        "ownerKind": "storyboard_subject_extraction",
+        "inputKinds": [
+          "canonical_script"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "storyboard_subject_extraction",
+        "resultSchemaVersion": 2,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "62852352347c01485734a9bbc959b32216f3c31a84cd9f19d3c28c8ceae6db25",
+        "executionSnapshot": {
+          "profileKey": "narrative.storyboard-subject",
+          "revision": "builtin-narrative-subject-v1.8.0",
+          "contentDigest": "62852352347c01485734a9bbc959b32216f3c31a84cd9f19d3c28c8ceae6db25",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "bf33f23032121d65e7fa347adbf18df78c16a97433f03a1831c41ebdfdb94806",
+      "instructionBytes": 31228
+    },
+    {
+      "request": {
+        "profileKey": "narrative.storyboard-subject",
+        "revision": "builtin-narrative-subject-v1.9.0",
+        "ownerKind": "storyboard_subject_extraction",
+        "inputKind": "canonical_script",
+        "inputSchemaVersion": 2,
+        "resultKind": "storyboard_subject_extraction",
+        "resultSchemaVersion": 2,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.storyboard-subject",
+        "revision": "builtin-narrative-subject-v1.9.0",
+        "status": "active",
+        "ownerKind": "storyboard_subject_extraction",
+        "inputKinds": [
+          "canonical_script"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "storyboard_subject_extraction",
+        "resultSchemaVersion": 2,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "9b9652c4b875c51d38044785acbe2afa096f49e30060f7d3e29986772d8b1f4a",
+        "executionSnapshot": {
+          "profileKey": "narrative.storyboard-subject",
+          "revision": "builtin-narrative-subject-v1.9.0",
+          "contentDigest": "9b9652c4b875c51d38044785acbe2afa096f49e30060f7d3e29986772d8b1f4a",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "067c38ed883584af0aae166848b587359863058f589077bd5af2356c306ea148",
+      "instructionBytes": 32555
+    },
+    {
+      "request": {
+        "profileKey": "narrative.storyboard-script",
+        "revision": "builtin-narrative-script-v1.5.0",
+        "ownerKind": "storyboard_script_extraction",
+        "inputKind": "adaptation_episode",
+        "inputSchemaVersion": 2,
+        "resultKind": "storyboard_script_extraction",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.storyboard-script",
+        "revision": "builtin-narrative-script-v1.5.0",
+        "status": "active",
+        "ownerKind": "storyboard_script_extraction",
+        "inputKinds": [
+          "adaptation_episode"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "storyboard_script_extraction",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "2ab15306207cb0c5cea08d449b98474bc8fb5c2fac4b1c34f460ad5046942f06",
+        "executionSnapshot": {
+          "profileKey": "narrative.storyboard-script",
+          "revision": "builtin-narrative-script-v1.5.0",
+          "contentDigest": "2ab15306207cb0c5cea08d449b98474bc8fb5c2fac4b1c34f460ad5046942f06",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "8b902eefc23ab7e96d40e7da2699b5b1cddaf313f4b1b2cc4b124c2ceabab6e1",
+      "instructionBytes": 7231
+    },
+    {
+      "request": {
+        "profileKey": "narrative.storyboard-script",
+        "revision": "builtin-narrative-script-v1.5.2",
+        "ownerKind": "storyboard_script_extraction",
+        "inputKind": "adaptation_episode",
+        "inputSchemaVersion": 2,
+        "resultKind": "storyboard_script_extraction",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.storyboard-script",
+        "revision": "builtin-narrative-script-v1.5.2",
+        "status": "active",
+        "ownerKind": "storyboard_script_extraction",
+        "inputKinds": [
+          "adaptation_episode"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "storyboard_script_extraction",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "1cdbd129293cfb663df866bb398cb65b721b30bc1d355a71fbad922499410df6",
+        "executionSnapshot": {
+          "profileKey": "narrative.storyboard-script",
+          "revision": "builtin-narrative-script-v1.5.2",
+          "contentDigest": "1cdbd129293cfb663df866bb398cb65b721b30bc1d355a71fbad922499410df6",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "fedfe0eb68cdeb68838f602be75edfa3a2b37d67baa72b45884966f68153c772",
+      "instructionBytes": 9028
+    },
+    {
+      "request": {
+        "profileKey": "narrative.storyboard-script",
+        "revision": "builtin-narrative-script-v1.6.0",
+        "ownerKind": "storyboard_script_extraction",
+        "inputKind": "adaptation_episode",
+        "inputSchemaVersion": 2,
+        "resultKind": "storyboard_script_extraction",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.storyboard-script",
+        "revision": "builtin-narrative-script-v1.6.0",
+        "status": "active",
+        "ownerKind": "storyboard_script_extraction",
+        "inputKinds": [
+          "adaptation_episode"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "storyboard_script_extraction",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "479dc1f4447357f402cdd90693e37cf1c12100c733018445bc95c2e80b98236a",
+        "executionSnapshot": {
+          "profileKey": "narrative.storyboard-script",
+          "revision": "builtin-narrative-script-v1.6.0",
+          "contentDigest": "479dc1f4447357f402cdd90693e37cf1c12100c733018445bc95c2e80b98236a",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "d86ea7b94531f5b638c07fadc43b3b54f104bdca485303faa85ec8f7bc4a8135",
+      "instructionBytes": 11224
+    },
+    {
+      "request": {
+        "profileKey": "narrative.storyboard-script",
+        "revision": "builtin-narrative-script-v1.7.0",
+        "ownerKind": "storyboard_script_extraction",
+        "inputKind": "adaptation_episode",
+        "inputSchemaVersion": 2,
+        "resultKind": "storyboard_script_extraction",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.storyboard-script",
+        "revision": "builtin-narrative-script-v1.7.0",
+        "status": "active",
+        "ownerKind": "storyboard_script_extraction",
+        "inputKinds": [
+          "adaptation_episode"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "storyboard_script_extraction",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "2be87e507390eb0a36a5b5140612e929402ba2fc5a07782f346cdcf9358ec0ff",
+        "executionSnapshot": {
+          "profileKey": "narrative.storyboard-script",
+          "revision": "builtin-narrative-script-v1.7.0",
+          "contentDigest": "2be87e507390eb0a36a5b5140612e929402ba2fc5a07782f346cdcf9358ec0ff",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "c2c93270d66cf641f0ae6ad23459538e317b79244cd510c7698fc94b87d429e8",
+      "instructionBytes": 14607
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-outline-batch",
+        "revision": "builtin-novel-outline-batch-v2",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_outline_batch",
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-outline-batch",
+        "revision": "builtin-novel-outline-batch-v2",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_outline_batch"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "ad1e2e21554dc889343cba2a09d063d3d343bccd31cbb886944cd405c5886e20",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-outline-batch",
+          "revision": "builtin-novel-outline-batch-v2",
+          "contentDigest": "ad1e2e21554dc889343cba2a09d063d3d343bccd31cbb886944cd405c5886e20",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "5f3122c0f277a941987bb448d3f6958cfa01fb0759521a98a5159d4bc7bb22a5",
+      "instructionBytes": 2140
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-production",
+        "revision": "builtin-novel-chapter-production-v4",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_plan",
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-production",
+        "revision": "builtin-novel-chapter-production-v4",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_plan"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "0f3765eb01be53b4e539f8ba03bb10faf569edd21bd47cc36cf3d22f0a9aa1b3",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-production",
+          "revision": "builtin-novel-chapter-production-v4",
+          "contentDigest": "0f3765eb01be53b4e539f8ba03bb10faf569edd21bd47cc36cf3d22f0a9aa1b3",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "bdbb0f4591bb2ba2b569c8d12cfc29d09e7c81f6c410ab9ce96b14dc2895c5ac",
+      "instructionBytes": 4782
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-production",
+        "revision": "builtin-novel-chapter-production-v3",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_plan",
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-production",
+        "revision": "builtin-novel-chapter-production-v3",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_plan"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "81e78b3c7ea829afb9e856466db28d0916fc6ff811cb3f6f4b89c518cf41b73a",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-production",
+          "revision": "builtin-novel-chapter-production-v3",
+          "contentDigest": "81e78b3c7ea829afb9e856466db28d0916fc6ff811cb3f6f4b89c518cf41b73a",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "2d7e024b4131e6cbfda67d4e483896b30d799fb6d230cf5b52cb8624f6ae6ae2",
+      "instructionBytes": 4166
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-prose",
+        "revision": "builtin-novel-chapter-prose-v5",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_draft",
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-prose",
+        "revision": "builtin-novel-chapter-prose-v5",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_draft"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "d06eaa572d0c3d695658c85be760c16e5a2ae6a41d923dffb005041bac99d850",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-prose",
+          "revision": "builtin-novel-chapter-prose-v5",
+          "contentDigest": "d06eaa572d0c3d695658c85be760c16e5a2ae6a41d923dffb005041bac99d850",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "f666ac83748881a16a2e5dbd2893a215c81a8609a80cc46e99f79ea7b145e1e3",
+      "instructionBytes": 5521
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-review",
+        "revision": "builtin-novel-chapter-review-v3",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_review",
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-review",
+        "revision": "builtin-novel-chapter-review-v3",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_review"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "56aced4827ce3b8d3a0918dab0c48344af7b7c76c3f731f1fe58a3e7052dc138",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-review",
+          "revision": "builtin-novel-chapter-review-v3",
+          "contentDigest": "56aced4827ce3b8d3a0918dab0c48344af7b7c76c3f731f1fe58a3e7052dc138",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "7fe20e0c0708cdb3806a5bf2fdb0b6ca249a979ecc2eedf25ededec6cd003b59",
+      "instructionBytes": 3950
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-revision",
+        "revision": "builtin-novel-chapter-revision-v5",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_revision",
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-revision",
+        "revision": "builtin-novel-chapter-revision-v5",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_revision"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "23cc5e9371831ad664b5a41c229cb5db902713fd945a193ed81fb3a803b63c70",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-revision",
+          "revision": "builtin-novel-chapter-revision-v5",
+          "contentDigest": "23cc5e9371831ad664b5a41c229cb5db902713fd945a193ed81fb3a803b63c70",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "8cb00f12eb5fce4950bda34f43bebe725133212cb1007fe19f999bb38f0b91fc",
+      "instructionBytes": 5387
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-prose",
+        "revision": "builtin-novel-chapter-prose-v3",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_draft",
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-prose",
+        "revision": "builtin-novel-chapter-prose-v3",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_draft"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "729c77d69fbb4da379f746035f042bdf28ab530174bc17fca29ac3c7880f3c82",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-prose",
+          "revision": "builtin-novel-chapter-prose-v3",
+          "contentDigest": "729c77d69fbb4da379f746035f042bdf28ab530174bc17fca29ac3c7880f3c82",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "4051c0adb145ed64f254ab1bce3950d4e477b22a8085475dea0e1eff2b8f52c6",
+      "instructionBytes": 5128
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-prose",
+        "revision": "builtin-novel-chapter-prose-v4",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_draft",
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-prose",
+        "revision": "builtin-novel-chapter-prose-v4",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_draft"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "9928dceebe8ca6188fb9cfc0bc4fb49fee5f56ecef5c374f0143673283a26268",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-prose",
+          "revision": "builtin-novel-chapter-prose-v4",
+          "contentDigest": "9928dceebe8ca6188fb9cfc0bc4fb49fee5f56ecef5c374f0143673283a26268",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "9be12bba6440badb21a38b9d410419e7d2c517b05c2df9c5ef304ee8bf38837d",
+      "instructionBytes": 5066
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-revision",
+        "revision": "builtin-novel-chapter-revision-v3",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_revision",
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-revision",
+        "revision": "builtin-novel-chapter-revision-v3",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_revision"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "210a3311ae1f4a328e422a2409e1442afd601aa3ecebf0ebcf14bac3bcd6df8a",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-revision",
+          "revision": "builtin-novel-chapter-revision-v3",
+          "contentDigest": "210a3311ae1f4a328e422a2409e1442afd601aa3ecebf0ebcf14bac3bcd6df8a",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "0d30bee234ed6de4db6d20865ad0d0c769d64e28085ea59abfac4503f849ad90",
+      "instructionBytes": 5374
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-revision",
+        "revision": "builtin-novel-chapter-revision-v4",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_revision",
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-revision",
+        "revision": "builtin-novel-chapter-revision-v4",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_revision"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "5bbcd800cac9483fbba35392d7986fe4b7d7228b861a7a31ee72e895a7a2c081",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-revision",
+          "revision": "builtin-novel-chapter-revision-v4",
+          "contentDigest": "5bbcd800cac9483fbba35392d7986fe4b7d7228b861a7a31ee72e895a7a2c081",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "6e5832ac6b9dc757f07cb08fc7e492cf62426778d93aa0e6735155160f30c3dd",
+      "instructionBytes": 5165
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-production",
+        "revision": "builtin-novel-chapter-production-v2",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_plan",
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-production",
+        "revision": "builtin-novel-chapter-production-v2",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_plan"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "c6f45cfbd3a3604bd7588bd090f6ddbe340ced19c8e6790001ef254e327b23e7",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-production",
+          "revision": "builtin-novel-chapter-production-v2",
+          "contentDigest": "c6f45cfbd3a3604bd7588bd090f6ddbe340ced19c8e6790001ef254e327b23e7",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "bf3aabb5319d54171ff4ce4f5c8a4fb8ebf1cf34d572d8f344a962731a675fc3",
+      "instructionBytes": 3434
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-prose",
+        "revision": "builtin-novel-chapter-prose-v2",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_draft",
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-prose",
+        "revision": "builtin-novel-chapter-prose-v2",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_draft"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "2ec610dba0b4618ab48cf4d34189d96cfeffda6cd2eb57ccc47e30f919931290",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-prose",
+          "revision": "builtin-novel-chapter-prose-v2",
+          "contentDigest": "2ec610dba0b4618ab48cf4d34189d96cfeffda6cd2eb57ccc47e30f919931290",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "45697a722e2ce5087f2de8455c59c362cdf2be3498bc852211040d9df1434119",
+      "instructionBytes": 4642
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-review",
+        "revision": "builtin-novel-chapter-review-v2",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_review",
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-review",
+        "revision": "builtin-novel-chapter-review-v2",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_review"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "2895516b3ffb6d2e6f97f762ad7dfdbf052aaddca40c97ba355af8381f90884d",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-review",
+          "revision": "builtin-novel-chapter-review-v2",
+          "contentDigest": "2895516b3ffb6d2e6f97f762ad7dfdbf052aaddca40c97ba355af8381f90884d",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "792c58e10ed8e234eca91b113aa5cf9086e5230679d9847ad06abeee5d769f45",
+      "instructionBytes": 3466
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-revision",
+        "revision": "builtin-novel-chapter-revision-v2",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_revision",
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-revision",
+        "revision": "builtin-novel-chapter-revision-v2",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_revision"
+        ],
+        "inputSchemaVersion": 2,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "b793ffdb5d8066ecd4585042eb85ada68b689a46a44df7369d29df8c31355c41",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-revision",
+          "revision": "builtin-novel-chapter-revision-v2",
+          "contentDigest": "b793ffdb5d8066ecd4585042eb85ada68b689a46a44df7369d29df8c31355c41",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "16537852638c7ec671a156bad6ff9705a1ce992b5dfc70f04f9d979d53abda12",
+      "instructionBytes": 4643
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-memory",
+        "revision": "builtin-novel-chapter-memory-v1",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_memory",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-memory",
+        "revision": "builtin-novel-chapter-memory-v1",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_memory"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "5544cedfade30e6e1b0801783780e43ecda945c41700ef4c736eef5cd42dc931",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-memory",
+          "revision": "builtin-novel-chapter-memory-v1",
+          "contentDigest": "5544cedfade30e6e1b0801783780e43ecda945c41700ef4c736eef5cd42dc931",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "b0f36400a1d90bf22a2354c3de31c2810ac48ea5a3457e186059b86c480fe72a",
+      "instructionBytes": 1926
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-revision",
+        "revision": "builtin-novel-chapter-revision-v1",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_revision",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-revision",
+        "revision": "builtin-novel-chapter-revision-v1",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_revision"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "2d1b7e72e0a2bbf3585431a7cc029c0fbb82542cfe89563de950ed2a103a736d",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-revision",
+          "revision": "builtin-novel-chapter-revision-v1",
+          "contentDigest": "2d1b7e72e0a2bbf3585431a7cc029c0fbb82542cfe89563de950ed2a103a736d",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "874b3e034a6936a08820ce98785956b3b9bd053ad5f3c905ceb9ad44750f562f",
+      "instructionBytes": 4482
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-revision",
+        "revision": "builtin-novel-chapter-revision-v1.1",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_revision",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-revision",
+        "revision": "builtin-novel-chapter-revision-v1.1",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_revision"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "6da719e6815e64a0505f72e0b4a75827d7a4248ee2bef6005b9157e77a8837d7",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-revision",
+          "revision": "builtin-novel-chapter-revision-v1.1",
+          "contentDigest": "6da719e6815e64a0505f72e0b4a75827d7a4248ee2bef6005b9157e77a8837d7",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "bee76be97c6bc19f37aa7f0c2080c4712d0a235700f2fcd90fa23cc26005b9d6",
+      "instructionBytes": 5213
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-revision",
+        "revision": "builtin-novel-chapter-revision-v1.2",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_revision",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-revision",
+        "revision": "builtin-novel-chapter-revision-v1.2",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_revision"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "6b753886beca335dcbeb0003189a3ebf8d5a5a634c81428489b55abae6a37d9d",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-revision",
+          "revision": "builtin-novel-chapter-revision-v1.2",
+          "contentDigest": "6b753886beca335dcbeb0003189a3ebf8d5a5a634c81428489b55abae6a37d9d",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "4e56ad5ebd9fc5a1133832476e9ed5160915efcd450cd09abcca69981c31181f",
+      "instructionBytes": 5004
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-production",
+        "revision": "builtin-novel-chapter-production-v1.1",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_plan",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-production",
+        "revision": "builtin-novel-chapter-production-v1.1",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_plan"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "0466d723f0e69db89417782956b4ef78ac6e4e98383deae60c30a94086174790",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-production",
+          "revision": "builtin-novel-chapter-production-v1.1",
+          "contentDigest": "0466d723f0e69db89417782956b4ef78ac6e4e98383deae60c30a94086174790",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "29a7e7d9cc123d32d9274c95400da796877c40f862da3accf5e89f0d5b975e60",
+      "instructionBytes": 4011
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-prose",
+        "revision": "builtin-novel-chapter-prose-v1.3",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_draft",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-prose",
+        "revision": "builtin-novel-chapter-prose-v1.3",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_draft"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "d161d3a96781ac36636a68298a5c069cbd167cf2b33f670f9033a43533758477",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-prose",
+          "revision": "builtin-novel-chapter-prose-v1.3",
+          "contentDigest": "d161d3a96781ac36636a68298a5c069cbd167cf2b33f670f9033a43533758477",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "67cdfbccd16a7ddc77a5aac69533d8c9c652ada4ebec42d625722f8d4fc008b4",
+      "instructionBytes": 5420
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-review",
+        "revision": "builtin-novel-chapter-review-v1.1",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_review",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-review",
+        "revision": "builtin-novel-chapter-review-v1.1",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_review"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "714ef38911c0266ffa3c8b70493e3a120c7a6b85772eb0c93386e3db3ba641f7",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-review",
+          "revision": "builtin-novel-chapter-review-v1.1",
+          "contentDigest": "714ef38911c0266ffa3c8b70493e3a120c7a6b85772eb0c93386e3db3ba641f7",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "93af4a7418eefd821f258b575af87be6b109a73df6f53384577db385d746c9f9",
+      "instructionBytes": 3837
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-revision",
+        "revision": "builtin-novel-chapter-revision-v1.3",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_revision",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-revision",
+        "revision": "builtin-novel-chapter-revision-v1.3",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_revision"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "51c4e99fb7c9fc725d5e7f13df4931e1aad73d1b5db36ae3a6d58546674b2f45",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-revision",
+          "revision": "builtin-novel-chapter-revision-v1.3",
+          "contentDigest": "51c4e99fb7c9fc725d5e7f13df4931e1aad73d1b5db36ae3a6d58546674b2f45",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "fc3365cba6f9de8875afb51594c04fe32e73e4af3ffb82ea8992685dd036b587",
+      "instructionBytes": 5226
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-review",
+        "revision": "builtin-novel-chapter-review-v1",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_review",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-review",
+        "revision": "builtin-novel-chapter-review-v1",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_review"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "e3211c644da34912abf41a9e0fbf566fd68c5b77477c443bdf8c50253a306d73",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-review",
+          "revision": "builtin-novel-chapter-review-v1",
+          "contentDigest": "e3211c644da34912abf41a9e0fbf566fd68c5b77477c443bdf8c50253a306d73",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "2425cc7fe1960a282c1b578e5c1c3da2277230b37340a4bb5c3be58319a8b004",
+      "instructionBytes": 3353
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-review",
+        "revision": "builtin-novel-chapter-review-v1.2",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_review",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-review",
+        "revision": "builtin-novel-chapter-review-v1.2",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_review"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "269692030e379869b1b0408b040c57421596831aa48f2526c41644845b82993f",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-review",
+          "revision": "builtin-novel-chapter-review-v1.2",
+          "contentDigest": "269692030e379869b1b0408b040c57421596831aa48f2526c41644845b82993f",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "b328ff1eae81fe80bb456ab58f838d88f66ef4b408a07d0e32abf3ae3f2e5a43",
+      "instructionBytes": 4402
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-prose",
+        "revision": "builtin-novel-chapter-prose-v1",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_draft",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-prose",
+        "revision": "builtin-novel-chapter-prose-v1",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_draft"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "ac4b9eb732ba9ffa80b3aa3410ebf36147ff212cd172b5817ff72459d4ea930f",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-prose",
+          "revision": "builtin-novel-chapter-prose-v1",
+          "contentDigest": "ac4b9eb732ba9ffa80b3aa3410ebf36147ff212cd172b5817ff72459d4ea930f",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "00ed9dff7f5890c3c01e2bbc8e726f73379639a09e30022d8e3d5eca5b70d260",
+      "instructionBytes": 4541
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-prose",
+        "revision": "builtin-novel-chapter-prose-v1.1",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_draft",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-prose",
+        "revision": "builtin-novel-chapter-prose-v1.1",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_draft"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "35063afec674658bfa72e1c7c304c5854cb3f62161360fe19d4c0f3bc45a3f37",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-prose",
+          "revision": "builtin-novel-chapter-prose-v1.1",
+          "contentDigest": "35063afec674658bfa72e1c7c304c5854cb3f62161360fe19d4c0f3bc45a3f37",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "4051c0adb145ed64f254ab1bce3950d4e477b22a8085475dea0e1eff2b8f52c6",
+      "instructionBytes": 5128
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-prose",
+        "revision": "builtin-novel-chapter-prose-v1.2",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_draft",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-prose",
+        "revision": "builtin-novel-chapter-prose-v1.2",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_draft"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "0079a54f005c422f4f0c36825156a2111fd1f874002de9996f222c532f9ebc09",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-prose",
+          "revision": "builtin-novel-chapter-prose-v1.2",
+          "contentDigest": "0079a54f005c422f4f0c36825156a2111fd1f874002de9996f222c532f9ebc09",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "dc00b6ec1acb6a74618c277fcb4a5d0a3094a7421a4753573e7c0138ef51fc52",
+      "instructionBytes": 4965
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-chapter-production",
+        "revision": "builtin-novel-chapter-production-v1",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_chapter_plan",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-chapter-production",
+        "revision": "builtin-novel-chapter-production-v1",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_chapter_plan"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "eeac86afea9929a728964f61cc88e5218a5a206da526d78282059b6ace2900cf",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-chapter-production",
+          "revision": "builtin-novel-chapter-production-v1",
+          "contentDigest": "eeac86afea9929a728964f61cc88e5218a5a206da526d78282059b6ace2900cf",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "627a38d37c31c279a0336beeebb77e04aa46e3b791419c1721af05cf0f81c795",
+      "instructionBytes": 3279
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-bible",
+        "revision": "builtin-novel-bible-v1",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_bible",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-bible",
+        "revision": "builtin-novel-bible-v1",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_bible"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "07664cf9ab03eabd9a78ed953d47674bb9e85316460e84da58ff3ceff0e05f27",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-bible",
+          "revision": "builtin-novel-bible-v1",
+          "contentDigest": "07664cf9ab03eabd9a78ed953d47674bb9e85316460e84da58ff3ceff0e05f27",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "43611f838778433cb312112ff0b65ab85c4a81868b4706b0dcaa0377d8433a86",
+      "instructionBytes": 4053
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-bible",
+        "revision": "builtin-novel-bible-v2",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_bible",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-bible",
+        "revision": "builtin-novel-bible-v2",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_bible"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "cae2e44b336a58088999427a46c6c8f176ad88cf65396e0db002fd834e1ec429",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-bible",
+          "revision": "builtin-novel-bible-v2",
+          "contentDigest": "cae2e44b336a58088999427a46c6c8f176ad88cf65396e0db002fd834e1ec429",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "48f8f6a86874068257c0abfaebee5a2cba399b8deeb0e2e0570370e16176fc12",
+      "instructionBytes": 4895
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-outline-macro",
+        "revision": "builtin-novel-outline-macro-v1",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_outline_macro",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-outline-macro",
+        "revision": "builtin-novel-outline-macro-v1",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_outline_macro"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "43d6d444c2ef28763749f11418bd60fa87e7e1278d6d2c96ae8648706881de8d",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-outline-macro",
+          "revision": "builtin-novel-outline-macro-v1",
+          "contentDigest": "43d6d444c2ef28763749f11418bd60fa87e7e1278d6d2c96ae8648706881de8d",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "bcb9091092e930626487f907776f3f780dd3304a62247eb12bc7d794ee0d658b",
+      "instructionBytes": 2205
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-outline-macro",
+        "revision": "builtin-novel-outline-macro-v2",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_outline_macro",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-outline-macro",
+        "revision": "builtin-novel-outline-macro-v2",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_outline_macro"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "a7695b16b2af703e954b30ae131dbabeb3fb224abd076bb0f9b8d8fbb17de276",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-outline-macro",
+          "revision": "builtin-novel-outline-macro-v2",
+          "contentDigest": "a7695b16b2af703e954b30ae131dbabeb3fb224abd076bb0f9b8d8fbb17de276",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "de3d67deac9819093d28822ffbf034369deb1d04f0891125e4d1b8b21dc9cc92",
+      "instructionBytes": 2872
+    },
+    {
+      "request": {
+        "profileKey": "narrative.novel-outline-batch",
+        "revision": "builtin-novel-outline-batch-v1",
+        "ownerKind": "narrative_generation",
+        "inputKind": "novel_outline_batch",
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "narrative.novel-outline-batch",
+        "revision": "builtin-novel-outline-batch-v1",
+        "status": "active",
+        "ownerKind": "narrative_generation",
+        "inputKinds": [
+          "novel_outline_batch"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "narrative_generation",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "492dc565fb90c110c07c69522ac65f7b8c4e4f2c070039a3e2a8e91aacf1ea15",
+        "executionSnapshot": {
+          "profileKey": "narrative.novel-outline-batch",
+          "revision": "builtin-novel-outline-batch-v1",
+          "contentDigest": "492dc565fb90c110c07c69522ac65f7b8c4e4f2c070039a3e2a8e91aacf1ea15",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "b648dacf4825757b987ca5bfc7a1863ad608d77cdc16a835134df1903ccf1d68",
+      "instructionBytes": 2168
+    },
+    {
+      "request": {
+        "profileKey": "creative_strategy.analysis",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_strategy",
+        "inputKind": "brief",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_strategy",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "creative_strategy.analysis",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_strategy",
+        "inputKinds": [
+          "brief"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_strategy",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN",
+          "en"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "be139488c0a7b1a84cc57a4bb53878caa4232784e4fa28551c65993efae039aa",
+        "executionSnapshot": {
+          "profileKey": "creative_strategy.analysis",
+          "revision": "builtin-v1",
+          "contentDigest": "be139488c0a7b1a84cc57a4bb53878caa4232784e4fa28551c65993efae039aa",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "96b401fbee6104674ae9a321998f4a83a059be753edb0763285b5f9c6dd8441a",
+      "instructionBytes": 173
+    },
+    {
+      "request": {
+        "profileKey": "creative_rewrite.variants",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "prompt_rewrite",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "creative_rewrite.variants",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "prompt_rewrite",
+          "task_variant"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "a7ea223c546d9465fcd0e9776b7f67cf8377137d91243e891f109166d73ae8dc",
+        "executionSnapshot": {
+          "profileKey": "creative_rewrite.variants",
+          "revision": "builtin-v1",
+          "contentDigest": "a7ea223c546d9465fcd0e9776b7f67cf8377137d91243e891f109166d73ae8dc",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "dd01213421f6089c3107bb393488e328a144f7ade1fbc49c2bc5307bb77b187f",
+      "instructionBytes": 191
+    },
+    {
+      "request": {
+        "profileKey": "creative_rewrite.tuning",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "creative_rewrite.tuning",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "92eff84ba5ec0aab0d79188623ca19c4abc34328ed12ce956bd2327c57c5eaa7",
+        "executionSnapshot": {
+          "profileKey": "creative_rewrite.tuning",
+          "revision": "builtin-v1",
+          "contentDigest": "92eff84ba5ec0aab0d79188623ca19c4abc34328ed12ce956bd2327c57c5eaa7",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "4281f74f623d783dac50ed1261df6f143a1da2c9a40fe9a9504b3fa1a4994146",
+      "instructionBytes": 187
+    },
+    {
+      "request": {
+        "profileKey": "viral_remake.analysis",
+        "revision": "builtin-v1",
+        "ownerKind": "viral_remake",
+        "inputKind": "viral_remake",
+        "inputSchemaVersion": 1,
+        "resultKind": "viral_remake",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "viral_remake.analysis",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "viral_remake",
+        "inputKinds": [
+          "viral_remake"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "viral_remake",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN",
+          "en"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "1dc3accfab150ab6c2f89b282da845d0bcfa6730911a6b20ae968141b0a52a9d",
+        "executionSnapshot": {
+          "profileKey": "viral_remake.analysis",
+          "revision": "builtin-v1",
+          "contentDigest": "1dc3accfab150ab6c2f89b282da845d0bcfa6730911a6b20ae968141b0a52a9d",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "4e84553ca2530ed618c45269ab3bf373f057a1f376b6b041a33b53e96ef0b1e9",
+      "instructionBytes": 180
+    },
+    {
+      "request": {
+        "profileKey": "viral_remake.analysis",
+        "revision": "builtin-v2",
+        "ownerKind": "viral_remake",
+        "inputKind": "viral_remake",
+        "inputSchemaVersion": 1,
+        "resultKind": "viral_remake",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "viral_remake.analysis",
+        "revision": "builtin-v2",
+        "status": "active",
+        "ownerKind": "viral_remake",
+        "inputKinds": [
+          "viral_remake"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "viral_remake",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN",
+          "en"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "722f7982417c5d3d9c45ef6ee0391ab091cb5818843bb244477d97c05e588de6",
+        "executionSnapshot": {
+          "profileKey": "viral_remake.analysis",
+          "revision": "builtin-v2",
+          "contentDigest": "722f7982417c5d3d9c45ef6ee0391ab091cb5818843bb244477d97c05e588de6",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "0c5d2d97655369643269f6271e1a2620cc86e11d6262295c2debd894b7aad1c8",
+      "instructionBytes": 1691
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.commerce_audience",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.commerce_audience",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "87364663c2278de627e75b405cdb481cad3e212389eeb836baf3805b41ae1143",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.commerce_audience",
+          "revision": "builtin-v1",
+          "contentDigest": "87364663c2278de627e75b405cdb481cad3e212389eeb836baf3805b41ae1143",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "9952dbd9305888384018ceb275f0ecd9e6fe2d6e6a9440436566b0ad13778c4a",
+      "instructionBytes": 1351
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.commerce_proof",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.commerce_proof",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "cd9ad3953c0297ee1f625ecee2a19ff71062831c60d2de8ece432d1f64193aee",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.commerce_proof",
+          "revision": "builtin-v1",
+          "contentDigest": "cd9ad3953c0297ee1f625ecee2a19ff71062831c60d2de8ece432d1f64193aee",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "51635c24045c558e82c846739dda085045a614f5ccd0a220251811f1972cdfb9",
+      "instructionBytes": 1423
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.commerce_demo",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.commerce_demo",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "46b0446f45db655a87de962decc9aa043b82c613c34bf2354d82b39740800953",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.commerce_demo",
+          "revision": "builtin-v1",
+          "contentDigest": "46b0446f45db655a87de962decc9aa043b82c613c34bf2354d82b39740800953",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "ddb308cffd45c6883830ac6bb8f009d7cba30c32f1ee9a04e5ea0f4a55b5b366",
+      "instructionBytes": 1700
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.commerce_problem_solution",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.commerce_problem_solution",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "f12f6165be5d174e3a3e3e87dff0e0583134ff42fb86626fcbd0a097f80f4c8d",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.commerce_problem_solution",
+          "revision": "builtin-v1",
+          "contentDigest": "f12f6165be5d174e3a3e3e87dff0e0583134ff42fb86626fcbd0a097f80f4c8d",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "1ef65041144a283226dfc0304d41cc62cbdb169fb6c4a59576c3f0b8996af1a8",
+      "instructionBytes": 1652
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.commerce_comparison",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.commerce_comparison",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "ed32d4b227be8f4d787d2b6b726f42d40a0e7fd50eb25bbe0d726966e8d2948e",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.commerce_comparison",
+          "revision": "builtin-v1",
+          "contentDigest": "ed32d4b227be8f4d787d2b6b726f42d40a0e7fd50eb25bbe0d726966e8d2948e",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "608353ef41e4bfb8d7f0769c0aa50686b0e7f4655f25509834888bdb750ddbd2",
+      "instructionBytes": 1494
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.commerce_benefits",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.commerce_benefits",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "1cc0151f9b13adc4f9fe55757c434dc1b22780ab15dcb5d381176293419c17a1",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.commerce_benefits",
+          "revision": "builtin-v1",
+          "contentDigest": "1cc0151f9b13adc4f9fe55757c434dc1b22780ab15dcb5d381176293419c17a1",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "8a06d4f1fcfa53b348258d26f3289cae226be61cc02f54ea432199a679e74abe",
+      "instructionBytes": 1408
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.commerce_detail_copy",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.commerce_detail_copy",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "e277a60ca9ed2b00b707dafc9efaa961529a6146bf44c1f8ca0a706545e17690",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.commerce_detail_copy",
+          "revision": "builtin-v1",
+          "contentDigest": "e277a60ca9ed2b00b707dafc9efaa961529a6146bf44c1f8ca0a706545e17690",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "4659d13682576365f2331c71e9fea08d8c0937a47b1a454e11f521464f9b3096",
+      "instructionBytes": 1384
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.commerce_selection",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.commerce_selection",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "3d0ddfa65f574353de6f94c7825534bbe7444b9eac7de6737f71ecc5f7bc385b",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.commerce_selection",
+          "revision": "builtin-v1",
+          "contentDigest": "3d0ddfa65f574353de6f94c7825534bbe7444b9eac7de6737f71ecc5f7bc385b",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "409439e7c8581931ed6642f6f074b875546dcbbf6cf410d70d0d0e0f8e6f1717",
+      "instructionBytes": 1533
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.ads_creator",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.ads_creator",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "ff8bfabd845d7f208d61c3189298bdeebdf9c532270fb885e6224bcef2aefc9e",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.ads_creator",
+          "revision": "builtin-v1",
+          "contentDigest": "ff8bfabd845d7f208d61c3189298bdeebdf9c532270fb885e6224bcef2aefc9e",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "41dad31375161d1feca08dfd8dad43cda8f76f4df26cdec20d12b9318ca00c86",
+      "instructionBytes": 1674
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.ads_ugc",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.ads_ugc",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "19457672b68f973a3cb3e2856ad3349c634e8f9b33611e22b15f3325a1bb5f64",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.ads_ugc",
+          "revision": "builtin-v1",
+          "contentDigest": "19457672b68f973a3cb3e2856ad3349c634e8f9b33611e22b15f3325a1bb5f64",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "324425675b3945a2f9208b56602d945bca850a77c455fb7e68828dc3117663b9",
+      "instructionBytes": 1779
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.ads_hooks",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.ads_hooks",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "5354638ddeb8e053d02d6d472c1571c5dc6f486b3e82db066bfd9c90441cc18f",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.ads_hooks",
+          "revision": "builtin-v1",
+          "contentDigest": "5354638ddeb8e053d02d6d472c1571c5dc6f486b3e82db066bfd9c90441cc18f",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "5ff2bfaf099652e119d76f7f617018a4e50ece762fe924743afc167362562bd9",
+      "instructionBytes": 1433
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.ads_unboxing",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.ads_unboxing",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "875583d3105d4e0fee2cb5b12a2bcdd78232476a74c9647bfc5159565ad01f54",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.ads_unboxing",
+          "revision": "builtin-v1",
+          "contentDigest": "875583d3105d4e0fee2cb5b12a2bcdd78232476a74c9647bfc5159565ad01f54",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "e6f2b219fcfd9f1f5799699e24506cfa7de2e2b3d2ff2ee52812fc83892008bf",
+      "instructionBytes": 1656
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.ads_testimonial",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.ads_testimonial",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "f1e5f0c1eaf6708d8fbb4d0b2a734ff6c8662e9c74e7d642761d35f07a5b50ae",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.ads_testimonial",
+          "revision": "builtin-v1",
+          "contentDigest": "f1e5f0c1eaf6708d8fbb4d0b2a734ff6c8662e9c74e7d642761d35f07a5b50ae",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "ff349a1708f6f89a4b9c35b492603821f2b97f64f3d6cc19170c124fbcfe1251",
+      "instructionBytes": 1421
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.ads_native",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.ads_native",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "2ba85943f820f895f48d2f7a9534c429de5e92355da133f730c5e48302bc9697",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.ads_native",
+          "revision": "builtin-v1",
+          "contentDigest": "2ba85943f820f895f48d2f7a9534c429de5e92355da133f730c5e48302bc9697",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "f5bad5b75789899d0881ac91b2fce8dfb5d50d87d5528da1ff3755f28f3ff9aa",
+      "instructionBytes": 1690
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.ads_brand_story",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.ads_brand_story",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "ac7bc30608e5b0bea3021aaebc46ab12dd620278e3a9627cc2091b53a0f1080f",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.ads_brand_story",
+          "revision": "builtin-v1",
+          "contentDigest": "ac7bc30608e5b0bea3021aaebc46ab12dd620278e3a9627cc2091b53a0f1080f",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "1e39a2bfdd15f8b74a9eb7d60657576a82fd555f33a8ce21644f03bab68c55f3",
+      "instructionBytes": 1656
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.ads_localization",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.ads_localization",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "aea16d717cab36677dfce1b17c4b6a4e948341cf08eed8cda9eea411f04ad0f0",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.ads_localization",
+          "revision": "builtin-v1",
+          "contentDigest": "aea16d717cab36677dfce1b17c4b6a4e948341cf08eed8cda9eea411f04ad0f0",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "9710ef4e0b1bd65dfbc352ad4b749bf14b6c116102404b75beacba6200090940",
+      "instructionBytes": 1432
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.image_hero",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.image_hero",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "d0f83598cb48c81adb9b9c434bdc32c7845a608105f8b322df8e466fe6a9932f",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.image_hero",
+          "revision": "builtin-v1",
+          "contentDigest": "d0f83598cb48c81adb9b9c434bdc32c7845a608105f8b322df8e466fe6a9932f",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "1fbd1eb4081e03fe6a820c0bf626a550f6a400e3779f02dc58ef8ee44775ca5b",
+      "instructionBytes": 1684
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.image_lifestyle",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.image_lifestyle",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "5def3f44fe2e5dfaf59ea3ba40c9f4ab06203acd5794e3c29cbe04c961a03f02",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.image_lifestyle",
+          "revision": "builtin-v1",
+          "contentDigest": "5def3f44fe2e5dfaf59ea3ba40c9f4ab06203acd5794e3c29cbe04c961a03f02",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "6bf8b4eb4fcc0d2d490ff176cbe6783a0475fdf1f44ffa4ec20591490a3b8218",
+      "instructionBytes": 1645
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.image_macro",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.image_macro",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "28b71d4fe8906d191eb8670647315055388434adf886a0a80d90c71f1d1a57f5",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.image_macro",
+          "revision": "builtin-v1",
+          "contentDigest": "28b71d4fe8906d191eb8670647315055388434adf886a0a80d90c71f1d1a57f5",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "20112f6200252e3b332499e2559d1740eabca1487c06e3366979684c7ec1f3ae",
+      "instructionBytes": 1645
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.image_layout",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.image_layout",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "023fc02f7ccee673fa76afa558a6e87770a61daaeca1108b57e3e6b7198fe180",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.image_layout",
+          "revision": "builtin-v1",
+          "contentDigest": "023fc02f7ccee673fa76afa558a6e87770a61daaeca1108b57e3e6b7198fe180",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "07d1f39ae50a244ee41f1b89da9ddb1561ff4e3548f4f4b42b94ff14a552e26c",
+      "instructionBytes": 1664
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.image_poster",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.image_poster",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "543b648d04566899b228685322454142e4f99632498d2896f4d88e29af746a41",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.image_poster",
+          "revision": "builtin-v1",
+          "contentDigest": "543b648d04566899b228685322454142e4f99632498d2896f4d88e29af746a41",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "81485ba030d1738d03487a4564b7d3255b6339b468c38e86168560102adcd846",
+      "instructionBytes": 1666
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.image_prompt",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.image_prompt",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "a76906dbe434f83cf47b1d6659af69e07a9fe516b126afaaee34f2156ac26744",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.image_prompt",
+          "revision": "builtin-v1",
+          "contentDigest": "a76906dbe434f83cf47b1d6659af69e07a9fe516b126afaaee34f2156ac26744",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "09336faf8c9257a7ae5980801be2df13169469376837796eb95909096da6a949",
+      "instructionBytes": 1654
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.image_series",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.image_series",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "ef7cde44002decbcc169f0400236b61f84b96cecde2520d326db2a9e07235b45",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.image_series",
+          "revision": "builtin-v1",
+          "contentDigest": "ef7cde44002decbcc169f0400236b61f84b96cecde2520d326db2a9e07235b45",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "260ceb5afcb5cc280dd33e559f631c7e05aeeb58d29d7a3434592c3ad150f959",
+      "instructionBytes": 1407
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.image_audit",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.image_audit",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "aa236a21b6b98eaf380c1ad2316fccf719ffd30bf1fd7bef7034d344d454e2b6",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.image_audit",
+          "revision": "builtin-v1",
+          "contentDigest": "aa236a21b6b98eaf380c1ad2316fccf719ffd30bf1fd7bef7034d344d454e2b6",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "58990832034f73cde0c8832e80f8308ad3eecc91d061351384df6920a16439dd",
+      "instructionBytes": 1435
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.video_text",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.video_text",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "61004fb7759a9961935735de434751bcf15588bf77ff1e2a36f79e134fffb496",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.video_text",
+          "revision": "builtin-v1",
+          "contentDigest": "61004fb7759a9961935735de434751bcf15588bf77ff1e2a36f79e134fffb496",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "ec82ea82e32ec69be81570009dda9ac95d92276da8aa6a8e1f389fa2faa21c89",
+      "instructionBytes": 1675
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.video_image_motion",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.video_image_motion",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "c3c4308feee29ab7558480835b3a833da76dec08a8291b4a7b7f89d08ff06d8f",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.video_image_motion",
+          "revision": "builtin-v1",
+          "contentDigest": "c3c4308feee29ab7558480835b3a833da76dec08a8291b4a7b7f89d08ff06d8f",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "b93ec5169c766bb4ccfa25755fc0a28eb37577539983d1fd64daf6818d7fe21c",
+      "instructionBytes": 1673
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.video_camera",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.video_camera",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "d1ad5e23724f2d1540333ea5ff44a824a71c2ae946c32bfa083401ca6cd32500",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.video_camera",
+          "revision": "builtin-v1",
+          "contentDigest": "d1ad5e23724f2d1540333ea5ff44a824a71c2ae946c32bfa083401ca6cd32500",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "f601fd1a7e3d0a10a190c8e7c79270151b91a71a22c86282aaee26732a7d3b02",
+      "instructionBytes": 1647
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.video_shots",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.video_shots",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "fdbfbb6383537267ecd4ad3bfe70ef5322e6ccd43cdc9196b8512db7f67b1f18",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.video_shots",
+          "revision": "builtin-v1",
+          "contentDigest": "fdbfbb6383537267ecd4ad3bfe70ef5322e6ccd43cdc9196b8512db7f67b1f18",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "5be3931500912fe2a366088b8e23d71ce1feee1e6fd8af293e38dcca1770fda9",
+      "instructionBytes": 1387
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.video_transition",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.video_transition",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "15a00be51fba44ad464b4d1520ee16a2359e6c915f8c6f7cbdec1ad1ac098bd0",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.video_transition",
+          "revision": "builtin-v1",
+          "contentDigest": "15a00be51fba44ad464b4d1520ee16a2359e6c915f8c6f7cbdec1ad1ac098bd0",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "8a720ea5d77bfc40615023ac62f1ef0142f43e253147c405c3dad255e59accaa",
+      "instructionBytes": 1664
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.video_voice_subtitle",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.video_voice_subtitle",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "e0b6ced5aaac8912494b8813f03475b96e67e017e9ab3cfd4c5a6cb925b284f8",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.video_voice_subtitle",
+          "revision": "builtin-v1",
+          "contentDigest": "e0b6ced5aaac8912494b8813f03475b96e67e017e9ab3cfd4c5a6cb925b284f8",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "3ac231a581ecd135d07de3ed2cea7b451866a68d888f22ec96ad4c8d9c8a6c15",
+      "instructionBytes": 1426
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.video_pacing",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.video_pacing",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "3c0067df70567439e61713818fda10530ce42ba52bba0df9920154bc51a559e6",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.video_pacing",
+          "revision": "builtin-v1",
+          "contentDigest": "3c0067df70567439e61713818fda10530ce42ba52bba0df9920154bc51a559e6",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "72bfcf9decd7e40e3ef39a09177fa0b69b3826541785c43bc8022c5773f7f34a",
+      "instructionBytes": 1407
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.video_atmosphere",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.video_atmosphere",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "4aaa1bff4b674433ab85299b52d784d02f543e8de3dff6c7f82cfa576c7affaf",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.video_atmosphere",
+          "revision": "builtin-v1",
+          "contentDigest": "4aaa1bff4b674433ab85299b52d784d02f543e8de3dff6c7f82cfa576c7affaf",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "c4d5e32974141eaabe4c700e3dd472360214499e5090044daa9fd8ca6d50bc4e",
+      "instructionBytes": 1662
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.drama_logline",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.drama_logline",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "c0d199b6069c32773356605386a667980d5a3db3533192a96745dc4246069e93",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.drama_logline",
+          "revision": "builtin-v1",
+          "contentDigest": "c0d199b6069c32773356605386a667980d5a3db3533192a96745dc4246069e93",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "676335c36e4d4ce3f514d066a1c9e4d71b89651e004fc9aef1cdcbdf2ee330fd",
+      "instructionBytes": 1404
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.drama_character",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.drama_character",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "ce435838fd401e5948af28e8bbf87097960b0686abe621880ba156fb4f04f393",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.drama_character",
+          "revision": "builtin-v1",
+          "contentDigest": "ce435838fd401e5948af28e8bbf87097960b0686abe621880ba156fb4f04f393",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "04f7357ac476762487ae73b3a36d983ee365596dad7a3e5822632a2e8eab19b2",
+      "instructionBytes": 1427
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.drama_reversal",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.drama_reversal",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "0dabfeedb8a9f97b2294fea94f7ab8826187d8973b617fb89766600201a1ed2f",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.drama_reversal",
+          "revision": "builtin-v1",
+          "contentDigest": "0dabfeedb8a9f97b2294fea94f7ab8826187d8973b617fb89766600201a1ed2f",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "506ed3c986a612d041d41346460974d6cbcba65dc568f4d415110312cdaf58dd",
+      "instructionBytes": 1365
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.drama_beats",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.drama_beats",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "d04eb9dd76c46fa9c46b4e9571306d10f593a9cf898badced0beabc69915bfda",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.drama_beats",
+          "revision": "builtin-v1",
+          "contentDigest": "d04eb9dd76c46fa9c46b4e9571306d10f593a9cf898badced0beabc69915bfda",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "820e507b67d125fd3791ce060ee0e63688f47091894f3f116207f31e6c9701a8",
+      "instructionBytes": 1394
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.drama_dialogue",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.drama_dialogue",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "1deb6a917fabc4cacb1964b90036cf8eecf021ecefe9543f3832f402cc77e2ee",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.drama_dialogue",
+          "revision": "builtin-v1",
+          "contentDigest": "1deb6a917fabc4cacb1964b90036cf8eecf021ecefe9543f3832f402cc77e2ee",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "fd1ae843da2d5f87504c6749aa4f70fbe68c9b9be1dbffc75c26f6ad631ab310",
+      "instructionBytes": 1407
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.drama_continuity",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.drama_continuity",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "4a2db319bd2814112991efddd0a29c7d49427eed331ccac503c02e96e130b839",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.drama_continuity",
+          "revision": "builtin-v1",
+          "contentDigest": "4a2db319bd2814112991efddd0a29c7d49427eed331ccac503c02e96e130b839",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "8d66af4484df7deb929464a40439d78e5d3698367b8d675449e02792d77d0f0d",
+      "instructionBytes": 1499
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.drama_handoff",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.drama_handoff",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "726b20414bd93f57dff00027d8c8c72a16db90e803dcc43c7b05ca9a716562d6",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.drama_handoff",
+          "revision": "builtin-v1",
+          "contentDigest": "726b20414bd93f57dff00027d8c8c72a16db90e803dcc43c7b05ca9a716562d6",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "f66a78bf33ca8451f2492a0317527390fc2b356a98d7de1a59a25248d9e41920",
+      "instructionBytes": 1491
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.drama_outline",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.drama_outline",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "de16bd371bd80afb97f62b501a8572148b26988736c6addc5ed68693230ca96e",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.drama_outline",
+          "revision": "builtin-v1",
+          "contentDigest": "de16bd371bd80afb97f62b501a8572148b26988736c6addc5ed68693230ca96e",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "d21f3dc2010c38372b64b4621cc7732ee13ec04fc515cdaa652cbe7d6947d480",
+      "instructionBytes": 1420
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.quality_references",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.quality_references",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "2a10dbdc269c263e59a56530d148bc78f0de4224a71753fdf0e7882fc517e5ff",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.quality_references",
+          "revision": "builtin-v1",
+          "contentDigest": "2a10dbdc269c263e59a56530d148bc78f0de4224a71753fdf0e7882fc517e5ff",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "57676e02d077b6573108ae774c360a05a51903b822fa78b4b926ad08a11a7cd0",
+      "instructionBytes": 1490
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.quality_sequence",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.quality_sequence",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "d18c208335cd74e45cd15af6130cfd4c8061082f0189c4883badc2144143b991",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.quality_sequence",
+          "revision": "builtin-v1",
+          "contentDigest": "d18c208335cd74e45cd15af6130cfd4c8061082f0189c4883badc2144143b991",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "ace123cc861ccc650f1cdcaa6de3f3991f4da7086c8aaa101e89f9316a323552",
+      "instructionBytes": 1518
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.quality_bilingual",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.quality_bilingual",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "98eb5c401bb54de39c7f2f922d245584b3daeccaa12f67aa2de7b88cf3a39a58",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.quality_bilingual",
+          "revision": "builtin-v1",
+          "contentDigest": "98eb5c401bb54de39c7f2f922d245584b3daeccaa12f67aa2de7b88cf3a39a58",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "93685ed64e47e848a38dbc8b55c0b313b97814625ad1ce42cef6712e8d752397",
+      "instructionBytes": 1486
+    },
+    {
+      "request": {
+        "profileKey": "agent.skill.quality_readiness",
+        "revision": "builtin-v1",
+        "ownerKind": "creative_rewrite",
+        "inputKind": "custom_agent",
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locale": "zh-CN"
+      },
+      "profile": {
+        "profileKey": "agent.skill.quality_readiness",
+        "revision": "builtin-v1",
+        "status": "active",
+        "ownerKind": "creative_rewrite",
+        "inputKinds": [
+          "custom_agent"
+        ],
+        "inputSchemaVersion": 1,
+        "resultKind": "creative_rewrite",
+        "resultSchemaVersion": 1,
+        "locales": [
+          "zh-CN"
+        ],
+        "compilerRevision": "instruction-compiler-v1",
+        "contentDigest": "8fcdc3889ef6799d2d3124bcbb2607b2efdcaa284ed288dc9e718bf4ea2aa929",
+        "executionSnapshot": {
+          "profileKey": "agent.skill.quality_readiness",
+          "revision": "builtin-v1",
+          "contentDigest": "8fcdc3889ef6799d2d3124bcbb2607b2efdcaa284ed288dc9e718bf4ea2aa929",
+          "compilerRevision": "instruction-compiler-v1"
+        }
+      },
+      "instructionSha256": "0c166a6c40785f69c0b8717d9e5923c40a2003d82b2fbefb0f5d9428a56d03c7",
+      "instructionBytes": 1499
+    }
+  ]
+}
