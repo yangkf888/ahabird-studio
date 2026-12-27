@@ -18,7 +18,7 @@ export function silentAudio() {
   buf.writeUInt32LE(buf.length - 44, 40)
   return buf
 }
-export async function mockService(port = 0) {
+export async function mockService(port = 0, writingResponse) {
   const calls = []
   let failVideoQueryOnce = false
   const service = createServer(async (req, res) => {
@@ -33,7 +33,15 @@ export async function mockService(port = 0) {
     }
     if (req.url === "/v1/models")
       return reply({ data: ["demo-text", "demo-image", "demo-video", "demo-audio"].map((id) => ({ id })) })
+    if (writingResponse && req.url.startsWith("/v1beta/models/") && req.url.endsWith(":generateContent"))
+      return reply(await writingResponse(payload))
     if (req.url === "/v1/chat/completions") {
+      if (writingResponse) {
+        const content = await writingResponse(payload)
+        if (typeof content === "string")
+          return reply({ choices: [{ message: { role: "assistant", content } }] })
+        if (content !== undefined) return reply(content)
+      }
       const target = payload.messages.findLast((item) => item.role === "user").content
       const tools = payload.messages.filter((item) => item.role === "tool")
       const call = (name, args) =>

@@ -2,8 +2,10 @@
 // Additional terms under AGPLv3 Section 7 are in the root NOTICE.
 import { createHash } from "node:crypto"
 import { validate, text } from "../errors.js"
+import { inheritedTextMethod } from "../../shared/text-protocol.js"
 
-export const callType = (lane) => (["vision", "understanding", "audioUnderstanding"].includes(lane) ? "text" : lane)
+export const callType = (lane) =>
+  ["vision", "understanding", "audioUnderstanding"].includes(lane) ? "text" : lane
 const make = (id, type, name, description, create, options = {}) => {
   const { edit, poll, content, auth = "bearer", references = "inline", defaults = [] } = options
   return Object.freeze({
@@ -244,7 +246,12 @@ export function modelMethods(model, kinds, library) {
 }
 export function methodFor(config, channel, model, lane) {
   const id = model.methods?.[lane]
-  if (!id) return channelMethod(channel.protocol, lane)
+  if (!id) {
+    const inherited = inheritedTextMethod(channel, model.name, lane)
+    return inherited && !config.hiddenMethods?.includes(inherited)
+      ? builtin(inherited)
+      : channelMethod(channel.protocol, lane)
+  }
   const method = builtin(id) ?? config.callProfiles?.find((m) => m.id === id)
   validate(method && method.type === callType(lane), "请选择有效的调用方式。")
   return method

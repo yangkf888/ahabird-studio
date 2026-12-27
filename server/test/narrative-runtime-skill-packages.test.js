@@ -123,6 +123,7 @@ const source = {id:'approved',chapter:1,stage:'source',adopted:true,title:'原�
 const work = {
   stageInfo: () => ({p:{title:'航图',projectType:'comic'},label:'正式剧本'}),
   list: () => [source],
+  writingData: () => null,
   revision: () => ({body:'青禾核对航图。'})
 };
 const stage = prepareStage(work, 'demo', {stage:'script',chapter:1,genre:'general',extractionMode:'scene'});
@@ -130,6 +131,11 @@ const expected = compilePackagedNarrativeInstruction('script',{scriptGenre:'gene
 assert.ok(expected && stage.system.startsWith(expected));
 assert.match(stage.prompt,/青禾核对航图/u);
 assert.deepEqual(stage.sourceIds,['approved']);
+const plan = {version:1,episodeCount:2,targetDurationSeconds:60,shotDurationSeconds:10,targetShotCount:6,plannedDurationSeconds:60};
+const planned = prepareStage({...work,writingData:()=>({episode:{plan,ratio:'9:16'}})}, 'demo', {stage:'script',chapter:1});
+const expectedPlanned = compilePackagedNarrativeInstruction('script',{scriptGenre:'general',extractionMode:'scene'},directorRevisions.plannedScript);
+assert.ok(expectedPlanned && planned.system.startsWith(expectedPlanned));
+assert.match(planned.prompt,/"targetShotCount":6/u);
 process.stdout.write(stage.system);`
   const run = () => spawnSync(process.execPath, ["--input-type=module", "-e", script], { cwd: root, encoding: "utf8", maxBuffer: 1024 * 1024 })
   const baseline = run(); assert.equal(baseline.status, 0, baseline.stderr)

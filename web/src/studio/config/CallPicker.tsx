@@ -371,14 +371,14 @@ export function CallPicker({ settings: s, channel, group, model, initialLane, up
       for (const g of c.groups)
         for (const m of g.models)
           for (const k of m.kinds) {
-            const id = m.methods?.[k] ?? defaultMethod(s, c, k)?.id
+            const id = getMethod(s, c, m, k)?.id
             if (id) counts.set(id, (counts.get(id) ?? 0) + 1)
           }
     return counts
   }, [s])
   const available = all.filter((m) => !hidden.includes(m.id) || usage.has(m.id))
   const selected = model && model.kinds.includes(lane) ? getMethod(s, channel, model, lane) : undefined
-  const inherited = defaultMethod(s, channel, lane)
+  const inherited = defaultMethod(s, channel, lane, model)
   const visible = available.filter(
     (m) =>
       m.type === type &&

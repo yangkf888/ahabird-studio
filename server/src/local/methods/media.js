@@ -3,19 +3,27 @@
 import { problem } from "../errors.js"
 import { imageSides, videoShortSides } from "../creation-defaults.js"
 
-export function imageSize({ ratio, resolution, imageValues }) {
+const pixelMethods = new Set(["ahabird-image", "openai-image", "openai-responses-image"])
+
+// A custom build hook may replace size, so only promise exact pixels for
+// adapters whose payload is determined by the built-in request builder.
+export const usesPixelSize = (method) => pixelMethods.has(method.base) && !method.script
+
+export function imageSize({ ratio, resolution, imageValues }, base) {
   if (imageValues?.width && imageValues?.height) return imageValues.width + "x" + imageValues.height
   if (ratio === "auto") return "auto"
   const [x, y] = (ratio || "1:1").split(":").map(Number)
-  const side = imageSides[resolution || "1K"]
-  if (!Number.isFinite(side) || !(x > 0 && y > 0)) return undefined
-  if (side === 1024 && x / y === 1.5) return "1536x1024"
-  if (side === 1024 && y / x === 1.5) return "1024x1536"
-  // Preserve the existing pixel budget and alignment. At 8K cap the long
-  // edge too, so a wide image does not exceed the editor's 8192 px limit.
-  const scale = Math.min(side / Math.sqrt(x * y), 8192 / Math.max(x, y))
-  const align = (n) => Math.round((scale * n) / 16) * 16
-  return align(x) + "x" + align(y)
+  const longEdge = imageSides[resolution || "1K"]
+  if (!Number.isFinite(longEdge) || !(x > 0 && y > 0)) return undefined
+  // Retain the standard portrait and landscape presets on OpenAI adapters.
+  if (longEdge === 1024 && (base === "openai-image" || base === "openai-responses-image")) {
+    if (x / y === 1.5) return "1536x1024"
+    if (y / x === 1.5) return "1024x1536"
+  }
+  // K specifies the long edge. Align only the short edge; keeping a square
+  // pixel budget would silently request a larger tier for wide images.
+  const shortEdge = Math.round((longEdge * Math.min(x, y)) / Math.max(x, y) / 16) * 16
+  return x >= y ? longEdge + "x" + shortEdge : shortEdge + "x" + longEdge
 }
 
 export function mediaBody(method, model, plan, refs, form, boundVoice) {
@@ -35,7 +43,7 @@ export function mediaBody(method, model, plan, refs, form, boundVoice) {
 
 function imageBody(method, model, plan, refs, form) {
   const { prompt, ratio, resolution, outputSettings: settings, imageValues } = plan
-  const size = imageSize(plan),
+  const size = plan.imageSize ?? imageSize(plan, method.base),
     n = settings?.imageCount || 1
   const quality = settings?.imageQuality || imageValues?.quality
   const common = {

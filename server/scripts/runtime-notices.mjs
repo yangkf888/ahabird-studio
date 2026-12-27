@@ -11,6 +11,7 @@ export const vendorPaths = [
   "argparse",
   "aws4fetch",
   "js-yaml",
+  "jsonrepair",
   "fflate",
   "quickjs-emscripten-core",
   "@jitl/quickjs-ffi-types",

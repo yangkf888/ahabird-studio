@@ -1,0 +1,300 @@
+.narrative-completion-choice {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 6px 0;
+  font-size: 13px;
+  color: var(--text);
+  cursor: pointer;
+}
+.narrative-completion-choice input[type="checkbox"] {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  margin: 0;
+  accent-color: var(--primary);
+}
+.narrative-completion-choice small {
+  display: block;
+  color: var(--subtext);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.writing-choice,
+.writing-limit {
+  margin: 0 var(--workspace-panel-padding, 16px);
+  flex: none;
+  color: var(--canvas-studio-muted);
+  font-size: 12px;
+}
+.writing-choice .narrative-completion-choice {
+  margin: 6px 0;
+  color: var(--canvas-studio-text, var(--st-ink));
+}
+.writing-choice .narrative-completion-choice small {
+  color: var(--canvas-studio-muted);
+}
+.writing-log,
+.writing-scope {
+  margin: 12px 0;
+  font-size: 13px;
+  color: var(--st-ink);
+}
+.writing-log header,
+.writing-now,
+.writing-now span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.writing-log header {
+  padding-bottom: 8px;
+  color: var(--canvas-studio-muted);
+}
+.writing-log header strong,
+.writing-now span {
+  margin-right: auto;
+}
+.writing-log small,
+.writing-now time {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--canvas-studio-muted);
+}
+.writing-now {
+  margin: 12px 0 6px;
+  flex-wrap: wrap;
+}
+.writing-now time {
+  font-variant-numeric: tabular-nums;
+}
+.writing-waiting .creative-next-step__actions {
+  margin: 10px 0;
+}
+.writing-goal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 10px 0 14px;
+}
+.writing-goal label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--canvas-studio-muted);
+  font-size: 12px;
+}
+.writing-goal input,
+.writing-goal select {
+  height: 32px;
+  border: 1px solid var(--canvas-studio-line, var(--st-line));
+  border-radius: 8px;
+  background: var(--canvas-studio-surface, var(--st-card));
+  padding: 0 8px;
+  color: var(--st-ink);
+  font-size: 13px;
+}
+.writing-goal input {
+  width: 82px;
+}
+.writing-edit-action {
+  margin: 10px 0;
+}
+
+.st-work .narrative-episode-canon--comic .narrative-episode-canon-list {
+  display: grid;
+}
+.st-work .narrative-episode-canon--comic .narrative-episode-canon-card > header {
+  display: flex;
+}
+.st-work .narrative-episode-canon--comic .project-storyboard-prose {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.st-work .narrative-episode-canon--comic .comic-canon-prompt summary {
+  cursor: pointer;
+}
+.st-work .writing-log .creative-artifact-receipt small {
+  flex-shrink: 0;
+}
+.st-work .writing-limit {
+  line-height: 1.6;
+}
+.st-work .writing-scope {
+  padding: 12px 14px 0;
+  border: 1px solid var(--canvas-studio-line);
+  border-radius: 12px;
+}
+.st-work .writing-intake .comic-run-goal {
+  padding: 10px;
+}
+.st-work .writing-goal input:focus-visible,
+.st-work .writing-goal select:focus-visible,
+.st-work .comic-run-goal select:focus-visible {
+  outline: 2px solid var(--canvas-studio-accent, currentColor);
+  outline-offset: 2px;
+}
+.st-work .narrative-completion-choice input[type="checkbox"] {
+  margin-inline: 0;
+}
+.st-work .writing-log .creative-artifact-receipt:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+.st-work .local-writing .local-editbar {
+  flex-wrap: wrap;
+}
+@container manuscript (max-width: 640px) {
+  .st-work .narrative-episode-canon--comic .narrative-episode-canon-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .st-work .narrative-episode-canon--comic .comic-canon-toolbar {
+    flex-wrap: wrap;
+  }
+}
+.writing-dialogue-action {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 8px;
+}
+.writing-dialogue-progress > summary {
+  color: var(--canvas-studio-muted);
+  cursor: pointer;
+  font-size: 13px;
+  padding-block: 10px;
+}
+.st-dialog:has([data-writing-approval]) .st-prepare pre {
+  max-height: clamp(6rem, calc(88dvh - 440px), 38dvh);
+}
+.st-dialog [data-writing-approval] {
+  position: sticky;
+  bottom: -23px;
+  padding-block: 12px 16px;
+  background: var(--st-card);
+}
+.st-work .writing-tool details,
+.st-work .creative-artifact-receipt {
+  background: var(--panel-soft, var(--st-soft));
+  border: 1px solid var(--border, var(--st-line));
+  border-radius: 10px;
+  width: 100%;
+}
+.st-work .writing-tool summary,
+.st-work .creative-artifact-receipt {
+  color: var(--canvas-studio-text, var(--st-ink));
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  display: flex;
+  line-height: 1.55;
+  font-size: 13px;
+}
+.st-work .creative-artifact-receipt {
+  padding: 11px 12px;
+  cursor: pointer;
+  margin: 8px 0;
+}
+.st-work .creative-artifact-receipt small,
+.st-work .writing-tool summary small {
+  color: var(--canvas-studio-muted, var(--st-muted));
+  white-space: nowrap;
+  margin-left: auto;
+  font-size: 12px;
+  flex: none;
+}
+.writing-tool summary span,
+.creative-artifact-receipt span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.writing-tool summary svg,
+.creative-artifact-receipt svg {
+  flex: none;
+}
+.writing-tool[data-step-state="running"] details {
+  border-color: var(--canvas-studio-muted, var(--st-line));
+}
+.st-work
+  .writing-tool:is([data-step-state="failed"], [data-step-state="stale"])
+  summary
+  :is(svg:first-child, small) {
+  color: var(--st-danger, #cd514c);
+}
+.st-work .writing-tool:is([data-step-state="planned"], [data-step-state="cancelled"]) summary,
+.st-work
+  .writing-tool:is([data-step-state="planned"], [data-step-state="cancelled"])
+  summary
+  svg:first-child {
+  color: var(--canvas-studio-muted, var(--st-muted));
+}
+.st-work .writing-tool details[open] > summary svg:last-child,
+.st-work .writing-history[open] > summary svg:last-child,
+.st-work .writing-shots details[open] > summary svg:last-child {
+  transform: rotate(180deg);
+}
+.st-work .writing-tool .creative-tool-detail {
+  line-height: 1.7;
+  color: var(--canvas-studio-muted, var(--st-muted));
+  font-size: 12px;
+}
+.st-work .writing-history,
+.st-work .writing-more,
+.st-work .writing-shots {
+  margin: 10px 0;
+  min-width: 0;
+}
+.st-work .writing-history > summary,
+.st-work .writing-more > summary,
+.st-work .writing-shots summary {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--canvas-studio-muted, var(--st-muted));
+  cursor: pointer;
+  padding-block: 4px;
+}
+.writing-history > summary,
+.writing-shots summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+}
+.writing-shots {
+  padding: 12px;
+  border: 1px solid var(--border, var(--st-line));
+  border-radius: 10px;
+}
+.writing-shots progress {
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin: 9px 0;
+  accent-color: var(--primary, var(--st-ink));
+}
+.writing-shots ol {
+  max-height: 200px;
+  overflow: auto;
+  padding: 0 4px;
+}
+.writing-shots li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+.writing-understanding {
+  margin: 12px 0;
+}
+.writing-log .writing-now span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.writing-tool summary:hover,
+.st-work .creative-artifact-receipt:not(:disabled):hover {
+  background: var(--studio-hover, var(--st-soft));
+  border-radius: inherit;
+}

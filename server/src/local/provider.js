@@ -30,6 +30,9 @@ function checkMediaLink(raw, base) {
 
 async function bytes(response, maximum = uploadLimit) {
   if (!response.ok) problem("服务返回 HTTP " + response.status + "，请检查模型、参数或密钥。", 422)
+  return readBoundedBody(response, maximum)
+}
+async function readBoundedBody(response, maximum) {
   if (Number(response.headers.get("content-length")) > maximum) problem("上游返回内容超过接收上限。", 413)
   let size = 0
   const buffers = []
@@ -39,6 +42,39 @@ async function bytes(response, maximum = uploadLimit) {
     buffers.push(chunk)
   }
   return Buffer.concat(buffers)
+}
+// Only a matching size and a known tier can affect the public message. Never
+// pass a provider body (which can include request IDs or keys) to the canvas.
+async function checkImageSizeRejection(response, requested) {
+  if (![400, 422].includes(response.status) || !requested || requested === "auto") return
+  let body
+  try {
+    body = (await readBoundedBody(response, 16 * 1024)).toString("utf8")
+  } catch {
+    return // Fall back to the normal HTTP error.
+  }
+  let message = body
+  try {
+    const value = JSON.parse(body)
+    message = value?.error?.message ?? value?.message ?? value?.error ?? value
+  } catch {
+    // Some gateways return the rejection as plain text.
+  }
+  if (typeof message !== "string") return
+  const match =
+    /Image size ["']?(\d{2,4}x\d{2,4})["']? \(([12348]K) tier\) is not supported by any account in this group\b/i.exec(
+      message,
+    )
+  if (match && match[1].toLowerCase() === requested)
+    problem(
+      "生成失败：当前分组不支持 " +
+        requested.replace("x", " × ") +
+        " px（服务商判为 " +
+        match[2].toUpperCase() +
+        "）。请调整图片分辨率或选择支持该尺寸的分组。",
+      422,
+      "STUDIO_IMAGE_SIZE_UNSUPPORTED",
+    )
 }
 async function json(response, apiKey) {
   const buffer = await bytes(response, 128 * 1024 * 1024)
@@ -89,7 +125,7 @@ export function createProvider(request = fetch, { pollMs = 3000, objectStorage }
       combined,
     )
     const phase = files.length && method.paths.edit ? "edit" : "create"
-    async function call(step, body, taskId) {
+    async function call(step, body, taskId, onSend) {
       const url = requestUrl(connection, method, step, taskId)
       const submitting = body !== undefined
       let payload
@@ -100,6 +136,7 @@ export function createProvider(request = fetch, { pollMs = 3000, objectStorage }
         if (transfer) objectStorage.checkVersion(transfer.version, transfer.modelsVersion)
       }
       combined.throwIfAborted()
+      onSend?.()
       return send(url, {
         method: submitting ? "POST" : "GET",
         headers: {
@@ -141,21 +178,55 @@ export function createProvider(request = fetch, { pollMs = 3000, objectStorage }
     }
     async function chat() {
       const adapter = textAdapter(method, model, refs)
+      let turn = 0
       return runAgent(
         plan,
         files,
-        initialMessages(plan, refs),
+        initialMessages(plan, refs, connection, method),
         async (history, tools) => {
+          const index = ++turn
+          options.onModelStep?.(index, "preparing")
           const payload = adapter.build(history, tools, plan.reasoningEffort)
-          const { raw, parsed } = await parse(await call(phase, payload))
-          return scrub(typeof parsed === "string" ? { content: parsed } : (parsed ?? adapter.parse(raw)))
+          const { raw, parsed } = await parse(
+            await call(phase, payload, undefined, () => options.onModelStep?.(index, "running")),
+          )
+          if (plan.kind === "stage" || plan.kind === "writing_chat") {
+            const reason =
+              raw?.choices?.[0]?.finish_reason ??
+              raw?.stop_reason ??
+              raw?.candidates?.[0]?.finishReason ??
+              raw?.incomplete_details?.reason
+            if (
+              raw?.status === "incomplete" ||
+              [
+                "length",
+                "max_tokens",
+                "max_output_tokens",
+                "MAX_TOKENS",
+                "model_context_window_exceeded",
+              ].includes(reason)
+            )
+              problem(
+                "模型在完成文稿前达到输出上限。本步未采用，已保留之前的成果。请缩小范围或换用支持更长输出的模型。",
+                422,
+                "STUDIO_WRITING_TRUNCATED",
+              )
+          }
+          const reply = scrub(
+            typeof parsed === "string" ? { content: parsed } : (parsed ?? adapter.parse(raw)),
+          )
+          options.onModelStep?.(index, "returned")
+          return reply
         },
         options.onProgress,
+        options.jobId,
       )
     }
     const payload = () => mediaBody(method, model, plan, refs, form, options.boundVoice)
     async function image() {
-      const { raw, parsed } = await parse(await call(phase, payload()))
+      const response = await call(phase, payload())
+      if (!response.ok) await checkImageSizeRejection(response, plan.imageSize)
+      const { raw, parsed } = await parse(response)
       const items =
         parsed === null ? imageItems(method, raw) : Array.isArray(parsed) ? parsed : (parsed?.data ?? [parsed])
       if (!Array.isArray(items) || !items.length) problem("服务没有返回图片，请核对模型和调用方式。", 502)

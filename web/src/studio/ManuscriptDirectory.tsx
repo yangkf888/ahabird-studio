@@ -36,19 +36,21 @@ export function NovelDirectory({ work, count, chapter, disabled, step, select, c
         versions.find((r) => r.adopted && r.stage === "revision") ??
         versions.find((r) => r.adopted && r.stage === "draft")
       const outline = versions.find((r) => r.adopted && r.stage === "outline")
-      const pending = versions.some((r, i) => !r.adopted && versions.findIndex((v) => v.stage === r.stage) === i)
-      const title = manuscript?.title || outline?.title
-      const display = title?.replace(/^第\s*\d+\s*章\s*[·：:]\s*/, "")
-      const titleText =
-        display && !["章节正文", "修订稿", "分章细纲"].includes(display)
-          ? display
-          : manuscript
-            ? "已保存正文"
-            : outline
-              ? "已规划"
-              : versions.length
-                ? "创作中"
-                : "尚未规划"
+      const pending = versions.some(
+        (r, i) => !r.adopted && versions.findIndex((v) => v.stage === r.stage) === i,
+      )
+      const display = [manuscript?.title, outline?.title]
+        .map((title) => title?.replace(/^第\s*\d+\s*章\s*[·：:]\s*/u, ""))
+        .find((title) => title && !["章节正文", "修订稿", "分章细纲"].includes(title))
+      const titleText = display
+        ? display
+        : manuscript
+          ? "已保存正文"
+          : outline
+            ? "已规划"
+            : versions.length
+              ? "创作中"
+              : "尚未规划"
       return {
         n,
         display: titleText,
@@ -321,7 +323,7 @@ export function ComicCanon({
   chapter: number
   select: (step: number, n: number) => void
 }) {
-  const byStage = ["source", "script", "subjects", "shots"]
+  const byStage = ["source", "script", "subjects", "shots", "memory"]
   const available = work.revisions
     .filter((r) => r.adopted && byStage.indexOf(r.stage) > 0)
     .sort((a, b) => a.chapter - b.chapter || byStage.indexOf(a.stage) - byStage.indexOf(b.stage))
@@ -329,7 +331,9 @@ export function ComicCanon({
   return (
     <section className="comic-reference-panel" aria-label="剧集圣经">
       <h2>剧集圣经</h2>
-      <p className="comic-reference-muted">汇集已采用的剧本、主体与分镜，便于核对人物、场景和剧情承接。</p>
+      <p className="comic-reference-muted">
+        汇集已采用的剧本、主体、分镜和承接记忆，便于核对人物、场景和剧情承接。
+      </p>
       {!available.length && <p className="comic-reference-muted">采用第一版剧本后，相关文稿会出现在这里。</p>}
       <div className="comic-bible-timeline">
         <ol>

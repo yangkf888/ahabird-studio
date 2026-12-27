@@ -1,3 +1,4 @@
+import type { CanvasActivity } from "./CanvasExecution"
 import { ChoiceSelect } from "../components/ui/choice-select"
 import { ratioLabel } from "../app/ui/creation-defaults"
 import { useState, useEffect, useRef } from "react"
@@ -29,6 +30,8 @@ export type Job = {
   skillId?: string
   ratio?: string
   resolution?: string
+  imageSize?: string
+  explicitImageSize?: boolean
   duration?: number
   batchIds?: string[]
   documentId: string
@@ -39,14 +42,33 @@ export type Job = {
   groupName?: string
   status: string
   created: string
+  updated?: string
   error?: string
   prompt: string
   resumable?: boolean
   result?: {
-    completed?: { id: string; stage: string; chapter: number; title: string }[]
+    operation?: { summary: string; status: string; evidence?: string[] }
+    shots?: { completed: number; count: number }
+    autoComplete?: boolean
+    writingAction?: { end: string; steps: string[]; manualOnly: boolean }
+    questions?: { title: string; options?: string[] }[]
+    blocked?: boolean
+    incompleteRemake?: boolean
+    inputStage?: "brief" | "source"
+    completed?: { id: string; stage: string; chapter: number; title: string; automatic?: boolean }[]
+    waiting?: { id: string; stage: string; chapter: number; title: string }
+    currentStep?: { stage: string; chapter: number; title: string }
+    startedAt?: string
     current?: string
     total?: number
     proposals?: Proposal[]
+    previousModel?: { model: string; lane: string; method?: string }
+    activity?: CanvasActivity[]
+    remake?: {
+      methodId: string
+      methodTitle: string
+      candidates: { key: string; title: string; revisionId: string }[]
+    }
     trace?: { tool: string; title?: string; ok: boolean }[]
     turns?: number
     text?: string
@@ -151,7 +173,10 @@ export function Runner() {
     >
       <Notice text={warning} />
       {plan ? <GenerationPreview plan={plan} /> : !warning && "正在检查原稿、模型与参考素材…"}
-      <div className="st-row st-end st-plan-actions">
+      <div
+        className="st-row st-end st-plan-actions"
+        data-writing-approval={["writing_chat", "writing_action"].includes(entry.request.kind) || undefined}
+      >
         <button disabled={busy} onClick={() => finish()}>
           取消
         </button>
@@ -174,7 +199,7 @@ export function Runner() {
         </button>
         {plan && (
           <button disabled={busy} className="st-primary" onClick={() => void confirm()}>
-            {busy ? "提交中…" : "确认生成"}
+            {busy ? "提交中…" : entry.request.kind === "writing_chat" ? "确认发送" : "确认生成"}
           </button>
         )}
       </div>
@@ -256,7 +281,8 @@ export function JobResult({ job }: { job: Pick<Job, "result" | "kind"> }) {
   )
 }
 export const labels: Record<string, string> = {
-  sequence: "本轮自动完成",
+  writing_chat: "写作对话",
+  sequence: "连续创作",
   stage: "文稿",
   agent: "Agent",
   text: "文本",
@@ -266,6 +292,7 @@ export const labels: Record<string, string> = {
   music: "音乐",
   queued: "排队中",
   running: "生成中",
+  awaiting_adoption: "待采用",
   success: "已完成",
   failed: "失败",
   cancelled: "已取消",
@@ -336,7 +363,18 @@ export function Tasks({ go }: { go: Go }) {
               jump(1)
               setKind(value)
             }}
-            options={["all", "agent", "text", "image", "video", "audio", "music", "stage", "sequence"].map((k) => ({
+            options={[
+              "all",
+              "agent",
+              "text",
+              "image",
+              "video",
+              "audio",
+              "music",
+              "stage",
+              "sequence",
+              "writing_chat",
+            ].map((k) => ({
               value: k,
               label: labels[k] || "全部类型",
             }))}
@@ -415,8 +453,11 @@ export function Tasks({ go }: { go: Go }) {
           <p className="st-explain">
             {[
               job.skill,
-              job.ratio && ratioLabel(job.ratio),
-              job.resolution,
+              !job.explicitImageSize && job.ratio && ratioLabel(job.ratio),
+              !job.explicitImageSize && (job.imageSize === "auto" ? "尺寸由模型决定" : job.resolution),
+              job.imageSize &&
+                job.imageSize !== "auto" &&
+                "请求尺寸 " + job.imageSize.replace("x", " × ") + " px",
               job.duration && job.duration + " 秒",
               job.result?.turns && job.result.turns + " 次模型调用",
             ]

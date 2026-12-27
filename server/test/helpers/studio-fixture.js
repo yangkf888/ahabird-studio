@@ -7,10 +7,12 @@ import { join } from "node:path"
 import { setTimeout as wait } from "node:timers/promises"
 import { createStudioServer } from "../../src/local/http.js"
 import { mockService } from "./studio-provider.js"
-export const image = readFileSync(new URL("../../../web/public/brand/lingguang-bird-icon.png", import.meta.url))
-export async function boot(t, { extend, container } = {}) {
+export const image = readFileSync(
+  new URL("../../../web/public/brand/lingguang-bird-icon.png", import.meta.url),
+)
+export async function boot(t, { extend, container, writingResponse } = {}) {
   const directory = mkdtempSync(join(tmpdir(), "studio-acceptance-"))
-  const mock = await mockService()
+  const mock = await mockService(0, writingResponse)
   let server, origin
   async function start() {
     server = createStudioServer({ directory, extend, container })

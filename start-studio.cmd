@@ -7,6 +7,7 @@ if errorlevel 1 (
   exit /b 1
 )
 set "STUDIO_SETUP="
+if not exist "server\node_modules\jsonrepair\package.json" set "STUDIO_SETUP=1"
 if not exist "web\dist\index.html" set "STUDIO_SETUP=1"
 if not exist "server\node_modules\aws4fetch\package.json" set "STUDIO_SETUP=1"
 if not exist "server\node_modules\quickjs-emscripten-core\package.json" set "STUDIO_SETUP=1"

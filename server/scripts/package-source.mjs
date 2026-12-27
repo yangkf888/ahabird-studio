@@ -88,6 +88,7 @@ const required = [
   "docs/migration.md",
   "packages/frontend-core/src/agent-skill-metadata.json",
   "server/src/shared/qwen-tts-voice-ids-3.1.json",
+  "server/src/shared/text-protocol.d.ts",
   "web/src/features/creation/inspiration-examples.json",
   "web/src/features/speech/qwen-dialect-presets-3.1.json",
   "web/src/features/speech/qwen-voice-catalog-3.1.json",

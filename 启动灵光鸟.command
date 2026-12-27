@@ -8,7 +8,7 @@ if ! command -v node >/dev/null 2>&1 || ! node -e 'const [major,minor]=process.v
   printf '%s\n' "请先安装 Node.js 24，然后重新双击打开。"
   exit 1
 fi
-if [[ ! -f web/dist/index.html || ! -d server/node_modules/fflate || ! -d server/node_modules/aws4fetch || ! -d server/node_modules/quickjs-emscripten-core || ! -f server/node_modules/@jitl/quickjs-wasmfile-release-sync/dist/emscripten-module.wasm || ( -f package.json && ! -d server/node_modules/@modelcontextprotocol/sdk ) ]]; then
+if [[ ! -f web/dist/index.html || ! -d server/node_modules/jsonrepair || ! -d server/node_modules/fflate || ! -d server/node_modules/aws4fetch || ! -d server/node_modules/quickjs-emscripten-core || ! -f server/node_modules/@jitl/quickjs-wasmfile-release-sync/dist/emscripten-module.wasm || ( -f package.json && ! -d server/node_modules/@modelcontextprotocol/sdk ) ]]; then
   printf '%s\n' '首次启动正在准备工作台，请保留窗口。'
   npm run setup
   npm run build

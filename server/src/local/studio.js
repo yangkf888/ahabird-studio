@@ -6,6 +6,7 @@ import { createAdaptations } from "./adaptation.js"
 import { createDirectorScenes } from "./director.js"
 import { createVoices } from "./voices.js"
 import { sendToCanvas } from "./to-canvas.js"
+import { problem } from "./errors.js"
 
 import { exchangeMethods } from "./methods/packages.js"
 import { checkScripts } from "./methods/scripts.js"
@@ -13,6 +14,8 @@ import { normalizeLibrary } from "./methods/catalog.js"
 import { createJobs } from "./jobs.js"
 import { createWorkspace } from "./work.js"
 import { createModels } from "./models.js"
+import { readableArticle } from "./novel-result.js"
+import { comicCards } from "./comic-cards.js"
 export function extendStudio(db, library, options = {}) {
   const models = createModels(db)
   const objectStorage = createReferenceUploads(db, library, models, options)
@@ -29,6 +32,7 @@ export function extendStudio(db, library, options = {}) {
     createProvider(fetch, { objectStorage }),
     voices,
     objectStorage,
+    adaptation.sources,
   )
   const ideas = createIdeas(db, library, jobs)
   return {
@@ -52,11 +56,31 @@ export function extendStudio(db, library, options = {}) {
         return sendToCanvas(context)
 
       if (context.area === "work") {
+        if (method === "POST" && context.action === "novel-intake")
+          problem("写作助手已更新，请刷新页面后从对话框继续。", 409)
         if (method === "POST" && context.action === "adapt") return adaptation.adapt(context)
         const result = work.handle(context)
+        if (read && context.action && result?.stage) {
+          const article = readableArticle(work, context.id, result)
+          if (["subjects", "shots"].includes(article.stage)) {
+            const source = work
+              .list(context.id)
+              .find((r) => r.chapter === article.chapter && r.adopted && r.stage === "source")
+            const duration =
+              source && work.writingData(context.id, source.id)?.episode?.plan.shotDurationSeconds
+            return { ...article, cards: comicCards(article, duration) }
+          }
+          return article
+        }
         if (read && !context.action) {
-          if (result.project.projectType === "novel") result.adaptations = adaptation.targets(context.id)
-          if (result.project.projectType === "comic") result.sources = adaptation.sources(context.id)
+          if (result.project.projectType === "novel") {
+            result.adaptations = adaptation.targets(context.id)
+            result.novel = jobs.novel(result.project, result.revisions)
+          }
+          if (result.project.projectType === "comic") {
+            result.sources = adaptation.sources(context.id)
+            result.comic = jobs.comic(result.project, result.revisions, result.sources)
+          }
           result.active = jobs.active(context.id)
         }
         return result

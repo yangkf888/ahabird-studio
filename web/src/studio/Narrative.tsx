@@ -9,7 +9,7 @@ import { ProjectAgentPanelToggle } from "../features/agent-chat/ProjectAgentPane
 import { DocumentMarkdown } from "./DocumentMarkdown"
 import { ComicCanon, ComicDirectory, NovelDirectory } from "./ManuscriptDirectory"
 import { ChoiceSelect } from "../components/ui/choice-select"
-import { useState, useEffect, useLayoutEffect, useRef, useMemo, type ReactNode } from "react"
+import { useState, useEffect, useLayoutEffect, useRef, useMemo } from "react"
 import {
   SlidersHorizontal,
   Ratio,
@@ -22,10 +22,10 @@ import {
   BookOpenText,
   RefreshCw,
   Clipboard,
+  ClipboardPaste,
   Download,
   FileUp,
   Layers,
-  Play,
   Save,
   Square,
   ArrowRight,
@@ -35,6 +35,12 @@ import { Notice, Dialog, formatTime, useRead, type Go } from "./common"
 import type { Work, Article, Revision } from "./Project"
 import { apiRequest, normalizeRequestErrorMessage } from "../lib/api"
 import { run, openJob, cancelJob, type Job } from "./Runner"
+import { NovelComicProjectScopeDialog } from "../features/narrative/NovelComicProjectScopeDialog"
+import type { NovelComicScope, NovelComicTarget } from "../features/narrative/novel-comic-project-client"
+import { NovelAssistant } from "./NovelAssistant"
+import { ComicAssistant } from "./ComicAssistant"
+import { ComicCards, type ComicCard } from "../features/narrative/ComicCards"
+import { inFlight, type WritingPanel } from "./WritingProgress"
 const novel = [
   ["brief", "创作简报"],
   ["bible", "小说设定"],
@@ -45,12 +51,14 @@ const novel = [
   ["review", "审稿"],
   ["revision", "修订稿"],
   ["memory", "章节记忆"],
+  ["verification", "修订核验"],
 ]
 const comic = [
   ["source", "改编原文"],
   ["script", "一提剧本"],
   ["subjects", "二提主体"],
   ["shots", "三提分镜"],
+  ["memory", "承接记忆"],
 ]
 const chapterStages = new Set([
   "plan",
@@ -58,6 +66,7 @@ const chapterStages = new Set([
   "review",
   "revision",
   "memory",
+  "verification",
   "source",
   "script",
   "subjects",
@@ -89,7 +98,8 @@ type Props = {
   refresh: () => void
   openPanel: () => void
   panelOpen: boolean
-  assistant: (guide: ReactNode, tools?: ReactNode) => ReactNode
+  assistant: WritingPanel
+  conversationId?: string
 }
 const novelTabs = [
   [2, "故事总纲"],
@@ -100,7 +110,7 @@ const novelTabs = [
   [8, "承接记忆"],
   [6, "章节检查"],
 ] as const
-const comicTabs = ["小说原文", "正式剧本", "主体与场景", "分镜提示词", "剧集圣经"] as const
+const comicTabs = ["小说原文", "正式剧本", "主体与场景", "分镜提示词", "承接记忆", "剧集圣经"] as const
 const stageHints: Record<string, string> = {
   brief: "写下题材、主角、核心冲突和结局方向。采用简报后就可以准备故事架构。",
   bible: "梳理世界观、人物关系和故事规则，给后续章节提供统一依据。",
@@ -116,7 +126,16 @@ const stageHints: Record<string, string> = {
   subjects: "从正式剧本中提取角色、道具与场景，统一视觉设定。",
   shots: "按剧本和主体设定编写分镜提示词，采用后可应用到画布。",
 }
-export function Narrative({ work, go, scope, refresh, openPanel, panelOpen, assistant }: Props) {
+export function Narrative({
+  work,
+  go,
+  scope,
+  refresh,
+  openPanel,
+  panelOpen,
+  assistant,
+  conversationId = "main",
+}: Props) {
   const { project: p, revisions } = work
   const isComic = p.projectType === "comic"
   const stages = isComic ? comic : novel
@@ -141,9 +160,16 @@ export function Narrative({ work, go, scope, refresh, openPanel, panelOpen, assi
   const [planned, planCount] = useState(() =>
     Math.min(10000, Math.max(1, Number.parseInt(readProgress().count) || 1)),
   )
-  const count = Math.max(planned, chapter, ...revisions.map((r) => r.chapter))
+  const count = Math.max(
+    planned,
+    chapter,
+    work.novel?.input.targetChapters ?? 0,
+    ...revisions.map((r) => r.chapter),
+  )
   const [canon, showCanon] = useState(false)
   const [preview, showPreview] = useState(false)
+  const [cards, setCards] = useState<ComicCard[]>([])
+  const [incomplete, setIncomplete] = useState(false)
   const [incoming, importBody] = useState<string>()
   const editor = useRef<HTMLTextAreaElement>(null)
   const pane = useRef<HTMLElement>(null)
@@ -162,18 +188,14 @@ export function Narrative({ work, go, scope, refresh, openPanel, panelOpen, assi
   const [extra, setExtra] = useState("")
   const [job, track] = useState<Job>()
   const [adapting, adapt] = useState(false)
-  const [targetComic, adaptTo] = useState("")
   const sourceInfo = work.sources?.find((r) => r.episode === chapter)
   const [adaptIntent, makeIntent] = useState("")
   const [exporting, prepareExport] = useState(false)
-  const [order, setOrder] = useState<number[]>([])
   const [duration, setDuration] = useState<number>(() => readProgress().duration || 5)
   const [ratio, setRatio] = useState<string>(() => readProgress().ratio || "9:16")
   const [style, setStyle] = useState<string>(() => readProgress().style || "")
   const [options, setOptions] = useState<Record<string, string>>(() => readProgress().options || {})
   const [shotCount, setCount] = useState<number>(() => readProgress().shotCount ?? 0)
-  const [auto, automatic] = useState(false)
-  const [end, until] = useState(stages.length - 1)
   const [showOptions, configure] = useState(false)
   const { value: choices } = useRead<Choices>(isComic ? "/jobs/writing-options" : null)
   useEffect(() => {
@@ -198,6 +220,11 @@ export function Narrative({ work, go, scope, refresh, openPanel, panelOpen, assi
   const loading = loaded !== draftKey
   const original = useRef("")
   const source = step === 0 && chapter === 1 ? work.draft.message : ""
+  const lastReply = conversationId === work.conversationId ? work.messages.at(-1) : undefined
+  const inputMessage =
+    lastReply?.output?.kind === "writing_chat" && lastReply.output.result?.inputStage === key
+      ? work.messages.find((m) => m.jobId === lastReply.jobId && m.role === "user")?.body
+      : undefined
   useEffect(() => {
     let live = true
     report("")
@@ -207,8 +234,11 @@ export function Narrative({ work, go, scope, refresh, openPanel, panelOpen, assi
     write("")
     original.current = ""
     async function load() {
-      const text = viewed ? (await apiRequest<Article>(base + "/" + viewed.id)).body : source
+      const article = viewed ? await apiRequest<Article>(base + "/" + viewed.id) : null
+      const text = article?.body ?? source
       if (!live) return
+      setCards(article?.cards ?? [])
+      setIncomplete(!!article?.incomplete)
       original.current = text
       let draft = null
       try {
@@ -276,7 +306,16 @@ export function Narrative({ work, go, scope, refresh, openPanel, panelOpen, assi
       open(item.id)
       refresh()
     }
-    if (adopt) await apiRequest(base + "/adopt", { body: { id: item.id, expected: chosen?.id } })
+    if (adopt) {
+      const writing = work.novel?.run ?? work.comic?.run
+      if (writing?.status === "awaiting_adoption" && writing.waiting?.id === item.id && !writing.stale) {
+        await apiRequest("/jobs/" + writing.id + "/continue-writing", {
+          body: { documentId: p.id, revisionId: item.id, autoComplete: false, stop: true },
+        })
+      } else {
+        await apiRequest(base + "/adopt", { body: { id: item.id, expected: chosen?.id } })
+      }
+    }
     refresh()
     setStatus(adopt ? "已采用该版本。" : "版本已保存。")
   }
@@ -287,19 +326,17 @@ export function Narrative({ work, go, scope, refresh, openPanel, panelOpen, assi
         (r) => r.stage === name && r.chapter === (chapterStages.has(name) ? chapter : 0) && r.adopted,
       ),
   )
-  const startAuto = step > 0 && !chosen ? step : Math.max(1, firstMissing)
-  async function generate(sequence = false) {
+  async function generate() {
     if (dirty) await save(false)
     const result = await run({
-      kind: sequence ? "sequence" : "stage",
+      kind: "stage",
       documentId: p.id,
       stage: key,
-      chapter: sequence ? chapter : index,
+      chapter: index,
       instructions: extra,
-      ...(sequence ? { from: stages[startAuto][0], to: stages[end][0] } : {}),
       ...options,
       shotCount,
-      duration: key === "shots" || sequence ? duration : undefined,
+      duration: key === "shots" ? duration : undefined,
       style,
       ratio,
       assetIds: work.draft.assets.map((a) => a.id),
@@ -311,10 +348,8 @@ export function Narrative({ work, go, scope, refresh, openPanel, panelOpen, assi
       state = await openJob(state.id)
       track(state)
     }
-    if (sequence) refresh()
     if (state.status !== "success" || !state.result?.revisionId)
       throw new Error(state.error || "任务未生成新版本。")
-    if (sequence) switchTo(end)
     open(state.result.revisionId)
     setExtra("")
     refresh()
@@ -327,6 +362,17 @@ export function Narrative({ work, go, scope, refresh, openPanel, panelOpen, assi
     setExtra("")
     toggleHistory(false)
   }
+  const openStage = (stage: string, n: number) => {
+    const next = stages.findIndex(([name]) => name === stage)
+    if (next >= 0) switchTo(next, n || chapter)
+  }
+  const openSaved = (id: string) => {
+    const row = revisions.find((r) => r.id === id)
+    if (row) {
+      openStage(row.stage, row.chapter)
+      open(row.id)
+    }
+  }
   const candidates = useMemo(() => {
     const approved = new Map<number, Revision>()
     for (const revision of revisions) {
@@ -336,8 +382,9 @@ export function Narrative({ work, go, scope, refresh, openPanel, panelOpen, assi
     }
     return Array.from(approved.values()).sort((a, b) => a.chapter - b.chapter)
   }, [revisions])
-  async function createComic() {
-    const approved = candidates.filter((r) => order.includes(r.chapter))
+  async function createComic(selection: NovelComicScope, target?: NovelComicTarget) {
+    const targetComic = target?.documentId
+    const approved = candidates.filter((r) => selection.chapters.some((c) => c.artifactRevisionId === r.id))
     if (!approved.length) throw new Error("请先选择已经采用的正文。")
     const existing = work.adaptations?.find((x) => x.id === targetComic)
     const { item, episode } = await apiRequest<{ item: { id: string }; episode: number }>(base + "/adapt", {
@@ -345,6 +392,8 @@ export function Narrative({ work, go, scope, refresh, openPanel, panelOpen, assi
         key: adaptIntent,
         targetId: existing?.id,
         expectedEpisodes: existing?.chapters,
+        expectedSourceVersion: selection.expectedDocumentStateVersion,
+        expectedTargetVersion: target?.expectedDocumentStateVersion,
         revisions: approved.map((r) => r.id),
       },
     })
@@ -375,10 +424,18 @@ export function Narrative({ work, go, scope, refresh, openPanel, panelOpen, assi
     prepareExport(false)
   }
   const apply = async () => {
-    const data = await apiRequest<{ nodeCount: number }>(base + "/deploy", {
-      body: { id: viewed.id, duration, ratio, idempotencyKey: crypto.randomUUID() },
+    const selected = revisions.find((r) => r.chapter === chapter && r.stage === "shots" && r.adopted)
+    if (!selected) throw new Error("请先采用本集的分镜候选。")
+    const episode = work.comic?.episodes[chapter]?.settings
+    const data = await apiRequest<{ nodeCount: number; existing?: boolean }>(base + "/deploy", {
+      body: {
+        id: selected.id,
+        duration: episode?.plan.shotDurationSeconds ?? duration,
+        ratio: episode?.ratio ?? ratio,
+        idempotencyKey: crypto.randomUUID(),
+      },
     })
-    if (data.nodeCount) go("/comic/" + p.id + "/canvas")
+    if (data.nodeCount || data.existing) go("/comic/" + p.id + "/canvas")
   }
   useLayoutEffect(() => {
     if (pane.current) pane.current.scrollTop = 0
@@ -396,16 +453,13 @@ export function Narrative({ work, go, scope, refresh, openPanel, panelOpen, assi
     box.style.height = "auto"
     box.style.height = box.scrollHeight + "px"
   }, [body, preview, canon, panelOpen, step, loading])
-  const blocked = busy || loading
+  const blocked = busy || loading || inFlight(work.novel?.run ?? work.comic?.run)
   const adopted = !loading && !!viewed?.adopted && !dirty
   const hasText = !!body.trim()
-  const canAdopt = !blocked && hasText && !adopted
-  const canAdvance = adopted && step + 1 < stages.length
-  const start = () => {
-    until(stages.length - 1)
-    automatic(true)
-  }
-  const next = () => switchTo(step + 1)
+  const canAdopt = !blocked && hasText && !adopted && (!incomplete || dirty)
+  const nextIndex = !isComic && ["draft", "revision", "verification"].includes(key) ? 8 : step + 1
+  const canAdvance = adopted && key !== "memory" && nextIndex < stages.length
+  const next = () => switchTo(nextIndex)
   const create = () => {
     if (count < 10000) {
       planCount(count + 1)
@@ -428,19 +482,14 @@ export function Narrative({ work, go, scope, refresh, openPanel, panelOpen, assi
         : viewed
           ? "待采用"
           : "待创作"
-  const nextLabel = step + 1 < stages.length ? stageName(step + 1) : ""
-  const episodeReady = isComic && adopted && firstMissing === -1 && step > 0
-  const deploy = key === "shots" && adopted
-  const autoButton = !job && firstMissing >= 1 && (
-    <button
-      className="creative-secondary"
-      disabled={blocked || dirty || (!step && !chosen)}
-      title="先采用原稿，再选择自动完成的阶段"
-      onClick={start}
-    >
-      本轮自动完成
-    </button>
-  )
+  const nextLabel = canAdvance ? stageName(nextIndex) : ""
+  const episodeReady =
+    isComic && adopted && (firstMissing === -1 || (!work.comic && firstMissing === 4)) && step > 0
+  const deploy =
+    isComic &&
+    (key === "shots"
+      ? adopted
+      : !dirty && revisions.some((r) => r.stage === "shots" && r.chapter === chapter && r.adopted))
   const nextAction = canAdopt ? (
     <button className="creative-primary" onClick={() => void perform(() => save(true))}>
       采用此版
@@ -546,7 +595,6 @@ export function Narrative({ work, go, scope, refresh, openPanel, panelOpen, assi
           </button>
         )}
         {generateAction}
-        {autoButton}
       </div>
       {!isComic && index > 0 && (
         <details className="novel-quality-actions">
@@ -581,6 +629,16 @@ export function Narrative({ work, go, scope, refresh, openPanel, panelOpen, assi
       <span>{ratio}</span>
     </button>
   ) : null
+  function receiveText(value: string) {
+    if (!value.trim()) throw new Error("没有可导入的文字。")
+    if (Array.from(value).length > 500000 || value.includes("\0"))
+      throw new Error("请使用 50 万字以内的 UTF-8 文稿。")
+    if (body.trim()) importBody(value)
+    else {
+      showPreview(false)
+      change(value)
+    }
+  }
   const reader = (
     <section
       className={"local-writing" + (isComic ? " agent-artifact-reader" : "")}
@@ -599,6 +657,18 @@ export function Narrative({ work, go, scope, refresh, openPanel, panelOpen, assi
             </button>
           </div>
         )}
+        {!isComic &&
+          (key === "review" || key === "verification") &&
+          revisions.some((r) => r.chapter === chapter && r.stage === "verification") && (
+            <div className="local-prose-choice">
+              <button disabled={busy} aria-pressed={key === "review"} onClick={() => switchTo(6)}>
+                审稿报告
+              </button>
+              <button disabled={busy} aria-pressed={key === "verification"} onClick={() => switchTo(9)}>
+                修订核验
+              </button>
+            </div>
+          )}
         <button
           type="button"
           title="历史版本"
@@ -631,21 +701,33 @@ export function Narrative({ work, go, scope, refresh, openPanel, panelOpen, assi
             void perform(async () => {
               if (f.size > 2200000) throw new Error("单次导入最多 50 万字。")
               const text = new TextDecoder("utf-8", { fatal: true }).decode(await f.arrayBuffer())
-              if (Array.from(text).length > 500000 || text.includes("\0"))
-                throw new Error("请使用 50 万字以内的 UTF-8 文稿。")
-              if (body.trim()) importBody(text)
-              else {
-                showPreview(false)
-                change(text)
-              }
+              receiveText(text)
             })
           }}
         />
 
         <button
+          title="粘贴文稿"
+          aria-label="粘贴文稿"
+          disabled={blocked}
+          onClick={() =>
+            void perform(async () => {
+              let clipboard: string
+              try {
+                clipboard = await navigator.clipboard.readText()
+              } catch {
+                throw new Error("无法读取剪贴板。请切换到编辑模式，用 Ctrl+V 或 ⌘V 粘贴。")
+              }
+              receiveText(clipboard)
+            })
+          }
+        >
+          <ClipboardPaste size={16} />
+        </button>
+        <button
           title="复制"
           aria-label="复制文稿"
-          disabled={!body || blocked}
+          disabled={!body || loading || busy}
           onClick={() =>
             void perform(async () => {
               await navigator.clipboard.writeText(body)
@@ -658,7 +740,7 @@ export function Narrative({ work, go, scope, refresh, openPanel, panelOpen, assi
         <button
           title="导出 Markdown"
           aria-label="导出当前文稿"
-          disabled={!body || blocked}
+          disabled={!body || loading || busy}
           onClick={() => download(p.title + "-" + title, body)}
         >
           <Download size={16} />
@@ -668,6 +750,11 @@ export function Narrative({ work, go, scope, refresh, openPanel, panelOpen, assi
           {preview ? "编辑" : "预览"}
         </button>
       </div>
+      {inputMessage && !body.trim() && !viewed && !blocked && (
+        <button className="creative-secondary" onClick={() => receiveText(inputMessage)}>
+          {isComic ? "将刚才的要求带入本集原文" : "将刚才的要求带入创作简报"}
+        </button>
+      )}
       {key === "source" && sourceInfo && (
         <p className="st-source">
           来自《{sourceInfo.title}》第 {sourceInfo.versions.map((r) => r.chapter).join("、")} 章
@@ -676,6 +763,11 @@ export function Narrative({ work, go, scope, refresh, openPanel, panelOpen, assi
             : sourceInfo.updated
               ? " · 原文已有更新，本集保留改编时的版本"
               : ""}
+        </p>
+      )}
+      {!loading && incomplete && (
+        <p className="st-source" role="status">
+          这份历史文稿的返回格式不完整，已保留原版本。请核对已收到的内容，可手动补写后另存版本。
         </p>
       )}
       {loading && loadFailure ? (
@@ -689,6 +781,17 @@ export function Narrative({ work, go, scope, refresh, openPanel, panelOpen, assi
         <p role="status" className="creative-hint">
           正在读取文稿…
         </p>
+      ) : preview && isComic && !dirty && cards.length ? (
+        <ComicCards
+          key={draftKey}
+          stage={key}
+          cards={cards}
+          adopted={adopted}
+          refresh={() => {
+            refresh()
+            reload((n) => n + 1)
+          }}
+        />
       ) : preview && body ? (
         <div className="local-manuscript-read agent-artifact-reader__text is-narrative">
           <DocumentMarkdown
@@ -733,18 +836,13 @@ export function Narrative({ work, go, scope, refresh, openPanel, panelOpen, assi
         <button className="creative-secondary" disabled={!canAdopt} onClick={() => void perform(() => save(true))}>
           采用此版
         </button>
-        {step + 1 < stages.length && (
+        {key !== "memory" && nextIndex < stages.length && (
           <button className="creative-secondary" disabled={blocked || !canAdvance} onClick={next}>
             下一步
             <ArrowRight size={14} />
           </button>
         )}
-        {!panelOpen && (
-          <>
-            {generateAction}
-            {autoButton}
-          </>
-        )}
+        {!panelOpen && !blocked && <>{generateAction}</>}
       </div>
     </section>
   )
@@ -796,9 +894,8 @@ export function Narrative({ work, go, scope, refresh, openPanel, panelOpen, assi
             <button
               className="narrative-project-adapt"
               onClick={() => {
-                setOrder(candidates.map((r) => r.chapter))
+                report("")
                 makeIntent(crypto.randomUUID())
-                adaptTo("")
                 adapt(true)
               }}
             >
@@ -835,7 +932,16 @@ export function Narrative({ work, go, scope, refresh, openPanel, panelOpen, assi
               <div className="narrative-comic-overview">
                 <div className="narrative-comic-overview-title">
                   <span className="narrative-comic-stage-status">
-                    当前阶段：{canon ? "剧集圣经" : step < 2 ? "剧本" : step === 2 ? "主体与场景" : "分镜"}
+                    当前阶段：
+                    {canon
+                      ? "剧集圣经"
+                      : step < 2
+                        ? "剧本"
+                        : step === 2
+                          ? "主体与场景"
+                          : step === 4
+                            ? "承接记忆"
+                            : "分镜"}
                   </span>
                 </div>
                 <span>第 {chapter} 集</span>
@@ -855,8 +961,8 @@ export function Narrative({ work, go, scope, refresh, openPanel, panelOpen, assi
                     <button
                       disabled={busy}
                       key={name}
-                      aria-pressed={i === 4 ? canon : !canon && i === step}
-                      onClick={() => (i === 4 ? showCanon(true) : switchTo(i))}
+                      aria-pressed={i === comic.length ? canon : !canon && i === step}
+                      onClick={() => (i === comic.length ? showCanon(true) : switchTo(i))}
                     >
                       {name}
                     </button>
@@ -920,8 +1026,21 @@ export function Narrative({ work, go, scope, refresh, openPanel, panelOpen, assi
                                 <button
                                   key={i}
                                   disabled={busy}
-                                  aria-pressed={i === step || (i === 5 && step === 7)}
-                                  onClick={() => switchTo(i)}
+                                  aria-pressed={
+                                    i === step ||
+                                    (i === 5 && step === 7) ||
+                                    (i === 6 && key === "verification")
+                                  }
+                                  onClick={() =>
+                                    switchTo(
+                                      i === 5 &&
+                                        revisions.some(
+                                          (r) => r.chapter === chapter && r.stage === "revision" && r.adopted,
+                                        )
+                                        ? 7
+                                        : i,
+                                    )
+                                  }
                                 >
                                   {name}
                                 </button>
@@ -938,7 +1057,54 @@ export function Narrative({ work, go, scope, refresh, openPanel, panelOpen, assi
             </section>
           </main>
         )}
-        {assistant(guidance, tools)}
+        {work.comic && isComic ? (
+          <ComicAssistant
+            key={p.id}
+            work={work}
+            canonGuide={canon?guidance:null}
+            desk={work.comic}
+            chapter={chapter}
+            stage={key}
+            text={body}
+            viewed={viewed}
+            disabled={loading || busy}
+            dirty={dirty}
+            onStage={openStage}
+            onOpen={openSaved}
+            assistant={assistant}
+            refresh={refresh}
+            conversationId={conversationId}
+            editAction={generateAction}
+            onApply={apply}
+            onConfigure={() => configure(true)}
+            tools={tools}
+            options={options}
+            duration={duration}
+            ratio={ratio}
+            style={style}
+            shotCount={shotCount}
+          />
+        ) : work.novel && !isComic ? (
+          <NovelAssistant
+            key={p.id}
+            work={work}
+            desk={work.novel}
+            chapter={chapter}
+            stage={key}
+            text={body}
+            viewed={viewed}
+            disabled={loading || busy}
+            dirty={dirty}
+            onStage={openStage}
+            onOpen={openSaved}
+            assistant={assistant}
+            refresh={refresh}
+            conversationId={conversationId}
+            editAction={generateAction}
+          />
+        ) : (
+          assistant(guidance, tools)
+        )}
       </section>
       {incoming !== undefined && (
         <Dialog title="导入文稿" onClose={() => importBody(undefined)}>
@@ -1019,41 +1185,6 @@ export function Narrative({ work, go, scope, refresh, openPanel, panelOpen, assi
           </button>
         </Dialog>
       )}
-      {auto && (
-        <Dialog title="本轮自动完成" onClose={() => automatic(false)}>
-          <div className="st-block">
-            <p>
-              第 {chapter} {unit}从「{stageName(startAuto)}
-              」起，依次生成并采用新版本。本轮结束后恢复手动采用。图片和视频需要另行确认。
-            </p>
-            <label>
-              本轮最后一步
-              <ChoiceSelect
-                label="本轮最后一步"
-                value={end}
-                onChange={(value) => until(Number(value))}
-                options={stages
-                  .slice(startAuto)
-                  .map((_, i) => ({ value: i + startAuto, label: stageName(i + startAuto) }))}
-              />
-            </label>
-            {isComic && end === stages.length - 1 && (
-              <p>
-                每镜 {duration} 秒 · {ratio} · {shotCount || "自动规划"} 镜
-              </p>
-            )}
-          </div>
-          <button
-            className="st-primary"
-            onClick={() => {
-              automatic(false)
-              void perform(() => generate(true))
-            }}
-          >
-            核对 {end - startAuto + 1} 个阶段
-          </button>
-        </Dialog>
-      )}
       {history && (
         <Dialog title={title + " · 历史版本"} onClose={() => toggleHistory(false)}>
           {!versions.length && <p>尚未保存版本。</p>}
@@ -1117,48 +1248,40 @@ export function Narrative({ work, go, scope, refresh, openPanel, panelOpen, assi
         </Dialog>
       )}
       {adapting && (
-        <Dialog title="选择改编范围" onClose={() => adapt(false)}>
-          <p>每次把选定的章节按顺序合成一集原文，后续修改不会覆盖已保存的改编版本。</p>
-          <label className="st-adapt">
-            改编到
-            <ChoiceSelect
-              label="改编到"
-              value={targetComic}
-              onChange={adaptTo}
-              options={[
-                { value: "", label: "新建漫剧项目" },
-                ...(work.adaptations ?? []).map((p) => ({
-                  value: p.id,
-                  label: p.title + " · 追加第 " + (p.chapters + 1) + " 集",
-                })),
-              ]}
-            />
-          </label>
-          {!candidates.length && <p>请先采用至少一章正文。</p>}
-          {candidates.map((r) => (
-            <label key={r.id} className="st-list-row">
-              <input
-                type="checkbox"
-                checked={order.includes(r.chapter)}
-                onChange={() =>
-                  setOrder(order.includes(r.chapter) ? order.filter((n) => n !== r.chapter) : [...order, r.chapter])
-                }
-              />
-              {r.title} · {r.characters} 字
-            </label>
-          ))}
-          <Notice text={error} />
-          <div className="st-row st-end">
-            <button
-              className="st-primary"
-              disabled={busy || !order.length}
-              onClick={() => void perform(createComic)}
-            >
-              <Play size={15} />
-              {targetComic ? "追加剧集" : "创建漫剧"}
-            </button>
-          </div>
-        </Dialog>
+        <NovelComicProjectScopeDialog
+          disabled={busy}
+          error={error}
+          preview={{
+            version: 1,
+            sourceDocumentId: p.id,
+            documentStateVersion: p.stateVersion,
+            title: p.title,
+            chapters: candidates.map((row) => {
+              const versions = revisions.filter((r) => r.chapter === row.chapter && r.stage === row.stage)
+              return {
+                chapterIndex: row.chapter,
+                proseConfirmationId: row.id,
+                artifactId: row.id,
+                artifactRevisionId: row.id,
+                currentRevisionId: versions[0].id,
+                revisionNumber: versions.length - versions.findIndex((r) => r.id === row.id),
+                title: row.title.replace(/^第\s*\d+\s*章\s*[·：:]\s*/u, ""),
+                characterCount: row.characters,
+                hasPendingEdit: versions[0].id !== row.id || !!(dirty && viewed?.id === row.id),
+              }
+            }),
+            targets: work.adaptations?.map((t) => ({
+              documentId: t.id,
+              title: t.title,
+              documentStateVersion: t.stateVersion,
+              chapters: t.imported ?? [],
+            })),
+          }}
+          onCancel={() => {
+            if (!busy) adapt(false)
+          }}
+          onConfirm={(selection, target) => void perform(() => createComic(selection, target))}
+        />
       )}
     </>
   )

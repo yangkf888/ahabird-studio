@@ -2,8 +2,12 @@
 // Additional terms under AGPLv3 Section 7 are in the root NOTICE.
 import { randomUUID } from "node:crypto"
 import { problem } from "../errors.js"
+import { isAhaBirdRelay } from "../official-channel.js"
 
-export function initialMessages(plan, refs) {
+export function initialMessages(plan, refs, connection, method) {
+  // The AhaBird Chat-to-Gemini converter reads a scalar video_url. Other
+  // compatible providers and custom request scripts keep their own wire shape.
+  const scalarVideo = method?.id === "openai-chat-text" && isAhaBirdRelay(connection)
   const content = [{ type: "text", text: plan.prompt }]
   for (const f of refs) {
     if (f.type === "image") content.push({ type: "image_url", image_url: { url: f.value } })
@@ -12,7 +16,7 @@ export function initialMessages(plan, refs) {
         type: "input_audio",
         input_audio: { data: f.base64, format: f.mimeType === "audio/mpeg" ? "mp3" : f.mimeType.split("/")[1] },
       })
-    else content.push({ type: "video_url", video_url: { url: f.value } })
+    else content.push({ type: "video_url", video_url: scalarVideo ? f.value : { url: f.value } })
   }
   return [
     { role: "system", content: plan.system },
@@ -131,7 +135,7 @@ const geminiSchema = (schema) =>
     : schema && typeof schema === "object"
       ? Object.fromEntries(
           Object.entries(schema)
-            .filter(([key]) => !["additionalProperties", "$schema"].includes(key))
+            .filter(([key]) => !["additionalProperties", "$schema", "uniqueItems"].includes(key))
             .map(([k, v]) => [k, geminiSchema(v)]),
         )
       : schema
@@ -180,10 +184,14 @@ function asGemini(messages, tools, refs, previous) {
       ? {
           tools: [
             {
-              functionDeclarations: tools.map((t) => ({
-                ...t.function,
-                parameters: geminiSchema(t.function.parameters),
-              })),
+              functionDeclarations: tools.map(({ function: fn }) => {
+                // The operation tools have nested conditional JSON schemas.
+                // Keep these out of Gemini's smaller OpenAPI Schema field.
+                const { parameters, ...definition } = fn
+                return JSON.stringify(parameters).includes('"oneOf"')
+                  ? { ...definition, parametersJsonSchema: parameters }
+                  : { ...definition, parameters: geminiSchema(parameters) }
+              }),
             },
           ],
         }

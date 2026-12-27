@@ -80,7 +80,7 @@ function collect(path) {
     /(?:\/(?:README(?:\.template)?|CHANGELOG|HISTORY)\.md|\.d\.[cm]?ts|\.map)$/iu.test(path)
   )
     return
-  if (path.endsWith("/.gitkeep")) return
+  if (path.endsWith("/.gitkeep") || path === "server/src/shared/text-protocol.d.ts") return
   if (path.startsWith("server/src/") && !runtime.has(path)) {
     if (path.endsWith(".js")) return
     assert.ok(

@@ -1,4 +1,6 @@
 import { methodFor, modelMethods, normalizeLibrary } from "./methods/catalog.js"
+import { officialChannel } from "./official-channel.js"
+export { officialChannel, officialOrigin } from "./official-channel.js"
 import { creationDefaults } from "./creation-defaults.js"
 import { problem, text, validate } from "./errors.js"
 
@@ -25,10 +27,6 @@ function agentSettings(data = {}) {
   return { maxCalls, history, reasoningEffort, instructions: instructions.trim() }
 }
 
-export const officialOrigin = "https://api.ahabird.com"
-// A legacy installation may have repurposed its initial channel as a relay.
-// Never redirect it, or its credentials, to the official service.
-export const officialChannel = (c) => c?.id === "default" && c.baseUrl === officialOrigin + "/v1"
 export function checkChannelEndpoint(current, next) {
   if (officialChannel(current) && next && !officialChannel(next))
     problem("内置 AhaBird 渠道的服务地址不可修改。请新增渠道接入其他服务。")

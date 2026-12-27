@@ -1,3 +1,4 @@
+import { CanvasExecution, RemakeCandidates, type CanvasActivity } from "./CanvasExecution"
 import { useConversationDrafts } from "./conversationDrafts"
 import { agentProjectChanged } from "./config/AgentReview"
 import { ratioLabel, useCreationPreferences } from "../app/ui/creation-defaults"
@@ -10,6 +11,7 @@ import {
   useCallback,
   lazy,
   Suspense,
+  Fragment,
   type ReactNode,
   type CSSProperties,
 } from "react"
@@ -34,17 +36,19 @@ import { taskAdapter } from "../features/canvas/v2-canvas-task-adapter"
 import "../styles/workspace-sizing.css"
 import "../features/agent-chat/creative-agent.css"
 import { ProjectAgentPanel, ProjectAgentPanelToggle } from "../features/agent-chat/ProjectAgentPanel"
-import { ProjectAgentPanelResize, readProjectAgentPanelWidth } from "../features/agent-chat/ProjectAgentPanelResize"
 import {
-  ProjectComposer,
-  ProjectWelcome,
-  ConversationActions,
-  CreationPlan,
-  type Conversation,
-} from "./ProjectAgent"
+  ProjectAgentPanelResize,
+  readProjectAgentPanelWidth,
+} from "../features/agent-chat/ProjectAgentPanelResize"
+import { ProjectComposer, ProjectWelcome, ConversationActions, type Conversation } from "./ProjectAgent"
 import { type Kind, type Project, type Go, type Draft, useRead, emptyDraft, Notice, Dialog } from "./common"
 import { generationAdapter, transformAdapter, run, openJob, cancelJob, type Job, JobResult } from "./Runner"
 import { Narrative } from "./Narrative"
+import type { NovelDesk } from "./NovelAssistant"
+import type { ComicDesk } from "./ComicAssistant"
+import type { WritingControls } from "./WritingProgress"
+import { AssistantExecution, ExecutionStep, OperationReceipt, WritingHistory } from "./WritingExecution"
+import type { ComicCard } from "../features/narrative/ComicCards"
 import "../features/canvas/styles/canvas-studio.css"
 import "../features/canvas/styles/canvas-flow-effects.css"
 import "./project-workspace.css"
@@ -64,8 +68,9 @@ export type Revision = {
   sources: string[]
   characters: number
 }
-export type Article = Revision & { body: string }
+export type Article = Revision & { body: string; cards?: ComicCard[]; incomplete?: boolean }
 type Message = {
+  created?: string
   id: string
   role: string
   body: string
@@ -78,7 +83,15 @@ type Message = {
 }
 export type Work = {
   project: Project
-  adaptations?: { id: string; title: string; chapters: number }[]
+  novel?: NovelDesk
+  comic?: ComicDesk
+  adaptations?: {
+    id: string
+    title: string
+    chapters: number
+    stateVersion: number
+    imported?: { chapterIndex: number; proseConfirmationId: string }[]
+  }[]
   sources?: {
     id: string
     episode: number
@@ -87,14 +100,26 @@ export type Work = {
     removed: boolean
     versions: { chapter: number; id: string }[]
   }[]
-  active: { id: string; status: string; kind: string; conversationId?: string }[]
+  active: { id: string; status: string; kind: string; conversationId?: string; activity?: CanvasActivity[] }[]
   revisions: Revision[]
   conversationId: string
   conversations: Conversation[]
   messages: Message[]
   draft: Draft
 }
-function MessageCard({ message, id, updated }: { message: Message; id: string; updated: () => void }) {
+function MessageCard({
+  message,
+  id,
+  thread,
+  updated,
+  record,
+}: {
+  message: Message
+  thread: string
+  id: string
+  updated: () => void
+  record?: ReactNode
+}) {
   const [copied, copy] = useState(false)
   const [error, report] = useState("")
   const output = message.output
@@ -173,7 +198,20 @@ function MessageCard({ message, id, updated }: { message: Message; id: string; u
             ))}
           </div>
         )}
+        {output?.kind === "writing_chat" && <OperationReceipt operation={output.result?.operation} />}
+        {record}
+        {output && ["agent", "text"].includes(output.kind) && <CanvasExecution result={output.result} />}
         <div className={mine ? "local-turn-prompt" : "creative-final-message"}>{message.body}</div>
+        {message.jobId && output?.result?.remake && (
+          <RemakeCandidates
+            key={message.jobId}
+            doc={id}
+            thread={thread}
+            jobId={message.jobId}
+            remake={output.result.remake}
+            updated={updated}
+          />
+        )}
         {output?.result?.assetId && <JobResult job={output} />}
         {!!output?.result?.proposals?.length && (
           <div className="local-agent-candidates">
@@ -241,8 +279,12 @@ function MessageCard({ message, id, updated }: { message: Message; id: string; u
           {message.revisionId && (
             <>
               <button onClick={() => void add("text")}>文稿上画布</button>
-              <button onClick={() => void add("image")}>作为图片提示词</button>
-              <button onClick={() => void add("video")}>作为视频提示词</button>
+              {!output?.result?.incompleteRemake && (
+                <>
+                  <button onClick={() => void add("image")}>作为图片提示词</button>
+                  <button onClick={() => void add("video")}>作为视频提示词</button>
+                </>
+              )}
             </>
           )}
           {output?.result?.assetId && <button onClick={() => void add("asset")}>放到画布</button>}
@@ -310,7 +352,7 @@ export function ProjectPage({
       updateCanvas((n) => n + 1)
     }, 1900)
     return () => clearTimeout(timer)
-  }, [active, work])
+  }, [active, work, revision])
   const [job, setJob] = useState<Job>()
   const [problem, report] = useState("")
   const [bg, setBg] = useState<HTMLDivElement | null>(null)
@@ -364,10 +406,33 @@ export function ProjectPage({
       setPanel(true)
     if (work.project.projectType !== kind && !canvas) go("/" + work.project.projectType + "/" + id)
   }, [work, kind, go, id, canvas, professional, conversationId, draft])
+  const writingRun = work?.novel?.run ?? work?.comic?.run
   useEffect(() => {
-    if (!panel || !scroll.current || !messages.length) return
-    scroll.current.scrollTop = scroll.current.scrollHeight
-  }, [messages.length, panel, pending, conversationId])
+    if (!panel || !scroll.current || (!messages.length && !writingRun)) return
+    const box = scroll.current
+    box.scrollTop = box.scrollHeight
+    // Long progress controls below the transcript must not push a failed
+    // stage or the current confirmation completely above the visible area.
+    const row = box.querySelector<HTMLElement>(
+      '.writing-log [data-step-state="failed"],.writing-log [data-step-state="waiting"],.writing-log [data-step-state="running"],.writing-log [data-step-state="stale"]',
+    )
+    if (row && row.getClientRects().length) {
+      const offset = row.getBoundingClientRect().top - box.getBoundingClientRect().top
+      const inset = Math.min(128, box.clientHeight / 4)
+      if (offset < inset) box.scrollTop += offset - inset
+    }
+  }, [
+    messages.length,
+    job?.result?.activity?.length,
+    panel,
+    pending,
+    conversationId,
+    writingRun?.id,
+    writingRun?.status,
+    writingRun?.completed.length,
+    writingRun?.currentStep?.stage,
+    writingRun?.waiting?.id,
+  ])
   function selectThread(next: string) {
     if (pending || conversationId === next) return
     if (!draft && (brief.message || brief.assets.length || brief.skillId)) edit(brief)
@@ -376,7 +441,30 @@ export function ProjectPage({
     setJob(undefined)
     requestAnimationFrame(() => editor.current?.focus())
   }
-  const send = async () => {
+  // Free messages and a click on a particular manuscript button are different
+  // requests. The decision model reads the chat first. The only browser input
+  // accepted for execution is the saved operation ID and the adoption choice.
+  async function confirmWriting(jobId: string, writing?: WritingControls) {
+    if (writing?.dirty) throw new Error("请先保存编辑中的文稿，再确认创作范围。")
+    const autoComplete = writing?.auto ?? false
+    writing?.resetAuto()
+    const started = await run({ kind: "writing_action", documentId: id, jobId, conversationId, autoComplete })
+    setJob(started)
+    changed()
+  }
+  async function reviewWriting(jobId: string, writing?: WritingControls) {
+    if (pending) return
+    setPending(true)
+    report("")
+    try {
+      await confirmWriting(jobId, writing)
+    } catch (e) {
+      if ((e as { code?: string }).code !== "STUDIO_CANCELLED") report(normalizeRequestErrorMessage(e))
+    } finally {
+      setPending(false)
+    }
+  }
+  const send = async (writing?: WritingControls) => {
     if (!work || pending || readingHistory || !brief.message.trim()) return
     setJob(undefined)
     if (
@@ -392,7 +480,22 @@ export function ProjectPage({
     setPending(true)
     report("")
     try {
-      const initial = await run({ ...requestFromDraft(id, brief, prefs), conversationId })
+      const dialogue =
+        professional && !brief.skillId && (!brief.mode || brief.mode === "agent" || brief.mode === "text")
+      const initial = await run(
+        dialogue
+          ? {
+              kind: "writing_chat",
+              documentId: id,
+              conversationId,
+              message: brief.message.trim(),
+              viewedId: writing?.viewedId,
+              director: writing?.director,
+              assetIds: brief.assets.map((asset) => asset.id),
+              routeKey: brief.output?.routeKey,
+            }
+          : { ...requestFromDraft(id, brief, prefs), conversationId },
+      )
       setJob(initial)
       refresh((n) => n + 1)
       const cleared = emptyDraft()
@@ -402,6 +505,7 @@ export function ProjectPage({
         await new Promise((r) => setTimeout(r, 900))
         if (!mounted.current) return
         current = await openJob(current.id)
+        if (current.result?.activity) setJob(current)
       }
       if (current.status !== "success") {
         report(current.error || "任务已停止。")
@@ -409,6 +513,11 @@ export function ProjectPage({
       }
       setJob(current)
       changed()
+      if (dialogue) {
+        if (current.status === "success" && current.result?.writingAction && !writing?.dirty)
+          await confirmWriting(current.id, writing)
+        else writing?.resetAuto()
+      }
     } catch (e) {
       if ((e as { code?: string }).code !== "STUDIO_CANCELLED") report(normalizeRequestErrorMessage(e))
     } finally {
@@ -438,9 +547,18 @@ export function ProjectPage({
     )
   if (!work) return <div className="st-center">正在打开项目…</div>
   const empty = !messages.length && !pending && !readingHistory
-  const trace = pending ? job?.result?.trace : messages.at(-1)?.output?.result?.trace
   const agentId = professional ? kind + "-project-agent" : "canvas-project-agent"
-  const assistant = (guide?: ReactNode, tools?: ReactNode) => (
+  const lastMessage = messages.at(-1)
+  const chatAnswer = professional && lastMessage?.output?.kind === "writing_chat" ? lastMessage : undefined
+  const replyAction = chatAnswer?.output?.result?.writingAction
+  const responding =
+    professional &&
+    ((job?.kind === "writing_chat" && pending && ["running", "queued"].includes(job.status)) ||
+      work.active.some((task) => task.kind === "writing_chat" && task.conversationId === conversationId))
+  const visibleRun = (writingRun?.conversationId ?? "main") === conversationId ? writingRun : null
+  const recordAt = new Map<string, string>()
+  for (const m of messages) if (m.jobId) recordAt.set(m.jobId, m.id)
+  const assistant = (guide?: ReactNode, tools?: ReactNode, writing?: WritingControls) => (
     <>
       {panel && (
         <ProjectAgentPanelResize
@@ -459,7 +577,7 @@ export function ProjectPage({
       >
         <ConversationActions
           items={history(work.conversations ?? [])}
-          disabled={pending}
+          disabled={pending || !!writing?.running}
           selected={conversationId}
           onSelect={selectThread}
         />
@@ -469,7 +587,6 @@ export function ProjectPage({
         >
           <div className="creative-project" data-canvas="false">
             <div className="creative-thread">
-              <CreationPlan trace={trace} />
               <div
                 className={"creative-transcript" + (empty && !professional ? " creative-transcript--welcome" : "")}
                 ref={scroll}
@@ -488,37 +605,153 @@ export function ProjectPage({
                     }}
                   />
                 )}
-                {messages.map((message) => (
-                  <MessageCard key={message.id} message={message} id={id} updated={changed} />
-                ))}
+                {messages.map((message) => {
+                  const ref = message.jobId
+                  const isAnchor = ref && recordAt.get(ref) === message.id
+                  const current = isAnchor && visibleRun?.id === ref
+                  const record =
+                    writing && isAnchor
+                      ? current
+                        ? writing.record
+                        : !work.active.some((task) => task.id === ref) && (
+                            <WritingHistory
+                              key={ref}
+                              work={work}
+                              writing={writing}
+                              jobId={ref}
+                              output={message.output}
+                              created={message.created}
+                            />
+                          )
+                      : null
+                  const separate = message.role === "user" || !!(current && visibleRun?.status !== "success")
+                  return (
+                    <Fragment key={message.id}>
+                      <MessageCard
+                        message={message}
+                        id={id}
+                        thread={conversationId}
+                        updated={changed}
+                        record={!separate ? record : null}
+                      />
+                      {separate && <AssistantExecution record={record} />}
+                    </Fragment>
+                  )
+                })}
+                {visibleRun && !recordAt.has(visibleRun.id) && (
+                  <AssistantExecution record={writing?.record} />
+                )}
                 {!pending &&
                   work.active
-                    .filter((task) => !task.conversationId || task.conversationId === conversationId)
+                    .filter(
+                      (task) =>
+                        (!writing || !["sequence", "stage"].includes(task.kind)) &&
+                        !(professional && task.kind === "writing_chat") &&
+                        (!task.conversationId || task.conversationId === conversationId),
+                    )
                     .map((task) => (
-                      <div key={task.id} className="creative-thinking">
-                        <LoaderCircle className="agent-chat-spin" size={16} />
-                        任务处理中…
-                        <button
-                          className="creative-secondary"
-                          onClick={() =>
-                            void cancelJob(task.id)
-                              .then(changed)
-                              .catch((e) => report(normalizeRequestErrorMessage(e)))
-                          }
-                        >
-                          停止
-                        </button>
-                      </div>
+                      <CanvasExecution
+                        key={task.id}
+                        result={{ activity: task.activity }}
+                        onStop={() =>
+                          void cancelJob(task.id)
+                            .then(changed)
+                            .catch((e) => report(normalizeRequestErrorMessage(e)))
+                        }
+                      />
                     ))}
-                {pending && (
-                  <div className="creative-thinking" role="status">
-                    <LoaderCircle size={16} className="agent-chat-spin" />
-                    {job ? "任务处理中…" : "正在准备…"}
+                {responding && (
+                  <div className="writing-understanding" role="status">
+                    <ExecutionStep
+                      row={{
+                        key: "preparing",
+                        name: "理解本轮要求",
+                        state: "running",
+                        status: "进行中",
+                        detail: "正在结合项目进度、当前对话和相关文稿理解你的要求。",
+                      }}
+                    />
+                    <button
+                      className="creative-secondary"
+                      onClick={() => {
+                        const activeId =
+                          work.active.find(
+                            (task) => task.kind === "writing_chat" && task.conversationId === conversationId,
+                          )?.id ?? job?.id
+                        if (activeId)
+                          void cancelJob(activeId)
+                            .then(changed)
+                            .catch((e) => report(normalizeRequestErrorMessage(e)))
+                      }}
+                    >
+                      停止
+                    </button>
                   </div>
                 )}
-                {guide}
+                {pending &&
+                  !writing &&
+                  !responding &&
+                  (job ? (
+                    <CanvasExecution
+                      result={job.result}
+                      onStop={() =>
+                        void cancelJob(job.id)
+                          .then(changed)
+                          .catch((e) => report(normalizeRequestErrorMessage(e)))
+                      }
+                    />
+                  ) : (
+                    <div className="creative-thinking" role="status">
+                      <LoaderCircle size={16} className="agent-chat-spin" />
+                      正在准备…
+                    </div>
+                  ))}
+                {chatAnswer?.jobId && replyAction && !responding && (
+                  <div className="writing-dialogue-action">
+                    <button
+                      type="button"
+                      className="creative-primary"
+                      disabled={pending || writing?.running || writing?.dirty}
+                      onClick={() => void reviewWriting(chatAnswer.jobId!, writing)}
+                    >
+                      核对并继续 · {replyAction.end}
+                    </button>
+                    {writing?.dirty && <p className="creative-hint">请先保存正在编辑的文稿。</p>}
+                  </div>
+                )}
+                {chatAnswer && !responding && chatAnswer.output?.result?.questions?.length === 1 && (
+                  <div className="writing-dialogue-action">
+                    {chatAnswer.output.result.questions[0].options?.map((option) => (
+                      <button
+                        type="button"
+                        key={option}
+                        className="creative-secondary"
+                        disabled={pending || !!brief.message.trim()}
+                        onClick={() => {
+                          edit({ ...brief, message: option })
+                          editor.current?.focus()
+                        }}
+                      >
+                        {option}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                {!responding &&
+                  (chatAnswer &&
+                  !chatAnswer.output?.result?.blocked &&
+                  !writing?.needsInput &&
+                  !writing?.running ? (
+                    <details className="writing-dialogue-progress">
+                      <summary>查看项目进度</summary>
+                      {guide}
+                    </details>
+                  ) : (
+                    guide
+                  ))}
               </div>
               <Notice text={error || historyError || problem} />
+              {writing?.footer}
               <ProjectComposer
                 key={conversationId}
                 draft={brief}
@@ -526,8 +759,8 @@ export function ProjectPage({
                 input={editor}
                 context={context}
                 change={edit}
-                pending={pending || readingHistory}
-                send={() => void send()}
+                pending={pending || responding || readingHistory || !!writing?.running}
+                send={() => void send(writing)}
                 openNotes={() => {
                   readNote(undefined)
                   setCopyProblem("")
@@ -578,6 +811,7 @@ export function ProjectPage({
             openPanel={() => setPanel(true)}
             panelOpen={panel}
             assistant={assistant}
+            conversationId={conversationId}
           />
         ) : (
           <Suspense fallback={<div className="st-center">正在打开画布…</div>}>

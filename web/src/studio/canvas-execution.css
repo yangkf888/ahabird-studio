@@ -1,0 +1,32 @@
+.local-canvas-steps {
+  margin: 8px 0 14px;
+  min-width: 0;
+  font-size: 13px;
+}
+.local-canvas-busy {
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+.local-canvas-busy time {
+  font-variant-numeric: tabular-nums;
+}
+.local-canvas-busy button {
+  margin-left: auto;
+}
+.local-remake-settings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+  font-size: 13px;
+}
+.local-remake-settings p {
+  grid-column: 1/-1;
+  color: var(--st-muted);
+  line-height: 1.7;
+}
+.local-remake-settings label {
+  min-width: 0;
+  display: grid;
+  gap: 7px;
+}

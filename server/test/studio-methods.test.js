@@ -6,6 +6,7 @@ import { createServer } from "node:http"
 import { readFileSync } from "node:fs"
 import { boot, image } from "./helpers/studio-fixture.js"
 import { createProvider } from "../src/local/provider.js"
+import { inheritedTextMethod } from "../src/shared/text-protocol.js"
 import { builtins, builtin, normalizeMethod, requestUrl } from "../src/local/methods/catalog.js"
 import { checkScripts, transform } from "../src/local/methods/scripts.js"
 
@@ -256,6 +257,27 @@ test("the shipped catalog offers no per-vendor async video implementations", () 
     for (const channel of ["openai", "ahabird"]) {
       assert.equal(builtins.filter((m) => m.type === type && m.defaults.includes(channel)).length, 1)
     }
+})
+test("all built-in templates stay on the selected channel at every request phase", () => {
+  for (const baseUrl of ["https://api.ahabird.com/v1", "https://relay.example.com/proxy/v1"]) {
+    for (const template of builtins) {
+      for (const phase of Object.keys(template.paths)) {
+        const url = new URL(requestUrl({ baseUrl, model }, template, phase, "item"))
+        assert.equal(url.origin, new URL(baseUrl).origin)
+        if (baseUrl.includes("/proxy/")) assert.ok(url.pathname.startsWith("/proxy/"))
+      }
+    }
+  }
+})
+test("custom text channels use supported endpoints and list format regardless of host", () => {
+  for (const baseUrl of ["https://relay.example.com/v1", "https://models.example.org/proxy/v1"]) {
+    const channel = { baseUrl, protocol: "openai", format: "openai" }
+    assert.equal(inheritedTextMethod(channel, "gpt-5-demo", "text"), undefined)
+    assert.equal(inheritedTextMethod(channel, model, "text", ["responses"]), "openai-text")
+    assert.equal(inheritedTextMethod(channel, model, "vision", ["messages"]), "anthropic-text")
+    assert.equal(inheritedTextMethod(channel, model, "text", ["chat_completions"]), "openai-chat-text")
+    assert.equal(inheritedTextMethod({ ...channel, format: "gemini" }, model, "understanding"), "gemini-text")
+  }
 })
 test("each image protocol serializes its actual references and reads its own result format", async () => {
   const uri = "data:image/png;base64," + sampleImage

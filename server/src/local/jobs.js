@@ -1,7 +1,21 @@
 import { inspectOutputs } from "./output-inspection.js"
 import { channelMethod } from "./methods/catalog.js"
-import { deliverMedia } from "./delivery.js"
-import { planSequence, executeSequence, writingOptions } from "./sequence.js"
+import { deliverMedia, deliverRemake } from "./delivery.js"
+import { prepareRemakeSelection, saveRemake } from "./canvas-video.js"
+import { createCanvasActivity, deliveredActivity, trackedConversation } from "./canvas-activity.js"
+import { writingOptions } from "./sequence.js"
+import { finishWritingChat, planWritingAction, planWritingChat } from "./writing-chat.js"
+import {
+  planNovel,
+  planComic,
+  executeWriting,
+  continueWriting,
+  readNovelDesk,
+  readComicDesk,
+} from "./writing-run.js"
+import { comicResult } from "./comic-progress.js"
+import { initShotStore } from "./comic-shots.js"
+import { novelResult } from "./novel-result.js"
 import { randomUUID, createHash } from "node:crypto"
 import { iso, problem, validate, transaction, pageNumber, text } from "./errors.js"
 import { canvasInput, createPlanCompiler } from "./plans.js"
@@ -30,7 +44,14 @@ function generation(job) {
     ...(plan.kind === "video"
       ? { duration: plan.duration, generateAudio: !!plan.generateAudio, watermark: !!plan.watermark }
       : {}),
-    ...(job.error ? { failure: { code: "GENERATION_FAILED", message: "生成未完成，请在任务中心核对详情。" } } : {}),
+    ...(job.error
+      ? {
+          failure: result?.imageSizeFailure ?? {
+            code: "GENERATION_FAILED",
+            message: "生成未完成，请在任务中心核对详情。",
+          },
+        }
+      : {}),
     result: result?.assetId
       ? {
           ...resultMedia(result.assetId),
@@ -80,6 +101,8 @@ function summary(job) {
     skillId: job.plan.skillId,
     ratio: job.plan.ratio,
     resolution: job.plan.resolution,
+    imageSize: job.plan.imageSize,
+    ...(job.plan.imageSize && job.plan.imageValues ? { explicitImageSize: true } : {}),
     duration: job.plan.duration,
     batchIds: job.plan.batchIds,
     kind: job.plan.kind,
@@ -99,8 +122,21 @@ function summary(job) {
     resumable: Boolean(job.remote_id && job.status !== "success" && !running.has(job.status)),
   }
 }
-const parse = (row) => ({ ...row, plan: JSON.parse(row.plan), result: row.result ? JSON.parse(row.result) : null })
-export function createJobs(db, library, models, work, provider = createProvider(), voices, objectStorage) {
+const parse = (row) => ({
+  ...row,
+  plan: JSON.parse(row.plan),
+  result: row.result ? JSON.parse(row.result) : null,
+})
+export function createJobs(
+  db,
+  library,
+  models,
+  work,
+  provider = createProvider(),
+  voices,
+  objectStorage,
+  sources,
+) {
   db.exec(`
     CREATE TABLE IF NOT EXISTS studio_jobs(
       id TEXT PRIMARY KEY, document_id TEXT NOT NULL REFERENCES projects(id), node_id TEXT, plan TEXT NOT NULL,
@@ -114,6 +150,7 @@ export function createJobs(db, library, models, work, provider = createProvider(
   ).run("服务重启中断了本地任务，请核对上游记录。", iso())
   const approvals = new Map(),
     inflight = new Map()
+  initShotStore(db)
   const readSnapshot = (id) =>
     JSON.parse(db.prepare("SELECT snapshot FROM projects WHERE id=? AND deleted_at IS NULL").get(id).snapshot)
   const compile = createPlanCompiler({ work, library, models, readSnapshot, objectStorage })
@@ -130,8 +167,16 @@ export function createJobs(db, library, models, work, provider = createProvider(
     )
     return job.result.proposals.map((item) => ({ ...item, conversationId: job.plan.conversationId ?? "main" }))
   }
+  const writingHost = { db, work, compile, get, sources }
   function compileRequest(input) {
-    if (input.kind === "sequence") return planSequence(work, input, compile)
+    if (input.kind === "remake_selection")
+      return prepareRemakeSelection({ input, compile, work, library, source: get(text(input.jobId, 100)) })
+    if (input.kind === "writing_chat") return planWritingChat(writingHost, input)
+    if (input.kind === "writing_action") return planWritingAction(writingHost, input)
+    if (input.kind === "sequence") {
+      if (work.project(input.documentId).projectType === "novel") return planNovel(work, input, compile)
+      return planComic(work, input, compile, sources?.(input.documentId), db)
+    }
     if (input.kind !== "proposal") {
       const { plan, confirmation } = compile(input)
       return { plans: [plan], confirmation }
@@ -214,8 +259,12 @@ export function createJobs(db, library, models, work, provider = createProvider(
     if (response.turns) result.turns = response.turns
     if (response.proposals) result.proposals = response.proposals
     if (response.question) result.question = true
+    if (response.incompleteRemake) result.incompleteRemake = true
     transaction(db, () => {
-      if (p.kind === "stage") {
+      if (p.kind === "writing_chat") {
+        Object.assign(result, finishWritingChat(writingHost, job, response))
+        work.addMessage(id, { role: "assistant", body: result.text, jobId: job.id })
+      } else if (p.kind === "stage") {
         // Preserve a late answer as a new candidate. It never adopts or replaces the writer's edits.
         const current = work.latest(id, p.stage, p.chapter)
         const entry = work.save(
@@ -224,13 +273,21 @@ export function createJobs(db, library, models, work, provider = createProvider(
             stage: p.stage,
             chapter: p.chapter,
             title: p.title,
-            body: response.text,
+            ...(p.comic ? comicResult(work, p, response) : novelResult(work, p, response)),
             sources: p.sourceIds,
             parentId: current,
           },
           current === p.parentId ? "agent" : "agent-previous-source",
         )
         result.revisionId = entry.id
+        result.text = entry.body
+        if (p.operationId)
+          work.addMessage(id, {
+            role: "assistant",
+            body: "已保存「" + p.title + "」候选，请核对后选择是否采用。",
+            revisionId: entry.id,
+            jobId: job.id,
+          })
       } else if (!p.nodeId) {
         if (media.length) {
           db.exec("SAVEPOINT place_media")
@@ -243,7 +300,24 @@ export function createJobs(db, library, models, work, provider = createProvider(
             result.nodeIds = []
           }
         }
-        if (response.text && !response.question) {
+        if (response.remake) {
+          result.remake = saveRemake(work, job, response.remake)
+          db.exec("SAVEPOINT place_remake")
+          try {
+            result.nodeIds = deliverRemake(
+              db,
+              job,
+              p.assetIds.map((ref) => library.file(ref)),
+              response.remake.versions,
+            )
+            db.exec("RELEASE place_remake")
+          } catch {
+            db.exec("ROLLBACK TO place_remake")
+            db.exec("RELEASE place_remake")
+            result.nodeIds = []
+            result.text += " 画布未更新，可从项目文稿查看。"
+          }
+        } else if (response.text && !response.question && !response.conversationOnly) {
           const item = work.save(
             id,
             {
@@ -256,9 +330,10 @@ export function createJobs(db, library, models, work, provider = createProvider(
           )
           result.revisionId = item.id
         }
+        deliveredActivity(response, result)
         work.addMessage(id, {
           role: "assistant",
-          body: response.text || (result.nodeIds?.length ? "已生成并放到画布。" : "已保存至素材库。"),
+          body: result.text || (result.nodeIds?.length ? "已生成并放到画布。" : "已保存至素材库。"),
           assetIds: media.map((m) => m.id),
           revisionId: result.revisionId,
           jobId: job.id,
@@ -293,65 +368,75 @@ export function createJobs(db, library, models, work, provider = createProvider(
       try {
         if (closed || controller.signal.aborted) return
         if (job.plan.kind === "sequence") {
-          const result = await executeSequence({
-            plan: job.plan,
+          await executeWriting({
+            job,
             work,
             provider,
             compile,
             connection,
-            files: job.plan.assetIds.map((id) => library.file(id)),
             db,
-            jobId: job.id,
-            signal: controller.signal,
             models,
+            sources,
+            signal: controller.signal,
+            files: job.plan.assetIds.map((id) => library.file(id)),
           })
-          if (!closed && !controller.signal.aborted)
-            db.prepare("UPDATE studio_jobs SET status='success',updated=?,result=?,error=NULL WHERE id=?").run(
-              iso(),
-              JSON.stringify(result),
-              job.id,
-            )
           return
         }
         if (!models.isCurrent(connection.version)) problem("服务配置已变更，请核对后重新提交。", 409)
         const boundVoice = job.plan.voice?.startsWith("cloned:")
           ? voices.resolve(job.plan.voice, connection)
           : undefined
-        const output = await provider.execute(
-          job.plan,
-          connection,
-          job.plan.assetIds.map((id) => library.file(id)),
-          {
-            signal: controller.signal,
-            remoteId: job.remote_id,
-            boundVoice,
-            onProgress: (trace) => {
-              if (!closed && !controller.signal.aborted)
-                db.prepare("UPDATE studio_jobs SET result=?,updated=? WHERE id=?").run(
-                  JSON.stringify({ trace }),
-                  iso(),
-                  job.id,
-                )
-            },
-            onSubmitted: (remoteId) => {
-              if (!closed)
-                db.prepare("UPDATE studio_jobs SET remote_id=?,updated=? WHERE id=?").run(remoteId, iso(), job.id)
-            },
+        const files = job.plan.assetIds.map((id) => library.file(id))
+        const update = (partial) => {
+          if (!closed && !controller.signal.aborted)
+            db.prepare("UPDATE studio_jobs SET result=?,updated=? WHERE id=? AND status='running'").run(
+              JSON.stringify(partial),
+              iso(),
+              job.id,
+            )
+        }
+        const activity = createCanvasActivity(job.plan, files, update)
+        const output = await provider.execute(job.plan, connection, files, {
+          jobId: job.id,
+          signal: controller.signal,
+          remoteId: job.remote_id,
+          boundVoice,
+          onModelStep: activity?.step,
+          onProgress: activity?.tool ?? ((trace) => update({ trace })),
+          onSubmitted: (remoteId) => {
+            if (!closed)
+              db.prepare("UPDATE studio_jobs SET remote_id=?,updated=? WHERE id=?").run(
+                remoteId,
+                iso(),
+                job.id,
+              )
           },
-        )
+        })
         const inspection = job.plan.inspectMedia
           ? await inspectOutputs(job.plan, output.media, controller.signal)
           : undefined
-        if (!closed && !controller.signal.aborted) complete(job, output, inspection)
+        if (!closed && !controller.signal.aborted)
+          complete(job, activity ? { ...output, activity: activity.rows } : output, inspection)
       } catch (error) {
         if (!closed && !controller.signal.aborted) {
           const message =
             error.name === "StudioError" ? error.message : "保存或处理生成结果失败，请在服务商处核对记录。"
-          db.prepare("UPDATE studio_jobs SET status='failed',error=?,updated=? WHERE id=?").run(
-            message,
-            iso(),
-            job.id,
-          )
+          transaction(db, () => {
+            const failure =
+              job.plan.kind === "image" && error.code === "STUDIO_IMAGE_SIZE_UNSUPPORTED"
+                ? JSON.stringify({ imageSizeFailure: { code: "PROVIDER_REJECTED", message } })
+                : null
+            db.prepare(
+              "UPDATE studio_jobs SET status='failed',error=?,result=coalesce(?,result),updated=? WHERE id=?",
+            ).run(message, failure, iso(), job.id)
+            if (job.plan.kind === "writing_chat")
+              work.addMessage(job.document_id, {
+                role: "assistant",
+                jobId: job.id,
+                body: "本轮对话未完成，没有生成或修改文稿。",
+              })
+            if (trackedConversation(job.plan)) recordStoppedConversation(job.id, "failed", message)
+          })
         }
       } finally {
         inflight.delete(job.id)
@@ -378,10 +463,10 @@ export function createJobs(db, library, models, work, provider = createProvider(
         if (index === 0 && plans.length > 1) plan.batchIds = ids
         work.project(plan.documentId)
         if (
-          ["stage", "sequence"].includes(plan.kind) &&
+          ["stage", "sequence", "writing_chat"].includes(plan.kind) &&
           db
             .prepare(
-              "SELECT 1 FROM studio_jobs WHERE document_id=? AND status IN ('running','queued') AND json_extract(plan,'$.kind') IN ('stage','sequence')",
+              "SELECT 1 FROM studio_jobs WHERE document_id=? AND status IN ('running','queued') AND json_extract(plan,'$.kind') IN ('stage','sequence','writing_chat')",
             )
             .get(plan.documentId)
         )
@@ -406,6 +491,35 @@ export function createJobs(db, library, models, work, provider = createProvider(
           now,
           now,
         )
+        if (plan.extension) work.extendNovelTarget(plan.documentId, id, plan.extension)
+        if (plan.operationId) {
+          work.addMessage(plan.documentId, {
+            role: "assistant",
+            jobId: id,
+            assetIds: [],
+            body:
+              (plan.extension ? "已确认扩至 " + plan.extension.targetChapters + " 章。" : "") +
+              "已确认本轮目标「" +
+              (plan.steps?.at(-1)?.title ?? plan.title) +
+              "」。",
+          })
+        } else if (plan.novelGoal || plan.comicGoal) {
+          const goal = plan.novelGoal?.chapterRange
+          const scope =
+            goal && goal.startChapter !== goal.endChapter
+              ? "第 " + goal.startChapter + "–" + goal.endChapter + " 章，"
+              : ""
+          work.addMessage(plan.documentId, {
+            role: "user",
+            jobId: id,
+            assetIds: plan.assetIds,
+            body:
+              plan.instructions ||
+              (work.messages(plan.documentId, 1, plan.conversationId).length === 0 &&
+                work.readBrief(plan.documentId).message) ||
+              scope + "完成到「" + plan.steps.at(-1).title + "」。",
+          })
+        }
         if (!plan.nodeId && !["stage", "sequence"].includes(plan.kind)) {
           work.addMessage(plan.documentId, {
             role: "user",
@@ -427,15 +541,33 @@ export function createJobs(db, library, models, work, provider = createProvider(
     ids.forEach((id, index) => enqueue(id, connections[index]))
     return summary(get(ids[0]))
   }
+  function recordStoppedConversation(id, status, message) {
+    const job = get(id)
+    const result = job.result ?? {}
+    const activity = result.activity ?? []
+    const last = activity.at(-1)
+    if (last && ["running", "preparing"].includes(last.status))
+      Object.assign(last, { status, endedAt: iso() })
+    else activity.push({ name: "处理本轮结果", status })
+    db.prepare("UPDATE studio_jobs SET result=? WHERE id=?").run(JSON.stringify({ ...result, activity }), id)
+    work.addMessage(job.document_id, { role: "assistant", jobId: id, body: message })
+  }
   function stop(id) {
     const job = get(id)
-    if (running.has(job.status)) {
+    if (running.has(job.status) || job.status === "awaiting_adoption") {
       inflight.get(id)?.abort()
       db.prepare("UPDATE studio_jobs SET status='cancelled',error=?,updated=? WHERE id=?").run(
         "已停止本地处理，上游可能仍在运行。",
         iso(),
         id,
       )
+      if (job.plan.kind === "writing_chat")
+        work.addMessage(job.document_id, {
+          role: "assistant",
+          jobId: id,
+          body: "已停止本轮对话，没有生成或修改文稿。",
+        })
+      if (trackedConversation(job.plan)) recordStoppedConversation(id, "cancelled", "已停止本地处理。")
     }
     return summary(get(id))
   }
@@ -537,6 +669,10 @@ export function createJobs(db, library, models, work, provider = createProvider(
       if (method === "POST") {
         if (id === "prepare") return prepare(body)
         if (id === "submit") return submit(body.key)
+        if (action === "continue-writing") {
+          continueWriting({ db, work, models, job: get(id), body, enqueue, sources })
+          return summary(get(id))
+        }
         if (action === "stop") return stop(id)
         if (action === "resume") return resume(id)
       }
@@ -577,12 +713,15 @@ export function createJobs(db, library, models, work, provider = createProvider(
   function active(documentId) {
     return db
       .prepare(
-        "SELECT id,status,json_extract(plan,'$.kind') AS kind,json_extract(plan,'$.conversationId') AS conversationId,updated FROM studio_jobs WHERE document_id=? AND status IN ('queued','running') ORDER BY rowid DESC",
+        "SELECT id,status,json_extract(plan,'$.kind') AS kind,json_extract(plan,'$.conversationId') AS conversationId,json_extract(result,'$.activity') AS activity,updated FROM studio_jobs WHERE document_id=? AND status IN ('queued','running') ORDER BY rowid DESC",
       )
       .all(documentId)
+      .map(({ activity, ...job }) => (activity ? { ...job, activity: JSON.parse(activity) } : job))
   }
   return {
     get,
+    comic: (project, rows, origins) => readComicDesk(db, work, project, rows, origins),
+    novel: (project, rows) => readNovelDesk(db, work, project, rows),
     active,
     proposalList,
     handle,

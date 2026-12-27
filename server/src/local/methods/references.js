@@ -68,7 +68,7 @@ export function prepareReferences(plan, files, method, storage, signal) {
       options: {
         ratio: plan.ratio,
         resolution: plan.resolution,
-        size: plan.kind === "image" ? imageSize(plan) : undefined,
+        size: plan.kind === "image" ? (plan.imageSize ?? imageSize(plan, method.base)) : undefined,
         count: plan.outputSettings?.imageCount,
         quality: plan.outputSettings?.imageQuality,
         transparent: plan.outputSettings?.imageTransparentBackground,

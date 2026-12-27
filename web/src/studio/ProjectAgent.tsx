@@ -29,7 +29,6 @@ import { applyPromptMentionSuggestion, type PromptMentionSuggestion } from "../l
 import { Dialog, formatTime, Notice, useRead, type Draft, type Skill } from "./common"
 import { modeLabel, withDraftAssets } from "./Controls"
 import { ComposerPreferences, DraftOptions } from "./ComposerPreferences"
-import type { Job } from "./Runner"
 import { Skills } from "./Welcome"
 import "../features/agent-chat/project-agent-conversations.css"
 
@@ -209,34 +208,6 @@ export function ProjectWelcome({ choose }: { choose: (text: string) => void }) {
         ))}
       </div>
     </section>
-  )
-}
-const toolNames: Record<string, string> = {
-  search_skills: "查找 Skill",
-  load_skill: "读取 Skill",
-  check_voiceover: "估算口播时长",
-  generate_image: "图片方案",
-  generate_video: "视频方案",
-  write_artifact: "保存文稿",
-  ask_user: "澄清需求",
-  prepare_image_set: "套图方案",
-}
-export function CreationPlan({ trace }: { trace?: NonNullable<Job["result"]>["trace"] }) {
-  if (!trace?.length) return null
-  return (
-    <details className="creative-plan">
-      <summary>
-        创作计划 · {trace.filter((step) => step.ok).length}/{trace.length}
-      </summary>
-      <ol>
-        {trace.map((step, i) => (
-          <li key={i}>
-            {toolNames[step.tool] || step.tool} {step.title}
-            <span>{step.ok ? "已完成" : "需调整"}</span>
-          </li>
-        ))}
-      </ol>
-    </details>
   )
 }
 const referenceLimit = 50

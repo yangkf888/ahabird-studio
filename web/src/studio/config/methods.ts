@@ -3,6 +3,7 @@
 import { apiRequest } from "../../lib/api"
 import demo from "../../../../docs/examples/call-methods/video-demo.json"
 import type { Channel, FetchedModel, Lane, Model, Settings } from "./channels"
+import { inheritedTextMethod } from "../../../../server/src/shared/text-protocol.js"
 
 export type MethodType = "image" | "text" | "video" | "audio" | "music"
 export type MethodSource = "builtin" | "plugin" | "custom"
@@ -39,11 +40,17 @@ export const referenceLabels = {
 export const methodSources = { builtin: "内置", plugin: "插件", custom: "自定义" }
 export const methodTypes = { image: "生图", video: "视频", text: "文本", audio: "音频", music: "音乐" }
 export const methodList = (s: Settings) => [...(s.builtinMethods ?? []), ...(s.callProfiles ?? [])]
-export const defaultMethod = (s: Settings, c: Channel, lane: Lane) =>
-  s.builtinMethods?.find((m) => m.type === methodType(lane) && m.defaults?.includes(c.protocol))
+export const defaultMethod = (s: Settings, c: Channel, lane: Lane, model?: Model) => {
+  const automatic = inheritedTextMethod(c, model?.name, lane)
+  if (automatic && !s.hiddenMethods?.includes(automatic)) {
+    const method = s.builtinMethods?.find((m) => m.id === automatic)
+    if (method) return method
+  }
+  return s.builtinMethods?.find((m) => m.type === methodType(lane) && m.defaults?.includes(c.protocol))
+}
 export const getMethod = (s: Settings, c: Channel, m: Model, lane: Lane) => {
   const id = m.methods?.[lane]
-  return id ? methodList(s).find((t) => t.id === id) : defaultMethod(s, c, lane)
+  return id ? methodList(s).find((t) => t.id === id) : defaultMethod(s, c, lane, m)
 }
 export function withMethod(m: Model, lane: Lane, id?: string): Model {
   const methods = { ...m.methods }
@@ -64,28 +71,22 @@ export function withLane(m: Model, lane: Lane) {
 // different wire format. A model name alone never changes a saved binding.
 export function initialMethod(s: Settings, c: Channel, entry: FetchedModel, kind: Lane): Model {
   const model = { name: entry.name, kinds: [kind] }
-  if (c.protocol === "ahabird") return model
   const tags = entry.types.map((t) => t.toLowerCase().replaceAll("_", "-"))
   const type = methodType(kind)
   const native = c.format === "gemini" || tags.includes("gemini") || tags.includes("google-gemini")
   const match =
-    type === "image"
-      ? native
-        ? "gemini-image"
-        : tags.includes("openai-chat-image")
-          ? "openai-chat-image"
-          : tags.includes("openai-responses-image")
-            ? "openai-responses-image"
-            : undefined
-      : type === "text"
+    type === "text"
+      ? inheritedTextMethod(c, entry.name, kind, tags)
+      : type === "image" && c.protocol !== "ahabird"
         ? native
-          ? "gemini-text"
-          : tags.some((t) => ["anthropic", "claude", "anthropic-messages", "messages"].includes(t))
-            ? "anthropic-text"
-            : tags.some((t) => ["openai-responses", "responses"].includes(t)) && !tags.includes("openai")
-              ? "openai-text"
+          ? "gemini-image"
+          : tags.includes("openai-chat-image")
+            ? "openai-chat-image"
+            : tags.includes("openai-responses-image")
+              ? "openai-responses-image"
               : undefined
         : undefined
+  if (type === "text" && match === defaultMethod(s, c, kind, model)?.id && c.format !== "gemini") return model
   return match && s.builtinMethods?.some((m) => m.id === match) && !s.hiddenMethods?.includes(match)
     ? withMethod(model, kind, match)
     : model

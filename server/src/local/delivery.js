@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto"
 import { readCanvasDocumentSnapshot } from "../modules/canvas/canvas-document.js"
+import { composeOnePassRemakeGraph } from "../modules/agents/creative-agent-remake-delivery.js"
 import { iso } from "./errors.js"
 
 export const slotId = (jobId, index) => "slot-" + jobId + "-" + index
@@ -90,6 +91,40 @@ export function deliverMedia(db, job, media) {
     }
     if (group) group.nodeIds.push(...ids)
   }
+  updateCanvas(db, job, row, snapshot, media)
+  return ids
+}
+
+// Re-read the current snapshot inside the completion transaction. Existing
+// nodes, positions and edits win; a new delivery adds only missing graph items.
+export function deliverRemake(db, job, files, versions) {
+  const row = db
+    .prepare("SELECT snapshot,project_type,cover_id FROM projects WHERE id=? AND deleted_at IS NULL")
+    .get(job.document_id)
+  if (!row || !["canvas", "commerce"].includes(row.project_type)) return []
+  const snapshot = JSON.parse(row.snapshot)
+  const graph = composeOnePassRemakeGraph({
+    snapshot,
+    stepId: job.id,
+    versions,
+    analysisAssets: files.map((f) => ({ id: f.id, mediaType: f.type, originalName: f.originalName })),
+    title: "复刻提示词",
+  })
+  const known = new Set(snapshot.nodes.map((n) => n.id))
+  const nodes = graph.nodes.filter((n) => !known.has(n.id))
+  snapshot.nodes.push(...nodes)
+  for (const edge of graph.edges)
+    if (
+      !snapshot.edges.some((e) => e.id === edge.id || (e.source === edge.source && e.target === edge.target))
+    )
+      snapshot.edges.push({ ...edge, data: { ...edge.data, active: true } })
+  updateCanvas(db, job, row, snapshot, [])
+  return graph.nodes.filter((n) => n.type === "text").map((n) => n.id)
+}
+
+function updateCanvas(db, job, row, snapshot, media) {
+  const id = job.document_id,
+    p = job.plan
   const safe = readCanvasDocumentSnapshot(snapshot).snapshot
   const sequence = db
     .prepare("INSERT INTO project_commands(request_id,fingerprint,document_id) VALUES(?,?,?)")
@@ -101,5 +136,4 @@ export function deliverMedia(db, job, media) {
   const insert = db.prepare("INSERT OR IGNORE INTO project_assets(project_id,asset_id) VALUES (?,?)")
   for (const asset of media) insert.run(id, asset.id)
   for (const assetId of p.assetIds) insert.run(id, assetId)
-  return ids
 }

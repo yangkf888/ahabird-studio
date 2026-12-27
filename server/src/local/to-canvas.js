@@ -1,8 +1,24 @@
 import { slotId } from "./delivery.js"
-import { randomUUID } from "node:crypto"
+import { createHash, randomUUID } from "node:crypto"
 import { validate, text, problem } from "./errors.js"
+import { comicCards } from "./comic-cards.js"
 
 const uuid = () => randomUUID()
+// Personal projects keep their own canvas. Bind a group to the adopted
+// episode versions so reopening it cannot create a second set of tasks.
+export function episodeCanvas(groups, chapter, rows, settings) {
+  if (!settings) return { status: "not_started" }
+  const prefix = "comic-" + chapter + "-"
+  const ids = ["source", "script", "subjects", "shots"].map(
+    (stage) => rows.find((r) => r.adopted && r.chapter === chapter && r.stage === stage)?.id,
+  )
+  const binding = prefix + createHash("sha256").update(JSON.stringify(ids)).digest("hex").slice(0, 24) + "-"
+  const applied = groups.filter((g) => g.id.startsWith(prefix))
+  const same = applied.find(
+    (g) => g.id.startsWith(binding) && Number(g.id.slice(binding.length).split("-")[0]) === g.nodeIds.length,
+  )
+  return { binding, status: same ? "canvas_ready" : applied.length ? "stale" : "not_started" }
+}
 function splitSections(value, pattern) {
   const body = value.trim()
   const lines = body.split(/\r?\n/u)
@@ -41,7 +57,7 @@ export async function sendToCanvas({ id, body, action, studio }) {
   const y = item.snapshot.nodes.reduce((last, n) => Math.max(last, n.position.y + (n.height ?? 360) + 120), 120)
   const nodes = [],
     edges = []
-  let title
+  let title, episodeBinding
   if (action === "deploy") {
     const ref = work.revision(id, body.id)
     validate(ref.stage === "shots" && ref.adopted && item.projectType === "comic", "请先采用本集分镜。")
@@ -56,28 +72,56 @@ export async function sendToCanvas({ id, body, action, studio }) {
       "请确认分镜时长和比例。",
     )
     title = "第 " + ref.chapter + " 集 · 主体与分镜"
-    const subjectSections = splitSections(work.revision(id, subjects.id).body, /^#{2,3}\s+\S/u)
-    const shots = splitSections(ref.body, /^(?:#{1,4}\s*)?(?:镜头\s*\d+|分镜\s*\d+|第\s*\d+\s*镜|shot\s*\d+)/iu)
+    const source = active.find((r) => r.stage === "source")
+    const settings = source && work.writingData(id, source.id)?.episode
+    if (settings && (settings.plan.shotDurationSeconds !== body.duration || settings.ratio !== body.ratio))
+      problem("分镜画幅或时长与确认的制作计划不一致，请重新读取本集。", 409)
+    const canvas = episodeCanvas(item.snapshot.groups, ref.chapter, active, settings)
+    if (canvas.status === "canvas_ready") return { nodeCount: 0, existing: true }
+    episodeBinding = canvas.binding
+    const subjectDoc = work.revision(id, subjects.id)
+    const subjectCards = comicCards(subjectDoc),
+      shotCards = comicCards(ref, body.duration)
+    const subjectSections = subjectCards.length
+      ? subjectCards.map((card) => card.prompt || card.description)
+      : splitSections(subjectDoc.body, /^#{2,3}\s+\S/u)
+    const shots = splitSections(
+      ref.body,
+      /^(?:#{1,4}\s*)?(?:镜头\s*\d+|分镜\s*\d+|第\s*\d+\s*镜|shot\s*\d+)/iu,
+    )
+    const byName = new Map()
     for (const [i, s] of subjectSections.entries()) {
       nodes.push(
-        node("image", titleFor(s, "主体 " + (i + 1)), s, 90 + i * 465, y, {
+        node("image", subjectCards[i]?.name || titleFor(s, "主体 " + (i + 1)), s, 90 + i * 465, y, {
           aspectRatio: "16:9",
           source: "narrative-subject",
         }),
       )
+      byName.set(nodes.at(-1).data.title, nodes.at(-1).id)
     }
     for (const [i, s] of shots.entries()) {
       const left = 90 + 530 * (i % 5),
         top = y + 460 + Math.floor(i / 5) * 900
       const title = titleFor(s, "镜头 " + (i + 1))
       const script = node("text", title, s, left, top)
-      const video = node("video", "视频 · " + title, s, left, top + 410, {
+      const links = [
+        ...new Set((shotCards[i]?.subjects ?? []).map((name) => byName.get(name)).filter(Boolean)),
+      ]
+      const video = node("video", "视频 · " + title, shotCards[i]?.prompt || s, left, top + 410, {
         aspectRatio: body.ratio,
         duration: String(body.duration),
         source: "narrative-shot",
         contextNodeIds: [script.id],
+        ...(links.length ? { referenceNodeIds: links } : {}),
       })
       nodes.push(script, video)
+      for (const source of links)
+        edges.push({
+          id: uuid(),
+          source,
+          target: video.id,
+          data: { canvasConnection: true, active: true, sourceKind: "image", targetKind: "video" },
+        })
       edges.push({
         id: uuid(),
         source: script.id,
@@ -129,8 +173,9 @@ export async function sendToCanvas({ id, body, action, studio }) {
     commands.push({
       type: "upsertGroup",
       group: {
-        id:
-          action === "proposals" && !item.snapshot.groups.some((g) => g.id === "batch-" + body.jobId)
+        id: episodeBinding
+          ? episodeBinding + nodes.length + "-" + uuid()
+          : action === "proposals" && !item.snapshot.groups.some((g) => g.id === "batch-" + body.jobId)
             ? "batch-" + body.jobId
             : uuid(),
         title,

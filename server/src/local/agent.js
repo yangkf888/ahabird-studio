@@ -6,6 +6,8 @@ import { currentAgentSkillSpecs } from "../modules/agents/agent-skill-spec.js"
 import { methodFor } from "./plans.js"
 import { ratios, resolutions } from "./creation-defaults.js"
 import { validate, problem } from "./errors.js"
+import { askWritingAgent } from "./writing-dialogue.js"
+import { videoFirstResult, videoFirstTools } from "./canvas-video.js"
 
 const str = (maximum = 500) => ({ type: "string", minLength: 1, maxLength: maximum })
 const object = (properties, required = Object.keys(properties)) => ({
@@ -78,7 +80,8 @@ const toolsPolicy = `你可以按需调用已定义的工具，或用普通文�
 referenceAssetIds 只能填写本次媒体清单中实际用于生成的 ID，按提示词的 @图片1、@视频1、@音频1 顺序。仅供拆解的参考视频不作为生成输入。没有引用时填空数组。
 用户未给视频生成时长，先用 ask_user 询问，不按默认时长猜测。不要编造视频时长和套图数量。不要将费用说明、推理或自检写入创作正文。
 write_artifact、ask_user、generate_image、generate_video 与 prepare_image_set 作为本轮唯一一个最终工具调用。禁止声称已提交模型生成、生成媒体或已采用作品。`
-const plainResult = (content) => (Array.isArray(content) ? content.map((s) => s?.text ?? "").join("\n") : content)
+const plainResult = (content) =>
+  Array.isArray(content) ? content.map((s) => s?.text ?? "").join("\n") : content
 
 function perform(call, plan, files, analysisOnly) {
   const name = call.function?.name
@@ -162,12 +165,13 @@ function perform(call, plan, files, analysisOnly) {
   })
   return { text: proposals.map((p) => "## " + p.title + "\n" + p.prompt).join("\n\n"), proposals }
 }
-export async function runAgent(plan, files, messages, chat, progress = () => {}) {
+export async function runAgent(plan, files, messages, chat, progress = () => {}, jobId) {
+  if (plan.kind === "writing_chat") return askWritingAgent(plan, messages, chat)
   const trace = []
   // A reference supplied for a remake stays analysis-only even when the
   // model discovers the method during a tool call instead of at startup.
   const remake = /remake|复刻|复拍|仿拍|照着拍|参考片|复制.*视频/i
-  let analysisOnly = remake.test([plan.skillId, plan.skill, plan.prompt].join(" "))
+  let analysisOnly = !!plan.videoFirst || remake.test([plan.skillId, plan.skill, plan.prompt].join(" "))
   const maxCalls = plan.toolRounds || 1
   if (maxCalls > 1)
     messages[0] = {
@@ -180,8 +184,20 @@ export async function runAgent(plan, files, messages, chat, progress = () => {})
         JSON.stringify(files.map(({ id, type, originalName }) => ({ id, type, originalName }))),
     }
   for (let step = 1; step <= maxCalls; step++) {
-    const tools = step < maxCalls ? studioAgentTools : undefined
+    const tools = plan.videoFirst
+      ? videoFirstTools(plan, studioAgentTools)
+      : step < maxCalls
+        ? studioAgentTools
+        : undefined
     const reply = await chat(messages, tools)
+    if (plan.videoFirst) {
+      const result = videoFirstResult(plan, reply, jobId)
+      if (result) return { ...result, trace, turns: step }
+      validate(
+        tools?.some((t) => t.function.name === reply.tool_calls[0]?.function?.name),
+        "视频模型没有返回本轮允许的结果，请核对调用方式。",
+      )
+    }
     const calls = reply?.tool_calls
     if (!calls?.length) {
       const value = plainResult(reply?.content)

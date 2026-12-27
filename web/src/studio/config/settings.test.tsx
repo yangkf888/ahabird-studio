@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react"
 import { afterEach, beforeEach, it, expect, vi } from "vitest"
 import { SettingsDialog } from "../Settings"
-import { initialMethod, withMethod, withLane, type CallMethod } from "./methods"
+import { initialMethod, withMethod, withLane, getMethod, type CallMethod } from "./methods"
 import { cliCommands, registration } from "./AgentAccess"
 import { validDefaults, selectedRoutes, inferLane, type Settings } from "./channels"
 import { withDraftAssets, draftScene } from "../Controls"
@@ -730,4 +730,40 @@ it("does not submit an invalid duration and retains all edits when reopening the
   expect(payload("/api/settings", "PUT")).toBeUndefined()
   expect(screen.getByRole("alert").textContent).toContain("1 至 60")
   expect(screen.getByRole("heading", { name: "创作偏好" })).toBeTruthy()
+})
+
+it("shows the effective protocol of each official model and respects purpose-specific changes", async () => {
+  const s = methodsFixture()
+  const c = s.channels[0]
+  Object.assign(c, { id: "default", baseUrl: "https://api.ahabird.com/v1" })
+  s.builtinMethods!.push(
+    exampleMethod("anthropic-text", "text", "Messages 协议文本"),
+    exampleMethod("openai-text", "text", "Responses 协议文本"),
+  )
+  const expected = [
+    ["claude-demo", "anthropic-text"],
+    ["gemini-4-example", "gemini-text"],
+    ["gpt-5-demo", "openai-text"],
+    ["compatible-example", "openai-chat-text"],
+  ] as const
+  for (const [name, method] of expected) {
+    for (const lane of ["text", "vision", "understanding", "audioUnderstanding"] as const) {
+      expect(getMethod(s, c, { name, kinds: [lane] }, lane)?.id).toBe(method)
+      expect(
+        getMethod(s, c, { name, kinds: [lane], methods: { [lane]: "openai-chat-text" } }, lane)?.id,
+      ).toBe("openai-chat-text")
+    }
+  }
+  const relay = { ...c, baseUrl: "https://gateway.example/v1", protocol: "openai" as const }
+  expect(getMethod(s, relay, { name: "gemini-mock", kinds: ["text"] }, "text")?.id).toBe("openai-chat-text")
+  expect(
+    initialMethod(s, relay, { name: "test-model", types: ["openai-response"] }, "text").methods?.text,
+  ).toBe("openai-text")
+  expect(initialMethod(s, relay, { name: "test-model", types: ["anthropic"] }, "text").methods?.text).toBe(
+    "anthropic-text",
+  )
+  expect(
+    initialMethod(s, relay, { name: "test-model", types: ["gemini"] }, "understanding").methods
+      ?.understanding,
+  ).toBe("gemini-text")
 })
