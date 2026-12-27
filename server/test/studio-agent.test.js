@@ -108,6 +108,67 @@ test("the voiceover tool uses local estimates, and a plain compatible client can
   assert.equal(f.mock.calls.at(-1).data.tools, undefined)
 })
 
+const toolReply = (id, name, args) => ({
+  tool_calls: [{ id, type: "function", function: { name, arguments: JSON.stringify(args) } }],
+})
+
+test("voiceover feedback names missing and extra fields before a valid correction within the same budget", async () => {
+  const text = "檐下的雨停了。"
+  const prompt = "检查这句台词能否在 4 秒内说完：" + text
+  const result = await runAgent(
+    { system: "test", toolRounds: 3, prompt },
+    [],
+    [{ role: "system", content: "test" }, { role: "user", content: prompt }],
+    async (history, tools) => {
+      const last = history.at(-1)
+      if (last.role === "user") return toolReply("first", "check_voiceover", { text, language: "多余的参数值" })
+      const feedback = JSON.parse(last.content)
+      if (last.tool_call_id === "first") {
+        assert.match(feedback.error, /缺少必填字段 durationSeconds/)
+        assert.match(feedback.error, /未确定时先询问用户/)
+        assert.match(feedback.error, /未定义的字段 language/)
+        assert.match(feedback.error, /text、durationSeconds、pace/)
+        assert.doesNotMatch(feedback.error, /\$|檐下|多余的参数值/)
+        return toolReply("second", "check_voiceover", { text, durationSeconds: 4 })
+      }
+      assert.equal(last.tool_call_id, "second")
+      assert.equal(feedback.durationSeconds, 4)
+      assert.equal(tools, undefined)
+      return { content: "已完成粗估。" }
+    },
+  )
+  assert.equal(result.turns, 3)
+  assert.deepEqual(
+    result.trace.map((row) => row.ok),
+    [false, true],
+  )
+  assert.doesNotMatch(JSON.stringify(result.trace), /檐下|多余的参数值/)
+})
+
+test("image set feedback distinguishes fields within the same item without creating a proposal", async () => {
+  const item = { title: "示例", prompt: "白底", aspectRatio: "1:1", referenceAssetIds: [], role: "main" }
+  const result = await runAgent(
+    { system: "test", toolRounds: 2, prompt: "准备两张商品图" },
+    [],
+    [{ role: "system", content: "test" }],
+    async (history, tools) => {
+      if (tools)
+        return toolReply("set", "prepare_image_set", {
+          mainCount: 1,
+          detailCount: 1,
+          items: [item, { role: "detail" }],
+        })
+      const { error } = JSON.parse(history.at(-1).content)
+      assert.match(error, /items\[1\].*缺少必填字段 prompt/)
+      assert.match(error, /items\[1\].*缺少必填字段 referenceAssetIds/)
+      assert.doesNotMatch(error, /items\[0\]|白底/)
+      return { content: "请补充详情图要求。" }
+    },
+  )
+  assert.equal(result.trace[0].ok, false)
+  assert.equal(result.proposals, undefined)
+})
+
 test("a model cannot select non-attached assets or call an unsupported execution tool", async () => {
   let n = 0
   const result = await runAgent(

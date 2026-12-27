@@ -3,6 +3,7 @@ import { estimateCreativeVoiceover } from "../modules/agents/creative-agent-voic
 import { readImageSetInput } from "../modules/agents/creative-agent-image-set.js"
 import { searchStudioSkills, studioSkills } from "../modules/agents/studio-skills.js"
 import { currentAgentSkillSpecs } from "../modules/agents/agent-skill-spec.js"
+import { describeAgentDecisionIssue } from "../shared/agent-decision-diagnostic-summary.js"
 import { methodFor } from "./plans.js"
 import { ratios, resolutions } from "./creation-defaults.js"
 import { validate, problem } from "./errors.js"
@@ -94,14 +95,15 @@ function perform(call, plan, files, analysisOnly) {
     problem("工具参数须为完整 JSON。")
   }
   const issues = checkToolArguments(fn.parameters, args)
-  if (issues.length)
-    problem(
-      "请补齐或修正工具参数：" +
-        issues
-          .slice(0, 5)
-          .map((i) => i.path)
-          .join("、"),
-    )
+  if (issues.length) {
+    // Missing and unknown fields are reported on their parent, often "$".
+    const feedback = issues.slice(0, 5).map(describeAgentDecisionIssue)
+    if (issues.some(({ path, rule }) => path === "$" && rule.startsWith("unknownField:")))
+      feedback.push("顶层仅允许填写 " + Object.keys(fn.parameters.properties).join("、"))
+    if (issues.some(({ rule }) => rule === "required:durationSeconds"))
+      feedback.push("请沿用用户已确定的时长，未确定时先询问用户")
+    problem(`请修正 ${fn.name} 的参数。${feedback.join("。")}。`)
+  }
   if (name === "search_skills")
     return {
       observation: searchStudioSkills(args.query)
