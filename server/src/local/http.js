@@ -110,6 +110,7 @@ export function createStudioServer({ directory, extend = extendStudio, instance,
     const host = container && req.headers.host === "localhost:" + req.socket.localPort ? req.headers.host : loopback
     const origin = "http://" + host
     res.setHeader("Cache-Control", "no-store")
+    res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive")
     res.setHeader("X-Content-Type-Options", "nosniff")
     res.setHeader("Referrer-Policy", "no-referrer")
     res.setHeader("Cross-Origin-Resource-Policy", "same-origin")

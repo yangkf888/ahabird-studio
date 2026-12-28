@@ -1,5 +1,9 @@
 # 模型接入
 
+本页讲解 [AhaBird Studio 个人版](https://ahabird.com/studio#models)的模型设置。只想试排分镜时，可以先[使用随附练习](../README.md#试做第一集)，无需密钥。模型服务可自行选择。
+
+内置 AhaBird 渠道显示服务根地址，工作台会自动补齐对应接口路径。直接写 HTTP 或 SDK 客户端时请按 [AhaBird API 快速开始](https://api.ahabird.com/docs)配置，分别核对[文本协议](https://api.ahabird.com/docs/text-models)、[多图参考](https://api.ahabird.com/docs/edits)和[视频任务](https://api.ahabird.com/docs/videos)。不要把密钥写进链接、截图或公开问题。
+
 ## 渠道和 Key 分组
 
 打开「模型设置 → 渠道」。同一家服务商的多个密钥可以分开管理，每个分组只使用自己的 API Key 和模型列表。

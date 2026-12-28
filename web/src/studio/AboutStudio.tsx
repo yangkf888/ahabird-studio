@@ -30,6 +30,14 @@ export function AboutStudio() {
                 <p>个人版 · v{version}</p>
               </div>
             </div>
+            <div className="st-about-links">
+              <a href="https://ahabird.com/studio" target="_blank" rel="noopener noreferrer">
+                个人版使用指南 <ArrowUpRight size={14} aria-hidden />
+              </a>
+              <a href="https://ahabird.com/about" target="_blank" rel="noopener noreferrer">
+                产品与版本 <ArrowUpRight size={14} aria-hidden />
+              </a>
+            </div>
             <div className="st-about-license">
               <strong>GNU AGPL v3.0</strong>
               <p>

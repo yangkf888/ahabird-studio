@@ -205,7 +205,7 @@ export function parseTool(name, raw, grant) {
 
 function toolServer(grant, invoke) {
   const server = new Server(
-    { name: "ahabird-studio", version: "0.2.1" },
+    { name: "ahabird-studio", version: "0.2.2" },
     {
       capabilities: { tools: {} },
       instructions:

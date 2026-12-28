@@ -33,7 +33,9 @@ describe("personal studio navigation", () => {
       )
       expect(screen.getByRole("button", { name: "模型设置" })).toBeTruthy()
       expect(screen.getByRole("button", { name: "对象存储" })).toBeTruthy()
-      expect(screen.getByRole("link", { name: "在线版" }).getAttribute("href")).toBe("https://ahabird.com")
+      const online = screen.getByRole("link", { name: "在线版" })
+      expect(online.getAttribute("href")).toBe("https://ahabird.com/create")
+      expect(online.getAttribute("rel")).toBe("noopener noreferrer")
       expect(screen.queryByRole("button", { name: "个人空间" })).toBeNull()
       expect(screen.queryByText("本机工作空间")).toBeNull()
       expect(screen.getByRole("button", { name: "项目" })).toBeTruthy()
@@ -63,6 +65,15 @@ describe("personal studio navigation", () => {
       expect(dialog.getByRole("link", { name: "AhaBird Studio · 灵光鸟" }).getAttribute("href")).toBe(
         "https://ahabird.com/",
       )
+      for (const [label, url] of [
+        ["个人版使用指南", "https://ahabird.com/studio"],
+        ["产品与版本", "https://ahabird.com/about"],
+      ]) {
+        const entry = dialog.getByRole("link", { name: label })
+        expect(entry.getAttribute("href")).toBe(url)
+        expect(entry.getAttribute("target")).toBe("_blank")
+        expect(entry.getAttribute("rel")).toBe("noopener noreferrer")
+      }
       const link = dialog.getByRole("link", { name: "下载当前版本源码" })
       expect(link.getAttribute("href")).toBe("/legal/AhaBird-Studio-source.zip")
       expect(link.hasAttribute("download")).toBe(true)

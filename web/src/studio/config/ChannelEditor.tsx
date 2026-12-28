@@ -271,7 +271,7 @@ export function ChannelEditor({ s, selected, select, groupId, choose, change, co
               autoComplete="off"
               spellCheck={false}
               readOnly={fixed}
-              aria-describedby={fixed ? "cfg-address-note" : "cfg-address-help"}
+              aria-describedby={fixed ? "cfg-address-note cfg-origin-help" : "cfg-address-help"}
               placeholder="https://api.example.com"
               value={channel.baseUrl}
               onChange={(e) => addressChange(e.target.value)}
@@ -280,7 +280,12 @@ export function ChannelEditor({ s, selected, select, groupId, choose, change, co
                   setChannel({ baseUrl: channelAddress(channel.baseUrl) })
               }}
             />
-            {!fixed && (
+            {fixed ? (
+              <small id="cfg-origin-help">
+                内置地址无需添加 /v1。
+                <a href="https://api.ahabird.com/docs" target="_blank" rel="noopener noreferrer">官方接入文档</a>
+              </small>
+            ) : (
               <small id="cfg-address-help">填写域名即可，接口自动补齐版本路径。自定义前缀请完整填写。</small>
             )}
           </div>

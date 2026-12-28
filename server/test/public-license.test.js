@@ -89,3 +89,22 @@ test("README images in docs are explicitly included in the source archive and Do
     assert.ok(readFileSync(new URL("../../" + path, import.meta.url)).length > 0, path)
   }
 })
+
+test("the published README leads to official release assets and keeps local setup separate from hosted services", () => {
+  const readme = read("README.md")
+  const links = new Set([...readme.matchAll(/(?:href="|\()(https:\/\/[^"\s)]+)/gu)].map((match) => match[1]))
+  const latest = "https://github.com/yangkf888/ahabird-studio/releases/latest"
+  for (const url of [
+    latest,
+    latest + "/download/AhaBird-Studio.zip",
+    latest + "/download/AhaBird-Studio-source.zip",
+    "https://ahabird.com/studio",
+    "https://ahabird.com/create",
+    "https://ahabird.com/about",
+    "https://api.ahabird.com/docs",
+  ]) {
+    assert.ok(links.has(url), url)
+  }
+  assert.ok(![...links].some((url) => url.startsWith("https://canvas.ahabird.com")))
+  assert.match(read("web/index.html"), /name="robots" content="noindex,nofollow,noarchive"/u)
+})

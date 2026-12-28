@@ -95,7 +95,7 @@ export function Navigation({
             </button>
             <a
               className="st-nav-external"
-              href="https://ahabird.com"
+              href="https://ahabird.com/create"
               target="_blank"
               rel="noopener noreferrer"
               title="AhaBird 在线版"
@@ -152,7 +152,7 @@ export function HomeHeader({ go }: { go: Go }) {
         >
           <GitHubIcon size={18} aria-hidden />
         </a>
-        <a href="https://ahabird.com" target="_blank" rel="noopener noreferrer" className="home-online">
+        <a href="https://ahabird.com/create" target="_blank" rel="noopener noreferrer" className="home-online">
           <Cloud size={15} />
           在线版
         </a>

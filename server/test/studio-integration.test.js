@@ -21,6 +21,10 @@ test("all public Skill instructions and resources can be compiled for local use"
 
 test("loopback host checks origin and explicit client header, settings never persist the key", async (t) => {
   const f = await boot(t)
+  const local = await f.call("/info")
+  assert.equal(local.status, 200)
+  assert.match(local.headers.get("x-robots-tag") || "", /noindex/u)
+  assert.equal(local.headers.get("cache-control"), "no-store")
   assert.equal((await fetch(f.origin + "/api/info")).status, 403)
   assert.equal((await f.call("/projects", {}, "POST", { origin: "https://untrusted.invalid" })).status, 403)
   assert.equal(

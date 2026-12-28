@@ -15,8 +15,9 @@
 </p>
 
 <p align="center">
-  <strong>灵光鸟个人版 · 开源 AI 创作工作台</strong><br>
-  从小说到漫剧，用无限画布排分镜。
+  <strong>AhaBird Studio 是灵光鸟开源个人版，一款在本机运行的 AI 创作工作台。</strong><br>
+  写小说、改编漫剧、在无限画布上排分镜，也可以用商品图和参考视频制作电商内容。<br>
+  <sub>A local, open-source workspace for novels, motion comics, storyboards and product videos. Run with Docker or Node.js and connect your preferred model provider.</sub>
 </p>
 
 <p align="center">
@@ -31,8 +32,12 @@
   <a href="#试做第一集">离线试做</a> ·
   <a href="#接入模型">接入模型</a> ·
   <a href="#联系方式">联系方式</a> ·
-  <a href="https://ahabird.com/">在线版</a>
+  <a href="https://ahabird.com/studio">个人版指南</a> ·
+  <a href="https://ahabird.com/create">在线创作</a> ·
+  <a href="https://api.ahabird.com/docs">API 文档</a>
 </p>
+
+**先试用再接模型。** 本机启动无需注册，随附的[第一集练习](#试做第一集)可以在不调用模型的情况下完成。真实生成需要自己配置模型，使用费用由服务商决定。软件许可见 [AGPL-3.0-only](LICENSE) 与 [NOTICE](NOTICE)。
 
 <p align="center">
   <picture>
@@ -43,7 +48,17 @@
 
 <p align="center"><sub>个人版实拍 · 《听潮录》概念画布。设定图取自灵光鸟公开灵感库，手动放入画布，右侧为演示对话。</sub></p>
 
-**无需注册或填写 API Key，就能在本机写稿、排分镜、整理素材。** 接入自己的模型后，还可以让 Agent 帮你推敲剧情、编写提示词，或从一张商品图开始制作详情页和短视频脚本。
+## 灵光鸟的三个产品怎么选？
+
+| 想做的事 | 从这里开始 | 使用条件 |
+| --- | --- | --- |
+| 自己管理项目、素材与模型 | [AhaBird Studio 开源个人版](https://ahabird.com/studio) | 下载后在本机启动。可选其他兼容服务 |
+| 直接在浏览器里创作、与团队共享素材 | [灵光鸟在线版](https://ahabird.com/cloud) | 登录云端工作区，按空间权限和任务确认使用 |
+| 为自己的应用接入文本、图片与视频模型 | [AhaBird API](https://api.ahabird.com/docs) | 选择协议，按密钥可用的模型与分组调用 |
+
+[查看产品与版本](https://ahabird.com/about)。本仓库发布的是个人版。独立的在线服务不在本仓库的开源范围内，旧浏览器画布和 Studio 的项目也不会自动合并。
+
+**项目和素材默认保存在本机。** 选择外部模型或主动上传时，选定内容会发送给服务商。默认会读取官方灵感目录，联网范围与关闭方法见[数据、备份与更新](#数据备份与更新)。
 
 ## 快速开始
 
@@ -170,7 +185,7 @@ npm run open
 
 ## 接入模型
 
-打开 **模型设置**，使用 [AhaBird API](https://api.ahabird.com/) 或其他兼容服务。只想让 Agent 帮忙写稿时，先配置一个对话模型就够了。
+打开 **模型设置**，使用 [AhaBird API](https://api.ahabird.com/) 或其他兼容服务。只想让 Agent 帮忙写稿时，先配置一个对话模型就够了。内置渠道已设好根地址，无需再填 `/v1`。开发者可按[快速开始](https://api.ahabird.com/docs)区分 HTTP 和 SDK 地址，再查看[当前密钥可用的模型](https://api.ahabird.com/docs/models)。
 
 1. **渠道**　内置 AhaBird 的地址固定为 `https://api.ahabird.com`。使用其他服务时点「新增渠道」，填写根地址即可。每把 Key 可单独建分组。
 2. **分组模型**　点「拉取模型列表」或「手动添加」。点模型名称或用途标签，可展开并调整用途。
