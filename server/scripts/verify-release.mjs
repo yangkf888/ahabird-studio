@@ -50,6 +50,30 @@ const internalReference = /(?:漫剧|小说)指令[\\/]|docs[\\/](?:audits|agent
 const fixedCredits = /\d\s*(?:credits?\b|积分)/iu
 const hostedMediaRoute = /\/api\/(?:uploads\/|inspiration\/storage\/entries\/)/u
 
+// Keep private service names out of the checker itself. Check literal hosts
+// in model integrations and provider fields in source and test fixtures.
+const modelSources = [
+  /^server\/src\/(?:local\/(?:methods\/|channel-|official-channel|provider|models|relay-upload|reference-uploads)|shared\/text-protocol)/u,
+  /^server\/test\/studio-(?:channels|methods|preferences|relay|video-remake)/u,
+  /^web\/src\/(?:studio\/config\/|features\/(?:providers|model-scenes|generation-composer)\/)/u,
+  /^packages\/(?:model-catalog|generation-schema)\/src\//u,
+]
+const sampleHost = /(?:^|\.)(?:example\.(?:com|org|net)|example|invalid|test)$/iu
+const sampleProvider = /^(?:ahabird|private|example[- ][a-z0-9-]+)$/iu
+const providerLiteral = /\b\w*provider(?:Id|Label)["']?\s*:\s*["']([^"'\n]+)["']|\b(?:image|video|audio|music|text|chat|prompt|upload)::([\w.-]+)::/giu
+function checkModelLiterals(path, text) {
+  if (modelSources.some((pattern) => pattern.test(path))) {
+    for (const [, host] of text.matchAll(/https?:\/\/(?:[^\s/"'@]+@)?([\w.-]+|\[::1\])/giu)) {
+      if (["api.ahabird.com", "localhost", "127.0.0.1", "[::1]", "www.w3.org"].includes(host) || sampleHost.test(host)) continue
+      throw new Error("模型代码中包含固定的第三方地址，请核对 " + path)
+    }
+  }
+  if (!/^(?:server\/(?:src|test)|web\/src|packages)\/.+\.[cm]?[jt]sx?$/u.test(path)) return
+  for (const [, field, route] of text.matchAll(providerLiteral)) {
+    if (!sampleProvider.test(field ?? route)) throw new Error("请使用通用的渠道标识或示例名称 " + path)
+  }
+}
+
 const normalizeForScan = (source) => source.normalize("NFKC").replace(/[\u200B-\u200D\uFEFF]/gu, "")
 
 // Approve only the three reviewed lines in the root README. Recheck the
@@ -108,6 +132,7 @@ export function checkReleaseFile(path, data, { portable = false } = {}) {
   const source = data.toString("utf8")
   const text = normalizeForScan(source)
   if (text.includes("\0")) throw new Error("未识别的二进制文件 " + path)
+  checkModelLiterals(path, text)
   for (const [category, pattern] of rules) {
     if (!pattern.test(text)) continue
     if (

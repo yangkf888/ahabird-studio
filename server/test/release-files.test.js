@@ -74,6 +74,26 @@ test("release checks protect both source and packaged instructions without echoi
   checkReleaseFile("web/src/lib/sample.ts", Buffer.from("/api/posters/local-video"))
 })
 
+test("model code and test fixtures use the built-in origin or neutral examples", () => {
+  const source = "server/src/local/methods/catalog.js"
+  const fixture = "web/src/features/model-scenes/sample.test.ts"
+  const other = ["https://api", "unlisted", "com"].join(".")
+  for (const [path, value] of [
+    [source, other],
+    [fixture, other],
+    [fixture, ["providerId", JSON.stringify("internal")].join(": ")],
+    [fixture, ["defaultVideoProviderLabel", JSON.stringify("internal")].join(": ")],
+    [fixture, ["video", "internal", "default", "demo"].join("::")],
+  ]) {
+    assert.throws(
+      () => checkReleaseFile(path, Buffer.from(value)),
+      (error) => error.message.includes(path) && !error.message.includes(value),
+    )
+  }
+  checkReleaseFile(source, Buffer.from("https://api.ahabird.com/v1"))
+  checkReleaseFile(fixture, Buffer.from("https://relay.example.com/v1 video::example-alpha::default::demo"))
+})
+
 test("a minified call binding is not a contact, but contacts in the same bundle are still blocked", () => {
   const file = "web/dist/assets/example.js"
   const inspect = (text) => checkReleaseFile(file, Buffer.from(text), { portable: true })
